@@ -184,7 +184,7 @@ def check_html_and_copy():
 
     BANNED_WORDS = [
         "視頻", "信息", "軟件", "默認", "質量", "屏幕", "網絡", "鏈接", "打印", "數據", "內存",
-        "高顏值", "小夥伴", "氛圍感拉滿", "絕絕子", "打卡", "寶藏", "這不僅是", "更是",
+        "高顏值", "小夥伴", "挺好的", "特別香", "氛圍感拉滿", "絕絕子", "打卡", "寶藏", "這不僅是", "更是",
         "充滿著難忘", "陽光灑落在大地上", "時光彷彿靜止", "味蕾的盛宴", "見證了成長", "令人陶醉",
         "譜寫出", "直拍比較多", "以下示範", "object-position", "sRGB",
     ]
@@ -199,14 +199,45 @@ def check_playwright_and_axe():
     print("==> [A3] Playwright 4-viewport x 2-theme browser, interaction & axe-core audit...")
     from playwright.sync_api import sync_playwright
 
-    # Serve repo via local HTTP server on random free port
-    class QuietHandler(SimpleHTTPRequestHandler):
+    # Serve repo via local HTTP server with HTTP 206 Range support (matching GitHub Pages CDN for MP4 seeking)
+    class RangeHandler(SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=REPO, **kwargs)
+
         def log_message(self, format, *args):
             pass
 
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
+        def do_GET(self):
+            path = self.translate_path(self.path)
+            range_hdr = self.headers.get("Range")
+            if range_hdr and os.path.isfile(path):
+                m = re.match(r"bytes=(\d+)-(\d*)", range_hdr)
+                if m:
+                    fsize = os.path.getsize(path)
+                    start = int(m.group(1))
+                    end = int(m.group(2)) if m.group(2) else min(fsize - 1, start + 1024 * 1024 - 1)
+                    end = min(end, fsize - 1)
+                    if start <= end < fsize:
+                        length = end - start + 1
+                        self.send_response(206)
+                        self.send_header("Content-Type", self.guess_type(path))
+                        self.send_header("Accept-Ranges", "bytes")
+                        self.send_header("Content-Range", f"bytes {start}-{end}/{fsize}")
+                        self.send_header("Content-Length", str(length))
+                        self.end_headers()
+                        try:
+                            with open(path, "rb") as f:
+                                f.seek(start)
+                                self.wfile.write(f.read(length))
+                        except (BrokenPipeError, ConnectionResetError):
+                            pass
+                        return
+            try:
+                super().do_GET()
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), RangeHandler)
     port = srv.server_address[1]
     th = threading.Thread(target=srv.serve_forever, daemon=True)
     th.start()
@@ -238,20 +269,19 @@ def check_playwright_and_axe():
 
                 page.add_init_script(f"localStorage.setItem('mabu-theme', '{theme}');")
                 page.goto(base_url, wait_until="networkidle")
-                page.wait_for_timeout(400)
+                page.wait_for_timeout(300)
 
-                # Scroll down once to trigger all lazy images so we verify every single <img> loads!
+                # Expand pouches and force-verify every single one of the 81 images decodes with zero distortion
                 if name == "desktop" and theme == "light":
-                    page.evaluate("""async () => {
-                      for (let y = 0; y < document.body.scrollHeight; y += 700) {
-                        window.scrollTo(0, y);
-                        await new Promise(r => setTimeout(r, 60));
-                      }
-                      window.scrollTo(0, 0);
-                    }""")
-                    page.wait_for_timeout(600)
-                    img_check = page.evaluate("""() => {
+                    img_check = page.evaluate("""async () => {
+                      document.querySelectorAll('.pouch-toggle').forEach(b => b.click());
                       const imgs = Array.from(document.querySelectorAll('main img'));
+                      imgs.forEach(i => { i.loading = 'eager'; });
+                      await Promise.all(imgs.map(i => i.complete ? Promise.resolve() : new Promise(res => {
+                        i.addEventListener('load', res, { once: true });
+                        i.addEventListener('error', res, { once: true });
+                        setTimeout(res, 6000);
+                      })));
                       const broken = imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src'));
                       const distorted = imgs.filter(i => {
                         const r = i.getBoundingClientRect();
@@ -260,8 +290,10 @@ def check_playwright_and_axe():
                         const ren = r.width / r.height;
                         return Math.abs(nat - ren) / nat > 0.12;
                       }).map(i => i.getAttribute('src'));
+                      document.querySelectorAll('.pouch-toggle[aria-expanded="true"]').forEach(b => b.click());
                       return { total: imgs.length, broken, distorted };
                     }""")
+                    page.wait_for_timeout(200)
                     print(f"  [IMAGES] total={img_check['total']}, broken={len(img_check['broken'])}, distorted={len(img_check['distorted'])}")
                     if img_check["broken"]:
                         BLOCKERS.append(f"Broken images: {img_check['broken'][:5]}")
@@ -293,22 +325,41 @@ def check_playwright_and_axe():
                         else:
                             NOTES.append(msg)
 
-                # Capture key screenshots for Red-Team inspection
+                # Helper: ensure images in view finish raster decoding before screenshot
+                def wait_visible_imgs():
+                    page.evaluate("""async () => {
+                      const imgs = Array.from(document.querySelectorAll('img')).filter(i => {
+                        const r = i.getBoundingClientRect();
+                        return r.width > 0 && r.bottom > -200 && r.top < window.innerHeight + 200;
+                      });
+                      imgs.forEach(i => { i.loading = 'eager'; });
+                      await Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve()));
+                    }""")
+                    page.wait_for_timeout(120)
+
+                # Capture key screenshots for visual & Red-Team inspection
+                wait_visible_imgs()
                 page.screenshot(path=os.path.join(SHOT_DIR, f"{name}_{theme}_top.png"))
                 if name == "desktop" and theme == "light":
-                    for sec_id in ("footprint-map", "ch1", "ch3", "ch5", "ch6"):
+                    for sec_id in ("footprint-map", "ch1", "ch2", "ch3", "ch5", "ch6", "passport"):
                         page.locator(f"#{sec_id}").scroll_into_view_if_needed()
-                        page.wait_for_timeout(250)
+                        wait_visible_imgs()
                         page.screenshot(path=os.path.join(SHOT_DIR, f"desktop_light_{sec_id}.png"))
+                    # Also capture dedicated close-ups of 3D interactive cards
+                    for sel, fname in [(".feature-bad", "desktop_bad_flip.png"), (".feature-sandpit", "desktop_sandpit_compare.png"), (".frog-showcase", "desktop_frog_cinema.png")]:
+                        el = page.locator(sel).first
+                        el.scroll_into_view_if_needed()
+                        wait_visible_imgs()
+                        el.screenshot(path=os.path.join(SHOT_DIR, fname))
                 if name == "desktop" and theme == "dark":
-                    for sec_id in ("ch3", "ch6"):
+                    for sec_id in ("ch2", "ch3", "ch5", "ch6"):
                         page.locator(f"#{sec_id}").scroll_into_view_if_needed()
-                        page.wait_for_timeout(250)
+                        wait_visible_imgs()
                         page.screenshot(path=os.path.join(SHOT_DIR, f"desktop_dark_{sec_id}.png"))
                 if name == "mobile_port" and theme == "light":
-                    for sec_id in ("footprint-map", "ch3", "ch6"):
+                    for sec_id in ("footprint-map", "ch3", "ch5", "ch6"):
                         page.locator(f"#{sec_id}").scroll_into_view_if_needed()
-                        page.wait_for_timeout(250)
+                        wait_visible_imgs()
                         page.screenshot(path=os.path.join(SHOT_DIR, f"mobile_light_{sec_id}.png"))
 
                 # Interactive test on desktop light
@@ -324,20 +375,51 @@ def check_playwright_and_axe():
                         page.wait_for_timeout(150)
                         page.screenshot(path=os.path.join(SHOT_DIR, "desktop_lightbox.png"))
                         page.click("#lbClose")
+
+                    # Pouch expand/collapse test
+                    p_btn = page.locator(".pouch-toggle").first
+                    p_btn.click()
+                    if p_btn.get_attribute("aria-expanded") != "true":
+                        BLOCKERS.append("Photo pouch failed to expand")
+                    p_btn.click()
+
+                    # Interactive extras tests: Bad flip, Sandpit compare, Frog magnifier, V17 Cinema Subtitles, Passport
+                    page.locator("#badFlipBtn").click()
+                    if page.locator("#badFlipCard").get_attribute("data-frame") != "1":
+                        BLOCKERS.append("Bad flip card failed to switch frame")
+
+                    page.locator('[data-compare-set="88"]').click()
+                    if page.locator("#sandRange").input_value() != "88":
+                        BLOCKERS.append("Sandpit compare slider failed to update")
+
+                    page.locator("#frogHintBtn").click()
+                    if not page.evaluate("document.getElementById('frogStage').classList.contains('show-hint')"):
+                        BLOCKERS.append("Frog spotlight magnifier failed to activate")
+
+                    # V17 subtitle track + Cinema Glass Subtitle toggle + cue chip seek
+                    page.locator('#v17Transcript .cue-chip').first.click()
+                    page.wait_for_timeout(150)
+                    v17_ok = page.evaluate("""() => {
+                      const v = document.querySelector('video source[src*="V17.mp4"]')?.parentElement;
+                      if (!v) return { ok: false, reason: 'V17 not found' };
+                      const track = v.querySelector('track[src*="V17.vtt"]');
+                      const subTxt = document.getElementById('v17CinemaText')?.textContent || '';
+                      return { ok: !!track && subTxt.includes('不要嚇牠'), hasControls: v.controls, preload: v.preload, subTxt };
+                    }""")
+                    if not v17_ok.get("ok"):
+                        BLOCKERS.append(f"V17 video/cinema subtitle check failed: {v17_ok}")
+
+                    # Passport stamp all test
+                    page.locator("#passportStampAll").click()
+                    if page.locator("#passportMiniCount").text_content() != "6/6":
+                        BLOCKERS.append("Passport stamp-all failed")
+
                     # Theme toggle test
                     page.click("#themeToggle")
                     if page.evaluate("document.documentElement.dataset.theme") != "dark":
                         BLOCKERS.append("Theme toggle failed")
-                    # Verify V17 subtitle track & video metadata
-                    v17_ok = page.evaluate("""async () => {
-                      const v = document.querySelector('video source[src*="V17.mp4"]')?.parentElement;
-                      if (!v) return { ok: false, reason: 'V17 not found' };
-                      const track = v.querySelector('track[src*="V17.vtt"]');
-                      return { ok: !!track, hasControls: v.controls, preload: v.preload };
-                    }""")
-                    if not v17_ok.get("ok"):
-                        BLOCKERS.append(f"V17 video/subtitle check failed: {v17_ok}")
-                    print(f"  [PASS] Interactive tests (lightbox/next/zoom/close, theme toggle, V17 VTT): {v17_ok}")
+
+                    print(f"  [PASS] Interactive tests (lightbox, pouch, Bad flip, sandpit compare, frog lens, V17 cinema subtitles, passport, theme): {v17_ok}")
 
                 ctx.close()
         browser.close()

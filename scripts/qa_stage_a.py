@@ -325,7 +325,7 @@ def check_playwright_and_axe():
                         else:
                             NOTES.append(msg)
 
-                # Helper: ensure images in view finish raster decoding before screenshot
+                # Helper: ensure images in view finish raster decoding and scroll-reveal settles before screenshot
                 def wait_visible_imgs():
                     page.evaluate("""async () => {
                       const imgs = Array.from(document.querySelectorAll('img')).filter(i => {
@@ -335,7 +335,7 @@ def check_playwright_and_axe():
                       imgs.forEach(i => { i.loading = 'eager'; });
                       await Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve()));
                     }""")
-                    page.wait_for_timeout(120)
+                    page.wait_for_timeout(420)
 
                 # Capture key screenshots for visual & Red-Team inspection
                 wait_visible_imgs()

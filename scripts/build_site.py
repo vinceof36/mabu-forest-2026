@@ -346,7 +346,8 @@ def render_photo_card(pid: str, seed: int, featured: bool = False, extra_cls: st
     tilt = "tilt-none" if featured else TILT_CLASSES[seed % 3]
     tape = TAPE_CLASSES[seed % 3]
     lb_i = LB_INDEX[pid]
-    cls = f"polaroid {tilt}" + (" polaroid-featured" if featured else "") + (f" {extra_cls}" if extra_cls else "")
+    film_no = f"No.{lb_i + 1:02d}"
+    cls = f"polaroid reveal-card {tilt}" + (" polaroid-featured" if featured else "") + (f" {extra_cls}" if extra_cls else "")
     cap_html = f'<p class="polaroid-cap">{cap}</p>' if show_caption else ""
     return f"""
       <figure class="{cls}" data-lb-index="{lb_i}" data-pid="{pid}" tabindex="0" role="button" aria-label="放大檢視：{cap}">
@@ -356,7 +357,7 @@ def render_photo_card(pid: str, seed: int, featured: bool = False, extra_cls: st
         </div>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
-            <span class="meta-time">{p['time']}</span>
+            <span class="meta-left"><span class="meta-num">{film_no}</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">{p['time']}</span></span>
             <span class="meta-src">{src_lbl}</span>
           </div>
           {cap_html}
@@ -368,7 +369,7 @@ def render_audio_video_card(vid: str, wide: bool = False, cinema_v17: bool = Fal
     v = VMAP[vid]
     cap = html.escape(VIDEO_CAPTIONS[vid])
     src_lbl = SRC_BADGE[v["source"]]
-    cls = "video-card video-card-audio" + (" video-card-wide" if wide else "") + (" video-card-cinema" if cinema_v17 else "")
+    cls = "video-card reveal-card video-card-audio" + (" video-card-wide" if wide else "") + (" video-card-cinema" if cinema_v17 else "")
     frame_cls = "video-stage video-stage-land" if v["orient"] == "landscape" else "video-stage video-stage-port"
 
     track_html = ""
@@ -380,8 +381,11 @@ def render_audio_video_card(vid: str, wide: bool = False, cinema_v17: bool = Fal
         cinema_overlay = """
           <div class="cinema-sub-layer" id="v17CinemaLayer" aria-live="polite">
             <div class="cinema-sub-pill" id="v17CinemaPill" data-empty="true">
-              <span class="cinema-sub-icon" aria-hidden="true">🐸</span>
-              <span class="cinema-sub-text" id="v17CinemaText">點擊播放・同步顯示現場對話字幕</span>
+              <span class="cinema-sub-row">
+                <span class="cinema-sub-icon" aria-hidden="true">🐸</span>
+                <span class="cinema-sub-text" id="v17CinemaText">點擊播放・同步顯示現場對話字幕</span>
+              </span>
+              <span class="cinema-sub-track" aria-hidden="true"><span class="cinema-sub-progress" id="v17SubProgress"></span></span>
             </div>
           </div>"""
         cinema_controls = """
@@ -459,13 +463,16 @@ def render_pin_note(title: str, body: str, tag: str, style: str = "brass", tilt:
         else '<span class="washi-strip tape-amber note-washi" aria-hidden="true"></span>'
     )
     return f"""
-      <aside class="pin-note {tilt}">
-        {pin_el}
-        <div class="pin-note-tag">{html.escape(tag)}</div>
-        <h3 class="pin-note-title">{html.escape(title)}</h3>
-        <p class="pin-note-body">{html.escape(body)}</p>
-        {extra_html}
-      </aside>"""
+      <div class="pin-note-wrap reveal-card {tilt}">
+        <span class="pin-note-back" aria-hidden="true"></span>
+        <aside class="pin-note">
+          {pin_el}
+          <div class="pin-note-tag">{html.escape(tag)}</div>
+          <h3 class="pin-note-title">{html.escape(title)}</h3>
+          <p class="pin-note-body">{html.escape(body)}</p>
+          {extra_html}
+        </aside>
+      </div>"""
 
 
 def render_bad_flip_block(p1_id: str, p2_id: str) -> str:
@@ -664,12 +671,22 @@ def render_chapter(ch: dict) -> str:
 
     bokeh_html = '<canvas class="lantern-canvas" id="lanternCanvas" aria-hidden="true"></canvas>' if ch["id"] == "ch6" else ""
     twilight_cls = " chapter-twilight" if ch["sky"] == "twilight" else (" chapter-golden" if ch["sky"] == "golden" else "")
+    divider_html = """
+    <div class="pine-divider" aria-hidden="true">
+      <span class="pine-line"></span>
+      <svg class="pine-sprig" viewBox="0 0 88 26" width="88" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 15 C26 14 54 13 82 11"/>
+        <path d="M24 14 L18 6 M24 14 L22 22 M36 13.5 L31 4 M36 13.5 L34 23 M48 13 L44 4 M48 13 L47 22 M60 12 L57 5 M60 12 L60 20 M70 11.5 L68 6 M70 11.5 L72 18"/>
+      </svg>
+      <span class="pine-line"></span>
+    </div>""" if ch["num"] != "01" else ""
 
-    return f"""
+    return f"""{divider_html}
     <section class="chapter{twilight_cls}" id="{ch['id']}" data-chapter="{ch['id']}" data-sky="{ch['sky']}" data-stamp-icon="{ch['stamp_icon']}" data-stamp-name="{ch['stamp_name']}">
       {bokeh_html}
       <div class="chapter-inner">
         <header class="chapter-head">
+          <span class="chapter-watermark" aria-hidden="true">{ch['num']}</span>
           <div class="chapter-kicker">
             <span class="chapter-num">CH.{ch['num']}</span>
             <span class="chapter-time">{ch['time']}</span>
@@ -1053,19 +1070,22 @@ body::before {
 }
 html[data-theme="light"][data-sky="twilight"] .site-header {
   color: #f4ecd8;
-  border-bottom-color: rgba(240, 190, 82, 0.22);
+  border-bottom-color: rgba(240, 190, 82, 0.25);
 }
-html[data-theme="light"][data-sky="twilight"] .brand,
+html[data-theme="light"][data-sky="twilight"] .brand { color: #f4ecd8; }
 html[data-theme="light"][data-sky="twilight"] .nav-pill,
 html[data-theme="light"][data-sky="twilight"] .passport-mini,
 html[data-theme="light"][data-sky="twilight"] .theme-toggle {
   color: #f4ecd8;
-  border-color: rgba(244, 236, 216, 0.24);
+  background: linear-gradient(180deg, rgba(38, 56, 78, 0.92) 0%, rgba(23, 37, 55, 0.94) 100%);
+  border-color: rgba(240, 190, 82, 0.30);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 240, 200, 0.16), inset 0 -1.5px 0 rgba(0, 0, 0, 0.38);
 }
 html[data-theme="light"][data-sky="twilight"] .nav-pill.is-active {
-  background: #f0be52;
+  background: linear-gradient(180deg, #f8d47b 0%, #dfa328 100%);
   color: #132030;
-  border-color: #f0be52;
+  border-color: #f5ce6e;
+  box-shadow: 0 4px 14px rgba(240, 190, 82, 0.38), inset 0 1px 0 rgba(255, 252, 235, 0.85), inset 0 -2px 0 rgba(128, 82, 12, 0.35);
 }
 
 .header-inner {
@@ -1089,9 +1109,9 @@ html[data-theme="light"][data-sky="twilight"] .nav-pill.is-active {
   letter-spacing: 0.04em;
 }
 .brand-dot {
-  width: 9px; height: 9px; border-radius: 50%;
-  background: linear-gradient(135deg, #2e664b, #dfa328);
-  box-shadow: 0 0 0 3px rgba(29, 71, 52, 0.14);
+  width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f5d17a, #2e664b 75%);
+  box-shadow: 0 0 0 3px rgba(29, 71, 52, 0.14), 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
 .capsule-nav {
@@ -1099,10 +1119,10 @@ html[data-theme="light"][data-sky="twilight"] .nav-pill.is-active {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 2px 2px;
+  padding: 4px 3px 5px;
   -webkit-overflow-scrolling: touch;
 }
 .capsule-nav::-webkit-scrollbar { display: none; }
@@ -1110,65 +1130,115 @@ html[data-theme="light"][data-sky="twilight"] .nav-pill.is-active {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
-  border: 1px solid var(--paper-edge);
-  background: transparent;
-  color: var(--ink-soft);
+  border: 1px solid rgba(29, 71, 52, 0.18);
+  background: linear-gradient(180deg, rgba(255, 254, 249, 0.96) 0%, rgba(235, 238, 226, 0.92) 100%);
+  color: var(--ink);
   text-decoration: none;
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.015em;
   white-space: nowrap;
-  transition: all 0.22s ease;
+  box-shadow:
+    0 2px 5px rgba(20, 38, 28, 0.09),
+    0 1px 1px rgba(20, 38, 28, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 0 rgba(29, 71, 52, 0.14);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 .nav-pill:hover {
-  border-color: var(--brand);
-  color: var(--ink);
+  border-color: rgba(29, 71, 52, 0.42);
+  transform: translateY(-1px);
+  box-shadow:
+    0 5px 12px rgba(20, 38, 28, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1.5px 0 rgba(29, 71, 52, 0.18);
+}
+.nav-pill:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(20, 38, 28, 0.12), inset 0 1px 2px rgba(20, 38, 28, 0.14);
 }
 .nav-pill.is-active {
-  background: var(--brand);
-  color: #f8f9f4;
-  border-color: var(--brand);
-  box-shadow: 0 4px 12px rgba(29, 71, 52, 0.22);
+  background: linear-gradient(180deg, #2b6248 0%, #193e2d 100%);
+  color: #f9faf5;
+  border-color: #183a2a;
+  box-shadow:
+    0 5px 14px rgba(20, 56, 39, 0.30),
+    inset 0 1px 0 rgba(190, 232, 206, 0.38),
+    inset 0 -2px 0 rgba(9, 26, 18, 0.45);
+}
+html[data-theme="dark"] .nav-pill {
+  background: linear-gradient(180deg, #27352e 0%, #1c2722 100%);
+  border-color: rgba(236, 228, 208, 0.18);
+  color: #e9e3d4;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 248, 230, 0.12),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.45);
+}
+html[data-theme="dark"] .nav-pill:hover {
+  border-color: rgba(159, 209, 181, 0.55);
 }
 html[data-theme="dark"] .nav-pill.is-active {
-  color: #102018;
+  background: linear-gradient(180deg, #b6e0c7 0%, #86bfa0 100%);
+  color: #0e1e16;
+  border-color: #c2e8d2;
+  box-shadow:
+    0 4px 14px rgba(134, 191, 160, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 0 rgba(18, 48, 33, 0.35);
 }
 
 .header-tools {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 .passport-mini {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid var(--paper-edge);
+  border: 1px solid rgba(199, 139, 20, 0.38);
   color: var(--ink);
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 600;
-  background: rgba(223, 163, 40, 0.12);
+  font-weight: 700;
+  background: linear-gradient(180deg, rgba(253, 244, 218, 0.95) 0%, rgba(242, 224, 178, 0.90) 100%);
+  box-shadow: 0 2px 5px rgba(126, 83, 51, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1.5px 0 rgba(145, 98, 24, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+.passport-mini:hover { transform: translateY(-1px); }
+html[data-theme="dark"] .passport-mini {
+  background: linear-gradient(180deg, #322c20 0%, #241f16 100%);
+  border-color: rgba(240, 190, 82, 0.38);
+  color: #f6e4b6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 232, 170, 0.16);
 }
 .theme-toggle {
-  width: 34px; height: 34px;
+  width: 35px; height: 35px;
   border-radius: 999px;
-  border: 1px solid var(--paper-edge);
-  background: transparent;
+  border: 1px solid rgba(29, 71, 52, 0.18);
+  background: linear-gradient(180deg, rgba(255, 254, 249, 0.96) 0%, rgba(235, 238, 226, 0.92) 100%);
   color: var(--ink);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 0.98rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 2px 5px rgba(20, 38, 28, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1.5px 0 rgba(29, 71, 52, 0.14);
+  transition: transform 0.18s ease, border-color 0.2s ease;
 }
-.theme-toggle:hover { border-color: var(--brand); transform: scale(1.05); }
+.theme-toggle:hover { border-color: var(--brand); transform: translateY(-1px); }
+html[data-theme="dark"] .theme-toggle {
+  background: linear-gradient(180deg, #27352e 0%, #1c2722 100%);
+  border-color: rgba(236, 228, 208, 0.18);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 248, 230, 0.12);
+}
 
 .read-progress {
   height: 2.5px;
@@ -1227,15 +1297,16 @@ html[data-theme="dark"] .nav-pill.is-active {
 }
 .hero-badge {
   display: inline-block;
-  padding: 5px 14px;
+  padding: 6px 15px;
   border-radius: 999px;
-  background: rgba(19, 32, 48, 0.62);
-  border: 1px solid rgba(240, 190, 82, 0.48);
-  color: #f8dfa0;
+  background: linear-gradient(180deg, rgba(28, 46, 66, 0.72) 0%, rgba(16, 28, 42, 0.80) 100%);
+  border: 1px solid rgba(240, 190, 82, 0.55);
+  color: #f8e3a8;
   font-size: 0.84rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.06em;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 240, 195, 0.26);
 }
 .hero-title {
   margin: 14px 0 10px;
@@ -1259,29 +1330,32 @@ html[data-theme="dark"] .nav-pill.is-active {
   margin-top: 18px;
 }
 .hero-stats span {
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(18, 32, 24, 0.42) 100%);
+  border: 1px solid rgba(255, 245, 220, 0.28);
+  backdrop-filter: blur(8px);
   font-size: 0.82rem;
+  font-weight: 500;
   color: #fbf8ef;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.26);
 }
 .hero-cta {
   display: inline-flex;
   align-items: center;
   margin-top: 22px;
-  padding: 10px 22px;
+  padding: 11px 24px;
   border-radius: 999px;
-  background: #f0be52;
+  background: linear-gradient(180deg, #f8d47b 0%, #e4ab30 100%);
   color: #132030;
-  font-weight: 700;
-  font-size: 0.92rem;
+  font-weight: 800;
+  font-size: 0.93rem;
   text-decoration: none;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  border: 1px solid #fae09c;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 253, 240, 0.88), inset 0 -2px 0 rgba(128, 82, 12, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
-.hero-cta:hover { transform: translateY(-2px); background: #f7cf73; }
+.hero-cta:hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 253, 240, 0.95); }
 
 /* ==========================================================================
    Hand-Drawn 6-Stop Footprint Map (Below Hero)
@@ -1461,11 +1535,51 @@ html[data-theme="dark"] .chapter-golden {
   z-index: 1;
 }
 
-.chapter-head {
-  max-width: 760px;
-  margin-bottom: 26px;
+/* Hand-drawn Botanical Pine-Twig Chapter Divider */
+.pine-divider {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 8px auto -6px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--cedar);
+  opacity: 0.62;
 }
+.pine-line {
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+.pine-sprig { flex: 0 0 auto; }
+
+.chapter-head {
+  position: relative;
+  max-width: 780px;
+  margin-bottom: 28px;
+  padding-top: 6px;
+}
+.chapter-watermark {
+  position: absolute;
+  top: -22px;
+  right: -8px;
+  font-family: var(--font-serif);
+  font-size: clamp(4.6rem, 11vw, 7.6rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--brand);
+  opacity: 0.085;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.chapter-twilight .chapter-watermark { color: #f0be52; opacity: 0.12; }
 .chapter-kicker {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1498,6 +1612,8 @@ html[data-theme="dark"] .chapter-num { color: #102018; }
   color: var(--ink-soft);
 }
 .chapter-title {
+  position: relative;
+  z-index: 1;
   margin: 0 0 8px;
   font-family: var(--font-serif);
   font-size: clamp(1.42rem, 3.2vw, 2.05rem);
@@ -1505,6 +1621,8 @@ html[data-theme="dark"] .chapter-num { color: #102018; }
   color: var(--ink);
 }
 .chapter-lead {
+  position: relative;
+  z-index: 1;
   margin: 0;
   font-size: 0.98rem;
   color: var(--ink-soft);
@@ -1517,7 +1635,7 @@ html[data-theme="dark"] .chapter-num { color: #102018; }
 }
 
 /* ==========================================================================
-   3D Tactile Polaroids (100% Natural Aspect Ratio — ZERO Cropping!)
+   3D Tactile Polaroids (Recessed Matte Well + Film Stamp + Scroll Reveal)
    ========================================================================== */
 .photo-grid {
   display: grid;
@@ -1531,15 +1649,17 @@ html[data-theme="dark"] .chapter-num { color: #102018; }
 .photo-solo { max-width: 820px; margin: 0 auto; width: 100%; }
 
 .polaroid {
+  --tilt: 0deg;
   position: relative;
   margin: 0;
-  padding: 11px 11px 14px;
+  padding: 12px 12px 15px;
   background: var(--paper);
   border: 1px solid var(--paper-edge);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-3d);
   cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  transform: rotate(var(--tilt));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, opacity 0.55s ease;
 }
 /* Lifted paper-curl shadow under bottom-right corner */
 .polaroid::after {
@@ -1556,9 +1676,9 @@ html[data-theme="dark"] .chapter-num { color: #102018; }
   border-radius: 50%;
   pointer-events: none;
 }
-.tilt-l { transform: rotate(-0.85deg); }
-.tilt-r { transform: rotate(0.85deg); }
-.tilt-none { transform: rotate(0deg); }
+.tilt-l { --tilt: -0.85deg; }
+.tilt-r { --tilt: 0.85deg; }
+.tilt-none { --tilt: 0deg; }
 .polaroid:hover, .polaroid:focus-visible {
   transform: rotate(0deg) translateY(-4px);
   box-shadow: 0 6px 14px rgba(15, 32, 22, 0.14), 0 22px 38px -12px rgba(15, 32, 22, 0.28);
@@ -1568,10 +1688,27 @@ html[data-theme="dark"] .chapter-num { color: #102018; }
   box-shadow: 0 0 0 3px var(--amber-glow);
 }
 
+/* Recessed Matte Photo Well */
 .polaroid-frame {
+  position: relative;
   border-radius: 8px;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.04);
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(20, 38, 28, 0.12);
+  box-shadow: inset 0 2px 6px rgba(14, 28, 20, 0.22), 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+.polaroid-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.20);
+  pointer-events: none;
+}
+html[data-theme="dark"] .polaroid-frame,
+.chapter-twilight .polaroid-frame {
+  border-color: rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 245, 220, 0.10);
 }
 .polaroid-frame img {
   width: 100%;
@@ -1589,6 +1726,28 @@ html[data-theme="dark"] .chapter-num { color: #102018; }
   gap: 8px;
   margin-bottom: 5px;
 }
+.meta-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.meta-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--brand);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--paper-edge);
+  background: var(--bg);
+}
+.chapter-twilight .meta-num {
+  color: #f6d98a;
+  background: rgba(240, 190, 82, 0.12);
+  border-color: rgba(240, 190, 82, 0.30);
+}
+.meta-dot { opacity: 0.45; font-size: 0.75rem; }
 .meta-time {
   font-family: var(--font-mono);
   font-size: 0.76rem;
@@ -1607,6 +1766,24 @@ html[data-theme="dark"] .chapter-num { color: #102018; }
   font-size: 0.90rem;
   line-height: 1.55;
   color: var(--ink);
+}
+
+/* Progressive-Enhancement Scroll Reveal (Respects Reduced Motion) */
+html.has-reveal .reveal-card {
+  opacity: 0;
+  transform: translateY(14px) rotate(var(--tilt, 0deg));
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+}
+html.has-reveal .reveal-card.is-revealed {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--tilt, 0deg));
+}
+html.has-reveal .polaroid.is-revealed:hover,
+html.has-reveal .polaroid.is-revealed:focus-visible {
+  transform: rotate(0deg) translateY(-4px);
+}
+html.has-reveal .pin-note-wrap.is-revealed:hover {
+  transform: rotate(0deg) translateY(-3px);
 }
 
 /* Translucent Washi Tape Strips */
@@ -1628,36 +1805,58 @@ html[data-theme="dark"] .chapter-num { color: #102018; }
 .tape-cedar { background: repeating-linear-gradient(45deg, rgba(162, 116, 78, 0.74), rgba(162, 116, 78, 0.74) 6px, rgba(188, 144, 106, 0.68) 6px, rgba(188, 144, 106, 0.68) 12px); }
 
 /* ==========================================================================
-   3D Layered Pinned Note Cards (Brass Pushpin / Washi + Paper Curl)
+   3D Double-Stacked Debossed Pinned Note Cards (Brass Pushpin / Washi)
    ========================================================================== */
+.pin-note-wrap {
+  --tilt: 0deg;
+  position: relative;
+  transform: rotate(var(--tilt));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+}
+.pin-note-wrap:hover { transform: rotate(0deg) translateY(-3px); }
+.note-tilt-r { --tilt: 1.0deg; }
+.note-tilt-l { --tilt: -1.0deg; }
+
+/* True sibling stacked bottom cardstock sheet strictly behind .pin-note */
+.pin-note-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #efe6d2 0%, #e4d8be 100%);
+  border: 1px solid rgba(126, 83, 51, 0.24);
+  transform: rotate(-2.2deg) translate(-4px, 5px);
+  box-shadow: 0 8px 20px rgba(18, 30, 22, 0.16);
+  z-index: 0;
+  pointer-events: none;
+}
+html[data-theme="dark"] .pin-note-back {
+  background: linear-gradient(155deg, #1a241f 0%, #141c18 100%);
+  border-color: rgba(240, 190, 82, 0.16);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
+}
+
 .pin-note {
   position: relative;
-  padding: 26px 22px 22px;
+  z-index: 1;
+  padding: 28px 24px 24px;
   border-radius: 14px;
   background: var(--note-bg);
   background-image:
     repeating-linear-gradient(transparent, transparent 27px, var(--note-line) 28px),
     var(--note-bg);
-  border: 1px solid var(--paper-edge);
-  box-shadow: var(--shadow-3d);
-  transition: transform 0.28s ease;
+  border: 1px solid rgba(126, 83, 51, 0.24);
+  box-shadow:
+    var(--shadow-3d),
+    inset 0 0 0 6px rgba(255, 253, 246, 0.72),
+    inset 0 0 0 7px rgba(126, 83, 51, 0.20);
 }
-.pin-note::after {
-  content: "";
-  position: absolute;
-  right: 14px;
-  bottom: 6px;
-  width: 65%;
-  height: 18px;
-  background: rgba(18, 30, 22, 0.22);
-  filter: blur(9px);
-  transform: rotate(2.5deg);
-  z-index: -1;
-  border-radius: 50%;
+html[data-theme="dark"] .pin-note {
+  border-color: rgba(240, 190, 82, 0.22);
+  box-shadow:
+    var(--shadow-3d),
+    inset 0 0 0 6px rgba(30, 41, 35, 0.72),
+    inset 0 0 0 7px rgba(240, 190, 82, 0.20);
 }
-.note-tilt-r { transform: rotate(1.1deg); }
-.note-tilt-l { transform: rotate(-1.1deg); }
-.pin-note:hover { transform: rotate(0deg) translateY(-3px); }
 
 /* 3D Metallic Brass Pushpin with Cast Shadow */
 .brass-pin {
@@ -2035,7 +2234,7 @@ html[data-theme="dark"] .badge-audio { color: #102018; }
   color: var(--ink);
 }
 
-/* Cinema Glass Subtitle Pill Overlay for V17 */
+/* Cinema Glass Subtitle Pill Overlay for V17 (Style A: Sculpted Warm Gold Glass + Progress Bar) */
 .cinema-sub-layer {
   position: absolute;
   left: 10px;
@@ -2048,28 +2247,56 @@ html[data-theme="dark"] .badge-audio { color: #102018; }
 }
 .cinema-sub-layer.is-hidden { display: none; }
 .cinema-sub-pill {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 94%;
+  padding: 8px 18px 9px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(20, 34, 49, 0.88) 0%, rgba(11, 20, 30, 0.92) 100%);
+  border: 1px solid rgba(240, 190, 82, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fdf9ee;
+  font-family: var(--font-serif);
+  font-size: clamp(0.90rem, 2vw, 1.04rem);
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  line-height: 1.4;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 240, 195, 0.28);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.cinema-sub-row {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  max-width: 94%;
-  padding: 7px 15px;
-  border-radius: 999px;
-  background: rgba(14, 24, 35, 0.82);
-  border: 1px solid rgba(240, 190, 82, 0.42);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: #fdf9ee;
-  font-family: var(--font-serif);
-  font-size: clamp(0.88rem, 2vw, 1.02rem);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
-  transition: opacity 0.22s ease, transform 0.22s ease;
 }
+.cinema-sub-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: rgba(240, 190, 82, 0.16);
+}
+.cinema-sub-progress {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #dfa328, #fae096);
+  box-shadow: 0 0 8px rgba(240, 190, 82, 0.75);
+  transition: width 0.14s linear;
+}
+@keyframes cueFloatIn {
+  from { opacity: 0.4; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cinema-sub-pill.is-cue-pulse { animation: cueFloatIn 0.24s ease-out; }
 .cinema-sub-pill[data-empty="true"] {
-  opacity: 0.78;
+  opacity: 0.84;
   font-family: var(--font-sans);
   font-size: 0.80rem;
 }
@@ -2794,18 +3021,20 @@ APP_JS = r"""(() => {
   }
 
   /* ------------------------------------------------------------------
-     8. V17 Cinema Glass Subtitles + Clickable Transcript + Fullscreen Handoff
+     8. V17 Cinema Glass Subtitles + Progress Bar + Clickable Transcript
   ------------------------------------------------------------------ */
   const v17Video = document.getElementById('v17Video');
   const v17Layer = document.getElementById('v17CinemaLayer');
   const v17Pill = document.getElementById('v17CinemaPill');
   const v17Text = document.getElementById('v17CinemaText');
+  const v17Progress = document.getElementById('v17SubProgress');
   const v17Toggle = document.getElementById('v17SubToggle');
   const cueChips = Array.from(document.querySelectorAll('#v17Transcript .cue-chip'));
   let v17Cues = [];
   try { v17Cues = JSON.parse(document.getElementById('v17-cues-data')?.textContent || '[]'); } catch (_) {}
 
   let subEnabled = true;
+  let lastCueIdx = -2;
 
   function syncNativeTrackMode() {
     if (!v17Video || !v17Video.textTracks || !v17Video.textTracks.length) return;
@@ -2815,20 +3044,38 @@ APP_JS = r"""(() => {
     v17Video.textTracks[0].mode = (isFS && subEnabled) ? 'showing' : 'hidden';
   }
 
+  function pulseSubtitlePill() {
+    if (!v17Pill || reducedMotion) return;
+    v17Pill.classList.remove('is-cue-pulse');
+    void v17Pill.offsetWidth;
+    v17Pill.classList.add('is-cue-pulse');
+  }
+
   function updateV17Subtitle() {
     if (!v17Video || !v17Pill || !v17Text) return;
     const t = v17Video.currentTime || 0;
     const idx = v17Cues.findIndex(c => t >= c.start && t <= c.end);
     cueChips.forEach((chip, i) => chip.classList.toggle('is-current', i === idx));
     if (idx !== -1) {
+      const cue = v17Cues[idx];
       v17Pill.dataset.empty = 'false';
-      v17Text.textContent = v17Cues[idx].text;
+      v17Text.textContent = cue.text;
+      if (idx !== lastCueIdx) { lastCueIdx = idx; pulseSubtitlePill(); }
+      if (v17Progress) {
+        const span = Math.max(0.1, cue.end - cue.start);
+        const pct = Math.min(100, Math.max(0, ((t - cue.start) / span) * 100));
+        v17Progress.style.width = pct.toFixed(1) + '%';
+      }
     } else if (v17Video.paused && t < 0.2) {
+      lastCueIdx = -1;
       v17Pill.dataset.empty = 'true';
       v17Text.textContent = '點擊播放・同步顯示現場對話字幕';
+      if (v17Progress) v17Progress.style.width = '0%';
     } else {
+      lastCueIdx = -1;
       v17Pill.dataset.empty = 'true';
       v17Text.textContent = '（荷花池畔現場收音）';
+      if (v17Progress) v17Progress.style.width = '0%';
     }
   }
 
@@ -2863,6 +3110,9 @@ APP_JS = r"""(() => {
       if (v17Pill && v17Text && v17Cues[idx]) {
         v17Pill.dataset.empty = 'false';
         v17Text.textContent = v17Cues[idx].text;
+        lastCueIdx = idx;
+        pulseSubtitlePill();
+        if (v17Progress) v17Progress.style.width = '12%';
       }
       if (v17Video.readyState >= 1) {
         v17Video.currentTime = target;
@@ -2872,6 +3122,28 @@ APP_JS = r"""(() => {
       v17Video.play().catch(() => {});
     });
   });
+
+  /* ------------------------------------------------------------------
+     8b. Progressive-Enhancement Scroll Reveal (Respects Reduced Motion)
+  ------------------------------------------------------------------ */
+  const revealCards = Array.from(document.querySelectorAll('.reveal-card'));
+  if (!reducedMotion && 'IntersectionObserver' in window && revealCards.length) {
+    htmlEl.classList.add('has-reveal');
+    const revIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-revealed');
+        revIO.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.02 });
+    revealCards.forEach(el => {
+      if (el.closest('.pouch-drawer')) {
+        el.classList.add('is-revealed');
+      } else {
+        revIO.observe(el);
+      }
+    });
+  }
 
   // Pause other videos when one starts playing
   const allVideos = Array.from(document.querySelectorAll('video'));

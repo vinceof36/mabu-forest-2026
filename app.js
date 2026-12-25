@@ -255,18 +255,20 @@
   }
 
   /* ------------------------------------------------------------------
-     8. V17 Cinema Glass Subtitles + Clickable Transcript + Fullscreen Handoff
+     8. V17 Cinema Glass Subtitles + Progress Bar + Clickable Transcript
   ------------------------------------------------------------------ */
   const v17Video = document.getElementById('v17Video');
   const v17Layer = document.getElementById('v17CinemaLayer');
   const v17Pill = document.getElementById('v17CinemaPill');
   const v17Text = document.getElementById('v17CinemaText');
+  const v17Progress = document.getElementById('v17SubProgress');
   const v17Toggle = document.getElementById('v17SubToggle');
   const cueChips = Array.from(document.querySelectorAll('#v17Transcript .cue-chip'));
   let v17Cues = [];
   try { v17Cues = JSON.parse(document.getElementById('v17-cues-data')?.textContent || '[]'); } catch (_) {}
 
   let subEnabled = true;
+  let lastCueIdx = -2;
 
   function syncNativeTrackMode() {
     if (!v17Video || !v17Video.textTracks || !v17Video.textTracks.length) return;
@@ -276,20 +278,38 @@
     v17Video.textTracks[0].mode = (isFS && subEnabled) ? 'showing' : 'hidden';
   }
 
+  function pulseSubtitlePill() {
+    if (!v17Pill || reducedMotion) return;
+    v17Pill.classList.remove('is-cue-pulse');
+    void v17Pill.offsetWidth;
+    v17Pill.classList.add('is-cue-pulse');
+  }
+
   function updateV17Subtitle() {
     if (!v17Video || !v17Pill || !v17Text) return;
     const t = v17Video.currentTime || 0;
     const idx = v17Cues.findIndex(c => t >= c.start && t <= c.end);
     cueChips.forEach((chip, i) => chip.classList.toggle('is-current', i === idx));
     if (idx !== -1) {
+      const cue = v17Cues[idx];
       v17Pill.dataset.empty = 'false';
-      v17Text.textContent = v17Cues[idx].text;
+      v17Text.textContent = cue.text;
+      if (idx !== lastCueIdx) { lastCueIdx = idx; pulseSubtitlePill(); }
+      if (v17Progress) {
+        const span = Math.max(0.1, cue.end - cue.start);
+        const pct = Math.min(100, Math.max(0, ((t - cue.start) / span) * 100));
+        v17Progress.style.width = pct.toFixed(1) + '%';
+      }
     } else if (v17Video.paused && t < 0.2) {
+      lastCueIdx = -1;
       v17Pill.dataset.empty = 'true';
       v17Text.textContent = '點擊播放・同步顯示現場對話字幕';
+      if (v17Progress) v17Progress.style.width = '0%';
     } else {
+      lastCueIdx = -1;
       v17Pill.dataset.empty = 'true';
       v17Text.textContent = '（荷花池畔現場收音）';
+      if (v17Progress) v17Progress.style.width = '0%';
     }
   }
 
@@ -324,6 +344,9 @@
       if (v17Pill && v17Text && v17Cues[idx]) {
         v17Pill.dataset.empty = 'false';
         v17Text.textContent = v17Cues[idx].text;
+        lastCueIdx = idx;
+        pulseSubtitlePill();
+        if (v17Progress) v17Progress.style.width = '12%';
       }
       if (v17Video.readyState >= 1) {
         v17Video.currentTime = target;
@@ -333,6 +356,28 @@
       v17Video.play().catch(() => {});
     });
   });
+
+  /* ------------------------------------------------------------------
+     8b. Progressive-Enhancement Scroll Reveal (Respects Reduced Motion)
+  ------------------------------------------------------------------ */
+  const revealCards = Array.from(document.querySelectorAll('.reveal-card'));
+  if (!reducedMotion && 'IntersectionObserver' in window && revealCards.length) {
+    htmlEl.classList.add('has-reveal');
+    const revIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-revealed');
+        revIO.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.02 });
+    revealCards.forEach(el => {
+      if (el.closest('.pouch-drawer')) {
+        el.classList.add('is-revealed');
+      } else {
+        revIO.observe(el);
+      }
+    });
+  }
 
   // Pause other videos when one starts playing
   const allVideos = Array.from(document.querySelectorAll('video'));

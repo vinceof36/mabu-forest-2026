@@ -73,38 +73,38 @@ PHOTO_CAPTIONS = {
     "P033": "美美拿著雞蛋糕，歪頭笑得很開心。",
     "P035": "今天的移動補給站：塞滿水壺、餐盒跟裝備的白色推車。",
     "P040": "咬一口雞蛋糕再比個 YA。",
-    "P048": "野餐墊上姐弟並排，一個呆萌比 YA、一個甜笑。",
+    "P048": "野餐墊上姐弟並排，一個一本正經比 YA、一個甜笑。",
     "P054": "再補一張兩人同時看鏡頭的燦笑合照。",
     "P066": "玩牌玩到一半，弟弟突然仰頭搞怪大笑。",
     "P069": "市集裡拿到的 YUM YUM! 圓形木片編織吊飾。",
     "P070": "抬頭是整排高聳大樹，底下是一列白色市集帳篷。",
     "P079": "收好牌，美美牽著弟弟跨出野餐墊準備去探險。",
     "P093": "林間矮水泥圈變成天然平衡木，姐弟一前一後走得超穩。",
-    "P104": "走完平衡木，弟弟乾脆直接大字型躺在正中央。",
+    "P104": "走完平衡木，弟弟乾脆整個人躺進正中央。",
     "P105": "美美張開雙手大笑著繞圈。",
     "P106": "「山林小舖」動物派對雞蛋糕攤車，上面畫滿麻布山林的小動物。",
     "P108": "兩個人面對面拉著手聊天。",
     "P109": "草坪上高高撐起的白色大天幕。",
     "P111": "再訪木造盪鞦韆，這次盪得更高，弟弟在旁邊看。",
     "P114": "媽媽在市集買的暖呼呼熱飲。",
-    "P116": "姐弟手牽手走回樹林大道。",
+    "P116": "美美勾著弟弟的手走回樹林大道。",
 
     # Ch.2 (12)
     "P117": "把市集買回來的野餐午餐攤開，三個人圍坐樹蔭下開動。",
-    "P118": "滿滿一桌市集買回來的野餐午餐，在樹蔭下邊吹風邊吃好滿足。",
+    "P118": "擺滿整張野餐墊的市集午餐，在樹蔭下邊吹風邊吃好滿足。",
     "P120": "吃飽精神來了，美美突然在野餐墊上跳起《Bad》的抖胸。",
     "P121": "這張也是《Bad》抖胸連拍，瞇眼表情超好笑。",
     "P123": "媽媽、美美、弟弟靠在一起來張貼臉合照。",
-    "P124": "準備玩沙前，弟弟先換上亮藍色印花褲打赤腳。",
+    "P124": "準備玩沙前，弟弟先在牛仔褲外套上亮藍色印花玩沙褲、打起赤腳。",
     "P127": "正午的樹蔭草地，四周都是鋪野餐墊歇腳的人。",
     "P130": "媽媽散步經過園區裡的石獅。",
     "P131": "往樹冠抬頭看，松林筆直切開藍天。",
-    "P133": "市集裡的「經典傅家刈包」立牌。",
+    "P133": "市集裡的「豪手藝・經典傳家刈包」立牌。",
     "P137": "趁孩子去探險，爸媽難得在樹林草地前自拍一張。",
     "P140": "媽媽拍下我們今天的樹下野餐基地。",
 
     # Ch.3 (12)
-    "P143": "愛心沙坑開工！最左邊是美美、最右邊是弟弟，中間兩位是現場新認識的小玩伴。",
+    "P143": "愛心沙坑開工！最左邊是美美、最右邊是弟弟，中間兩位是現場新認識的玩伴。",
     "P150": "埋頭挖沙的側臉，每個人都當成大工程在做。",
     "P156": "同一時間，媽媽在樹蔭野餐墊上難得放空微笑。",
     "P157": "樹影灑滿市集大道，逛街的人潮慢慢多了起來。",
@@ -113,12 +113,12 @@ PHOTO_CAPTIONS = {
     "P171": "弟弟直接趴在沙坑裡，腳上沾滿細沙還不忘比 YA。",
     "P173": "午後斜陽穿過樹葉灑下來，逆光裡的媽媽很放鬆。",
     "P180": "玩完沙排隊洗腳，媽媽在池邊幫忙開水沖乾淨。",
-    "P191": "回到野餐墊，媽媽細心幫弟弟擦乾腳、換回牛仔褲。",
+    "P191": "洗完腳回到野餐墊，媽媽在推車旁幫弟弟整理。",
     "P195": "收工回頭一看，整個愛心沙坑中間已被挖成一座小迷宮。",
     "P198": "近拍才發現，四個小朋友真的挖出好幾個互相貫通的地下沙洞。",
 
     # Ch.4 (14)
-    "P208": "洗完腳換回牛仔褲，弟弟拿到一支甜筒冰淇淋笑得超開懷。",
+    "P208": "洗完腳脫掉玩沙褲，弟弟拿到一支甜筒冰淇淋笑得超開懷。",
     "P209": "木架市集街區，媽媽經過「野事 Yeshi」攤位。",
     "P212": "草地上的主視覺背板：《月光・山市集｜入山尋光》。",
     "P217": "在花藝背板前留下這趟最珍貴的一家四口全家福，美美和弟弟手上還各握著甜筒。",
@@ -130,7 +130,7 @@ PHOTO_CAPTIONS = {
     "P234": "接著換弟弟主動接手，雙手抓住拉桿變身小小搬運工。",
     "P238": "整路彎著腰自己推白色推車，架勢十足。",
     "P248": "美美走在前頭、弟弟推著推車緊跟在後，兩道小小的背影走進高樹林道。",
-    "P255": "在 32 號「子織 Baccabi'u」攤位前停下來看手作小物，攤主也笑著看鏡頭。",
+    "P255": "在「子織 Baccabi'u」攤位前停下來看手作小物，攤主也笑著看鏡頭。",
     "P263": "午後暖逆光裡，美美接手推推車、媽媽牽著弟弟穿過市集長廊。",
 
     # Ch.5 (11)
@@ -141,7 +141,7 @@ PHOTO_CAPTIONS = {
     "P279": "下午四點出頭的黃金光線，把荷花池映成一面藍天與金樹冠的鏡子。",
     "P282": "美美、弟弟和戴眼鏡的新玩伴圍在大樹幹旁拿小樹枝研究，三個人同時笑開。",
     "P293": "媽媽側拍孩子們趴在池岸石塊上專心看水。",
-    "P300": "回到市集 3 號「大山北月」攤位，鎖定柑橘大福跟柑橘香腸。",
+    "P300": "回到市集「大山北月」攤位，鎖定柑橘大福跟柑橘香腸。",
     "P303": "大草坪撿到一顆大松果，弟弟高高舉著跑起來。",
     "P304": "跪在草皮上一手舉松果、一手比 YA。",
     "P308": "天色慢慢轉成淡藍微橘，草坪大天幕拉出乾淨的傍晚輪廓。",
@@ -149,7 +149,7 @@ PHOTO_CAPTIONS = {
     # Ch.6 (8)
     "P309": "市集木攤亮起暖黃燈泡，弟弟大口咬開大山北月的柑橘大福，露出滿滿橘子果肉。",
     "P310": "兩個人各自捧著柑橘大福吃得很滿足。",
-    "P318": "天色轉暗後再點兩支剛烤好的柑橘香腸，在攤前開心比 YA。",
+    "P318": "天色轉暗後再點兩支剛烤好的柑橘香腸，姐弟在攤前開心合照。",
     "P319": "傍晚點燈後的松林市集，整排暖黃燈串亮起來特別迷人。",
     "P320": "坐在白色推車上大口啃香腸，弟弟翹腳舉香腸的樣子超有戲。",
     "P326": "燈下推車並肩吃香腸，兩張正臉都吃得津津有味。",
@@ -162,24 +162,34 @@ VIDEO_CAPTIONS = {
     "V05": "藍天、高樹與整排白色帳篷，把森林市集拉出開闊節奏。",
     "V06": "「味旅」鍋煮奶茶攤位，肉桂與香料杯擺得很精緻。",
     "V09": "樹蔭野餐墊上擺滿剛買回來的午餐與飲料。",
-    "V10": "沙坑玩到一半，美美笑著走向爸爸鏡頭，媽媽就在後方看顧。",
+    "V10": "沙坑玩到一半，美美笑著一路跑向爸爸鏡頭。",
     "V12": "愛心沙坑近距離直擊：姐弟跟玩伴聯手開挖第二條貫通沙道。",
     "V13": "躺下來仰望午後樹冠，微風吹過枝葉輕輕搖曳。",
-    "V14": "樹蔭下的木造盪鞦韆，美美盪得超開心，弟弟也在後方一起盪。",
+    "V14": "樹蔭下的木造盪鞦韆，美美一個人盪得超開心。",
     "V15": "林蔭大道上，弟弟對著媽媽鏡頭舉手擺出可愛姿勢。",
     "V16": "美美走在前頭、弟弟拉著白色推車跟在後面，很有出遊小隊的感覺。",
     "V17": "「不要嚇牠，你嚇牠就跑走了！」枯草堆裡發現野生小青蛙的現場對話。",
-    "V21": "四個小朋友並排蹲在荷花池石岸邊，全神貫注盯著水面。",
+    "V21": "四個小朋友圍在荷花池石岸邊，全神貫注盯著水面。",
     "V26": "貼近荷花池岸，美美、弟弟和玩伴一起探頭觀察水中動靜。",
     "V27": "池畔弧形岸邊的安靜片刻，大家低頭看水看了好久。",
     "V28": "水面漂著一片大綠荷葉，倒映著藍天與淡淡漣漪。",
     "V30": "從荷花池對岸一路跑回來，美美跟弟弟迎面笑著衝向鏡頭。",
     "V31": "弟弟在草地上加速跑向爸爸鏡頭，跑近時臉超清楚。",
     "V32": "切開來能看到整瓣橘子的柑橘大福特寫。",
-    "V33": "站在「橘子麻糬」攤前，弟弟雙手捧著大福笑得眼睛彎彎。",
+    "V33": "站在大山北月攤前，弟弟雙手捧著柑橘大福笑得眼睛彎彎。",
     "V34": "亮起燈串的市集走道，美美舉起剛烤好的柑橘香腸甜笑。",
     "V35": "弟弟也捧著自己的柑橘香腸，開心對鏡頭晃呀晃。",
     "V36": "傍晚收尾彩蛋：姐弟並肩坐在白色推車上大口吃香腸做表情。",
+}
+
+# Unified hand-drawn line SVG rubber stamps for 《尋光護照》 (100% consistent across all OS/devices)
+STAMP_SVGS = {
+    "ch1": '<svg class="stamp-svg" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 22c0-6.5 4-11 9-11s9 4.5 9 11c0 4.2-3.8 7-9 7s-9-2.8-9-7Z"/><path d="M18 11c0-2.5 1.8-4 3.5-4M14.5 19.5h.01M21.5 19.5h.01M16.5 22.5l1.5 1.4 1.5-1.4"/></svg>',
+    "ch2": '<svg class="stamp-svg" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="24" height="17" rx="3.5"/><path d="M6 18h24M17 10v17"/><circle cx="11.5" cy="14" r="1.4"/><circle cx="23" cy="22.5" r="2"/></svg>',
+    "ch3": '<svg class="stamp-svg" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 28.5C18 28.5 7.5 22.2 7.5 14.8a5.8 5.8 0 0 1 10.5-3.4 5.8 5.8 0 0 1 10.5 3.4c0 7.4-10.5 13.7-10.5 13.7Z"/><path d="M13 18c2-1.8 8-1.8 10 0"/></svg>',
+    "ch4": '<svg class="stamp-svg" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="13" width="17" height="12" rx="2"/><path d="M26 15l3.5-5.5h3"/><circle cx="13" cy="28" r="2.2"/><circle cx="23" cy="28" r="2.2"/></svg>',
+    "ch5": '<svg class="stamp-svg" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12.5" cy="13.5" r="3"/><circle cx="23.5" cy="13.5" r="3"/><path d="M8.5 19.5c0-3.2 4.2-5.5 9.5-5.5s9.5 2.3 9.5 5.5c0 4.5-4.2 7.5-9.5 7.5s-9.5-3-9.5-7.5Z"/><path d="M13.5 21.5c2 1.6 7 1.6 9 0"/></svg>',
+    "ch6": '<svg class="stamp-svg" viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="23.5" cy="11.5" r="4.5"/><path d="M12.5 28V15M8 22l4.5-7.5L17 22M6.5 26.5L12.5 18l6 8.5M23.5 28v-6M20 26.5l3.5-5 3.5 5"/></svg>',
 }
 
 # Highlights (main stream) + Pouch (expandable per chapter) = 81 photos exactly
@@ -189,7 +199,7 @@ CHAPTERS = [
         "id": "ch1",
         "num": "01",
         "short": "入山尋光",
-        "stamp_icon": "🐣",
+        "stamp_icon": "✦",
         "stamp_name": "山林雞蛋糕",
         "sky": "day",
         "time": "11:18 – 12:23",
@@ -197,11 +207,11 @@ CHAPTERS = [
         "note": "一走進北埔麻布山林的樹蔭大道，美美跟弟弟馬上往前衝。先盪一輪木造鞦韆、買了山林小舖的動物派對雞蛋糕，鋪開野餐墊拆寶可夢撲克牌，接著又把林間水泥圈當成平衡木玩了一整個早上。",
         "blocks": [
             ("pair", ["P001", "P002"]),
-            ("reel", ["V01", "V05", "V06"], "上午 6 秒動態拍立得膠捲（林蔭進場・市集帳篷・味旅奶茶）"),
             ("trio", ["P011", "P016", "P017"]),
             ("pair", ["P025", "P048"]),
             ("hero_photo", ["P070"]),
             ("pair", ["P093", "P104"]),
+            ("reel", ["V01", "V05", "V06"], "上午 6 秒動態拍立得膠捲（林蔭進場・市集帳篷・味旅奶茶）"),
         ],
         "pouch": ["P033", "P035", "P040", "P054", "P066", "P069", "P079", "P105", "P106", "P108", "P109", "P111", "P114", "P116"],
         "pouch_label": "展開上午草地與市集更多相片",
@@ -210,12 +220,12 @@ CHAPTERS = [
         "id": "ch2",
         "num": "02",
         "short": "樹下午餐",
-        "stamp_icon": "🍱",
+        "stamp_icon": "✦",
         "stamp_name": "樹下野餐墊",
         "sky": "day",
         "time": "12:48 – 13:59",
         "title": "樹下野餐午餐與兩人偷閒時刻",
-        "note": "中午回到樹蔭下攤開市集買來的野餐午餐，吃飽後美美突然在野餐墊上跳起《Bad》的抖胸逗笑大家。趁著孩子準備換裝，媽媽去附近晃了一圈，爸媽也在樹林草地前留下一張難得的雙人自拍。",
+        "note": "中午回到樹蔭下攤開市集買來的野餐午餐，吃飽後美美突然在野餐墊上跳起《Bad》的抖胸逗笑大家。趁著孩子套上玩沙褲準備去探險，媽媽去附近晃了一圈，爸媽也在樹林草地前留下一張難得的雙人自拍。",
         "blocks": [
             ("pair", ["P117", "P118"]),
             ("reel", ["V09"], "正午樹蔭野餐墊 6 秒動態拍立得"),
@@ -230,17 +240,18 @@ CHAPTERS = [
         "id": "ch3",
         "num": "03",
         "short": "愛心沙坑",
-        "stamp_icon": "🏖️",
+        "stamp_icon": "✦",
         "stamp_name": "愛心沙坑隧道",
         "sky": "day",
-        "time": "14:04 – 15:01",
+        "time": "13:50 – 15:01",
         "title": "愛心沙坑大工程 × 媽媽草地放空",
-        "note": "換好玩沙褲、打起赤腳，美美和弟弟在愛心沙坑認識了兩位新玩伴，四個人埋頭開挖貫通地下隧道；媽媽則在樹蔭野餐墊上享受片刻放空。收工後一起在戶外洗腳池沖乾淨、換回牛仔褲，回頭一看才發現這座沙坑迷宮挖得有模有樣。",
+        "note": "套好玩沙褲、打起赤腳，美美和弟弟在愛心沙坑認識了兩位新玩伴，四個人埋頭開挖貫通地下隧道；媽媽則在樹蔭野餐墊上享受片刻放空。收工後一起在戶外洗腳池沖乾淨、脫掉玩沙褲，回頭一看才發現這座沙坑迷宮挖得有模有樣。",
         "blocks": [
-            ("pair", ["P143", "P150"]),
+            ("audio_single", ["V10"]),
             ("audio_wide", ["V12"]),
+            ("pair", ["P143", "P150"]),
             ("pair", ["P156", "P171"]),
-            ("audio_and_reel", ["V10"], ["V13"]),
+            ("reel", ["V13"], "午後躺看樹冠 6 秒動態拍立得"),
             ("pair", ["P180", "P191"]),
             ("sandpit_compare", ["P195", "P198"]),
         ],
@@ -251,20 +262,20 @@ CHAPTERS = [
         "id": "ch4",
         "num": "04",
         "short": "全家福與推車",
-        "stamp_icon": "🛒",
+        "stamp_icon": "✦",
         "stamp_name": "小小搬運工",
         "sky": "day",
         "time": "15:07 – 15:41",
         "title": "冰淇淋、全家福與小小搬運工",
         "note": "洗完腳立刻補上一支甜筒冰淇淋，接著在《月光・山市集》花藝背板前拍下這天最棒的一家四口全家福。沿著林間步道移動時，弟弟自告奮勇接手白色推車，一路認真推著走在美美後面。",
         "blocks": [
+            ("audio_and_reel", ["V14"], ["V15"], "林蔭大道 6 秒動態拍立得"),
             ("pair", ["P208", "P212"]),
             ("hero_photo", ["P217"]),
-            ("audio_single", ["V14"]),
             ("pair", ["P220", "P232"]),
             ("pair", ["P234", "P238"]),
-            ("reel", ["V15", "V16"], "林蔭步道 6 秒動態拍立得膠捲（可愛定格・小隊出發）"),
             ("pair", ["P248", "P263"]),
+            ("reel", ["V16"], "林蔭小隊出發 6 秒動態拍立得"),
         ],
         "pouch": ["P209", "P225", "P227", "P229", "P255"],
         "pouch_label": "展開林道與手作市集更多相片",
@@ -273,7 +284,7 @@ CHAPTERS = [
         "id": "ch5",
         "num": "05",
         "short": "荷花池找青蛙",
-        "stamp_icon": "🐸",
+        "stamp_icon": "✦",
         "stamp_name": "枯草小青蛙",
         "sky": "golden",
         "time": "15:45 – 16:37",
@@ -282,11 +293,11 @@ CHAPTERS = [
         "blocks": [
             ("pair", ["P268", "P269"]),
             ("frog_feature", ["P274"], ["V17"]),
+            ("audio_single", ["V21"]),
             ("pair", ["P279", "P282"]),
-            ("audio_pair", ["V21", "V26"]),
-            ("reel", ["V27", "V28"], "荷花池畔 6 秒動態拍立得（弧形石岸・大荷葉漣漪）"),
-            ("trio", ["P303", "P304", "P308"]),
+            ("audio_and_reel", ["V26"], ["V27", "V28"], "荷花池畔 6 秒動態拍立得（弧形石岸・大荷葉漣漪）"),
             ("audio_pair", ["V30", "V31"]),
+            ("trio", ["P303", "P304", "P308"]),
         ],
         "pouch": ["P278", "P293", "P300"],
         "pouch_label": "展開荷花池與市集攤位更多相片",
@@ -295,7 +306,7 @@ CHAPTERS = [
         "id": "ch6",
         "num": "06",
         "short": "點燈與明月",
-        "stamp_icon": "🌕",
+        "stamp_icon": "✦",
         "stamp_name": "樹梢明月",
         "sky": "twilight",
         "time": "16:43 – 17:14",
@@ -303,9 +314,9 @@ CHAPTERS = [
         "note": "天色轉成藍調，整排松林市集亮起暖黃燈串。最後一站鎖定「大山北月」的柑橘大福與柑橘香腸，姐弟並肩坐在白色推車上吃得超滿足。走往出口前抬頭一看，樹冠之間剛好框住一輪圓月，替《月光・山市集》畫下最剛好的句點。",
         "blocks": [
             ("pair", ["P309", "P310"]),
-            ("reel", ["V32", "V33", "V34", "V35", "V36"], "傍晚點燈 6 秒動態膠捲（柑橘大福 → 烤香腸 → 推車收尾）"),
             ("pair", ["P318", "P319"]),
             ("pair", ["P320", "P326"]),
+            ("reel", ["V32", "V33", "V34", "V35", "V36"], "傍晚點燈 6 秒動態膠捲（柑橘大福 → 烤香腸 → 推車收尾）"),
             ("finale", ["P328", "P329"]),
         ],
         "pouch": [],
@@ -350,11 +361,11 @@ def render_photo_card(pid: str, seed: int, featured: bool = False, extra_cls: st
     cls = f"polaroid reveal-card {tilt}" + (" polaroid-featured" if featured else "") + (f" {extra_cls}" if extra_cls else "")
     cap_html = f'<p class="polaroid-cap">{cap}</p>' if show_caption else ""
     return f"""
-      <figure class="{cls}" data-lb-index="{lb_i}" data-pid="{pid}" tabindex="0" role="button" aria-label="放大檢視：{cap}">
+      <figure class="{cls}" data-lb-index="{lb_i}" data-pid="{pid}">
         <span class="washi-strip {tape}" aria-hidden="true"></span>
-        <div class="polaroid-frame">
+        <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：{cap}">
           <img src="{p['file']}" alt="{cap}" width="{p['width']}" height="{p['height']}" loading="lazy" decoding="async" />
-        </div>
+        </button>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
             <span class="meta-left"><span class="meta-num">{film_no}</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">{p['time']}</span></span>
@@ -370,7 +381,9 @@ def render_audio_video_card(vid: str, wide: bool = False, cinema_v17: bool = Fal
     cap = html.escape(VIDEO_CAPTIONS[vid])
     src_lbl = SRC_BADGE[v["source"]]
     cls = "video-card reveal-card video-card-audio" + (" video-card-wide" if wide else "") + (" video-card-cinema" if cinema_v17 else "")
-    frame_cls = "video-stage video-stage-land" if v["orient"] == "landscape" else "video-stage video-stage-port"
+    is_port = v["orient"] != "landscape"
+    frame_cls = "video-stage video-stage-port" if is_port else "video-stage video-stage-land"
+    poster_bg_attr = f' data-poster-bg="{v["poster"]}"' if is_port else ""
 
     track_html = ""
     cinema_overlay = ""
@@ -397,10 +410,10 @@ def render_audio_video_card(vid: str, wide: bool = False, cinema_v17: bool = Fal
                 f'<span class="cue-ts">{c["label"]}</span><span class="cue-txt">{html.escape(c["text"])}</span></button>'
             )
         transcript_strip = f"""
-        <div class="cinema-transcript" id="v17Transcript" aria-label="青蛙對話時間軸台詞（點擊可跳至該秒）">
+        <section class="cinema-transcript" id="v17Transcript" aria-label="青蛙對話時間軸台詞（點擊可跳至該秒）">
           <div class="cinema-transcript-hd">點擊任一句即可跳轉畫面</div>
           <div class="cinema-cue-list">{''.join(cue_items)}</div>
-        </div>"""
+        </section>"""
 
     v_id_attr = ' id="v17Video"' if cinema_v17 else ""
     return f"""
@@ -412,7 +425,7 @@ def render_audio_video_card(vid: str, wide: bool = False, cinema_v17: bool = Fal
             <span class="meta-src">{src_lbl}</span>
           </div>{cinema_controls}
         </div>
-        <div class="{frame_cls}">
+        <div class="{frame_cls}"{poster_bg_attr}>
           <video{v_id_attr} controls playsinline preload="metadata" poster="{v['poster']}" width="{v['width']}" height="{v['height']}">
             <source src="{v['file']}" type="video/mp4" />{track_html}
           </video>{cinema_overlay}
@@ -444,31 +457,34 @@ def render_reel_strip(vids: list, heading: str) -> str:
             </div>
           </article>""")
     scroll_hint = '<span class="reel-hint">← 左右滑動看膠捲 →</span>' if len(vids) > 1 else ""
+    single_cls = " is-single" if len(vids) == 1 else ""
     return f"""
-      <div class="reel-band">
+      <div class="reel-band{single_cls}">
         <div class="reel-head">
           <span class="reel-title">🎞️ {html.escape(heading)}</span>
           {scroll_hint}
         </div>
-        <div class="reel-track" tabindex="0" role="region" aria-label="{html.escape(heading)}">
+        <section class="reel-track" tabindex="0" aria-label="{html.escape(heading)}">
           {''.join(items)}
-        </div>
+        </section>
       </div>"""
 
 
-def render_pin_note(title: str, body: str, tag: str, style: str = "brass", tilt: str = "note-tilt-r", extra_html: str = "") -> str:
+def render_pin_note(title: str, body: str, tag: str, style: str = "brass", tilt: str = "note-tilt-r", extra_html: str = "", note_id: str = "") -> str:
     pin_el = (
         '<span class="brass-pin" aria-hidden="true"><span class="brass-pin-head"></span></span>'
         if style == "brass"
         else '<span class="washi-strip tape-amber note-washi" aria-hidden="true"></span>'
     )
+    aria_attr = f' aria-labelledby="{note_id}"' if note_id else ""
+    h3_id_attr = f' id="{note_id}"' if note_id else ""
     return f"""
       <div class="pin-note-wrap reveal-card {tilt}">
         <span class="pin-note-back" aria-hidden="true"></span>
-        <aside class="pin-note">
+        <aside class="pin-note"{aria_attr}>
           {pin_el}
           <div class="pin-note-tag">{html.escape(tag)}</div>
-          <h3 class="pin-note-title">{html.escape(title)}</h3>
+          <h3 class="pin-note-title"{h3_id_attr}>{html.escape(title)}</h3>
           <p class="pin-note-body">{html.escape(body)}</p>
           {extra_html}
         </aside>
@@ -479,12 +495,15 @@ def render_bad_flip_block(p1_id: str, p2_id: str) -> str:
     p1, p2 = PMAP[p1_id], PMAP[p2_id]
     cap1 = html.escape(PHOTO_CAPTIONS[p1_id])
     cap2 = html.escape(PHOTO_CAPTIONS[p2_id])
+    tm = p1["time"]
+    film_rng = f"No.{LB_INDEX[p1_id] + 1:02d}–{LB_INDEX[p2_id] + 1:02d}"
     note = render_pin_note(
         "美美《Bad》抖胸二連拍",
         "吃飽飯在野餐墊上突然開啟唱跳模式，雙手一擺加上經典瞇眼表情，旁邊全場笑翻。點一下相片就能手動切換兩格，或是按「連拍抖胸」看動起來的樣子！",
         "野餐墊笑點便箋",
         style="brass",
         tilt="note-tilt-r",
+        note_id="noteBadTitle",
         extra_html="""
         <div class="note-actions">
           <button type="button" class="craft-btn craft-btn-primary" id="badFlipBtn">👆 切換動作（1 / 2）</button>
@@ -494,16 +513,16 @@ def render_bad_flip_block(p1_id: str, p2_id: str) -> str:
     return f"""
       <div class="feature-split feature-bad">
         <div class="bad-stage-wrap">
-          <div class="polaroid polaroid-featured tilt-l bad-card" id="badFlipCard" data-frame="0">
+          <div class="polaroid polaroid-featured tilt-l bad-card" id="badFlipCard" data-frame="0" data-time="{tm}">
             <span class="washi-strip tape-amber" aria-hidden="true"></span>
-            <div class="bad-frame-box" id="badTapZone" role="button" tabindex="0" aria-label="點擊切換美美 Bad 抖胸連拍兩格">
+            <button type="button" class="bad-frame-box" id="badTapZone" aria-label="點擊切換美美 Bad 抖胸連拍兩格">
               <img src="{p1['file']}" alt="{cap1}" width="{p1['width']}" height="{p1['height']}" loading="lazy" decoding="async" class="bad-img bad-img-a is-active" />
               <img src="{p2['file']}" alt="{cap2}" width="{p2['width']}" height="{p2['height']}" loading="lazy" decoding="async" class="bad-img bad-img-b" />
-              <span class="bad-frame-pill" id="badFramePill">第 1 格 · 13:02</span>
-            </div>
+              <span class="bad-frame-pill" id="badFramePill">第 1 格 · {tm}</span>
+            </button>
             <div class="polaroid-meta">
               <div class="polaroid-meta-top">
-                <span class="meta-time">13:02 · 兩格手翻動卡</span>
+                <span class="meta-left"><span class="meta-num">{film_rng}</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">{tm} · 兩格手翻動卡</span></span>
                 <div class="bad-mini-links">
                   <button type="button" class="mini-lb-btn" data-open-lb="{LB_INDEX[p1_id]}">放大格 1</button>
                   <button type="button" class="mini-lb-btn" data-open-lb="{LB_INDEX[p2_id]}">放大格 2</button>
@@ -521,12 +540,15 @@ def render_sandpit_compare_block(p1_id: str, p2_id: str) -> str:
     p1, p2 = PMAP[p1_id], PMAP[p2_id]
     cap1 = html.escape(PHOTO_CAPTIONS[p1_id])
     cap2 = html.escape(PHOTO_CAPTIONS[p2_id])
+    tm = p1["time"] if p1["time"] == p2["time"] else f"{p1['time']} – {p2['time']}"
+    film_rng = f"No.{LB_INDEX[p1_id] + 1:02d}–{LB_INDEX[p2_id] + 1:02d}"
     note = render_pin_note(
         "愛心沙坑開箱成果",
         "四個小朋友埋頭挖了快一小時，遠看是整座愛心迷宮，蹲下來近看才發現底下真的打通了好幾條相連的地下沙洞。左右拉動滑桿，就能從全景拉開特寫看隧道！",
         "沙坑工程驗收單",
         style="washi",
         tilt="note-tilt-l",
+        note_id="noteSandpitTitle",
         extra_html=f"""
         <div class="note-actions">
           <button type="button" class="craft-btn" data-compare-set="12">看全景</button>
@@ -542,7 +564,7 @@ def render_sandpit_compare_block(p1_id: str, p2_id: str) -> str:
       <div class="feature-split feature-sandpit">
         <div class="compare-polaroid polaroid polaroid-featured tilt-none">
           <span class="washi-strip tape-fir" aria-hidden="true"></span>
-          <div class="compare-stage" id="sandCompare" style="--split: 52%;">
+          <div class="compare-stage" id="sandCompare">
             <img src="{p1['file']}" alt="{cap1}" width="{p1['width']}" height="{p1['height']}" loading="lazy" class="compare-img compare-base">
             <img src="{p2['file']}" alt="{cap2}" width="{p2['width']}" height="{p2['height']}" loading="lazy" class="compare-img compare-top">
             <span class="compare-tag compare-tag-l">貫通隧道近拍</span>
@@ -555,7 +577,7 @@ def render_sandpit_compare_block(p1_id: str, p2_id: str) -> str:
           </div>
           <div class="polaroid-meta">
             <div class="polaroid-meta-top">
-              <span class="meta-time">14:59 – 15:01 · 左右拉動開箱</span>
+              <span class="meta-left"><span class="meta-num">{film_rng}</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">{tm} · 左右拉動開箱</span></span>
               <span class="meta-src">爸爸手機</span>
             </div>
             <p class="polaroid-cap">從整座愛心沙坑全景拉開，直擊四個小朋友聯手挖通的地下隧道。</p>
@@ -568,26 +590,28 @@ def render_sandpit_compare_block(p1_id: str, p2_id: str) -> str:
 def render_frog_feature_block(pid: str, vid: str) -> str:
     p = PMAP[pid]
     cap = html.escape(PHOTO_CAPTIONS[pid])
+    film_no = f"No.{LB_INDEX[pid] + 1:02d}"
     quote_note = render_pin_note(
         "「不要嚇牠，你嚇牠就跑走了！」",
         "「牠剛才在水裡面跳耶！」「哪裡？」「這裡啦！這個應該是剛剛的第一隻！」——荷花池畔枯草堆裡，姐弟跟新認識的玩伴蹲成一排輕聲細語，連這段最真實的童言童語都原汁原味收進來了。",
         "池畔金句便箋",
         style="brass",
         tilt="note-tilt-r",
+        note_id="noteFrogTitle",
     )
     frog_card = f"""
       <div class="polaroid polaroid-featured tilt-l frog-card">
         <span class="washi-strip tape-fir" aria-hidden="true"></span>
-        <div class="frog-stage" id="frogStage" data-fx="47" data-fy="58" data-active="false">
+        <div class="frog-stage" id="frogStage" data-fx="47" data-fy="58" data-active="false" data-src="{p['file']}">
           <img src="{p['file']}" alt="{cap}" width="{p['width']}" height="{p['height']}" loading="lazy" decoding="async" class="frog-img" />
-          <div class="frog-lens" id="frogLens" aria-hidden="true" style="background-image:url('{p['file']}')"></div>
-          <div class="frog-ring" id="frogRing" aria-hidden="true" style="left:47%;top:58%;">
+          <div class="frog-lens" id="frogLens" aria-hidden="true"></div>
+          <div class="frog-ring" id="frogRing" aria-hidden="true">
             <span class="frog-ring-label">找到小青蛙！</span>
           </div>
         </div>
         <div class="polaroid-meta">
           <div class="polaroid-meta-top">
-            <span class="meta-time">{p['time']} · 枯草尋寶放大鏡</span>
+            <span class="meta-left"><span class="meta-num">{film_no}</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">{p['time']} · 枯草尋寶放大鏡</span></span>
             <div class="bad-mini-links">
               <button type="button" class="craft-btn craft-btn-sm" id="frogHintBtn" aria-pressed="false">🔍 聚焦小青蛙</button>
               <button type="button" class="mini-lb-btn" data-open-lb="{LB_INDEX[pid]}">看大圖</button>
@@ -643,7 +667,8 @@ def render_chapter(ch: dict) -> str:
             parts.append(f'<div class="video-grid-2">{cards}</div>')
         elif kind == "audio_and_reel":
             a_card = render_audio_video_card(blk[1][0], wide=False)
-            r_card = render_reel_strip(blk[2], "躺看樹冠 6 秒動態拍立得")
+            r_heading = blk[3] if len(blk) > 3 else "6 秒動態拍立得"
+            r_card = render_reel_strip(blk[2], r_heading)
             parts.append(f'<div class="audio-reel-split">{a_card}{r_card}</div>')
         elif kind == "bad_flip":
             parts.append(render_bad_flip_block(blk[1][0], blk[1][1]))
@@ -707,7 +732,7 @@ def build_footprint_map() -> str:
     stops = [
         ("ch1", "01", "11:18", "入山尋光", "林蔭大道・雞蛋糕・野餐墊", 95, 195),
         ("ch2", "02", "12:48", "樹下午餐", "《Bad》抖胸・爸媽自拍", 248, 118),
-        ("ch3", "03", "14:04", "愛心沙坑", "貫通隧道・草地放空", 412, 206),
+        ("ch3", "03", "13:50", "愛心沙坑", "貫通隧道・草地放空", 412, 206),
         ("ch4", "04", "15:07", "全家福與推車", "甜筒・花藝背板・搬運工", 568, 120),
         ("ch5", "05", "15:45", "荷花池找青蛙", "黃金池面・保護色小青蛙", 726, 204),
         ("ch6", "06", "16:43", "點燈與明月", "柑橘美食・樹梢圓月", 884, 116),
@@ -724,15 +749,16 @@ def build_footprint_map() -> str:
             <circle cx="{cx}" cy="{cy}" r="22" class="map-pin-halo" />
             <circle cx="{cx}" cy="{cy}" r="16" fill="{fill}" stroke="{stroke}" stroke-width="2.5" class="map-pin-dot" />
             <text x="{cx}" y="{cy + 5}" text-anchor="middle" fill="{text_fill}" font-size="12" font-weight="700">{num}</text>
-            <text x="{cx}" y="{cy + 36}" text-anchor="middle" class="map-pin-title">{title}</text>
-            <text x="{cx}" y="{cy + 52}" text-anchor="middle" class="map-pin-time">{tm}</text>
+            <text x="{cx}" y="{cy + 37}" text-anchor="middle" class="map-pin-title">{title}</text>
+            <text x="{cx}" y="{cy + 54}" text-anchor="middle" class="map-pin-time">{tm}</text>
           </a>""")
+        sub_html = "・".join(f'<span class="nw">{part}</span>' for part in sub.split("・"))
         pills_html.append(f"""
           <a href="#{cid}" class="map-stop-card{' map-stop-moon' if is_moon else ''}">
             <span class="map-stop-num">{num}</span>
             <span class="map-stop-text">
-              <strong>{title}</strong>
-              <small>{tm} · {sub}</small>
+              <span class="map-stop-head"><strong>{title}</strong><span class="map-stop-time">{tm}</span></span>
+              <small>{sub_html}</small>
             </span>
           </a>""")
 
@@ -752,9 +778,14 @@ def build_footprint_map() -> str:
           <svg viewBox="0 0 980 280" class="map-svg" role="group" aria-label="麻布山林六個站點的手繪散步路線圖">
             <defs>
               <linearGradient id="skyWash" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#e3ece2" stop-opacity="0.7" />
-                <stop offset="68%" stop-color="#f2e7ce" stop-opacity="0.6" />
-                <stop offset="100%" stop-color="#192a3d" stop-opacity="0.88" />
+                <stop offset="0%" stop-color="#e3ece2" stop-opacity="0.72" />
+                <stop offset="72%" stop-color="#f2e7ce" stop-opacity="0.68" />
+                <stop offset="100%" stop-color="#192a3d" stop-opacity="0.90" />
+              </linearGradient>
+              <linearGradient id="skyWashDark" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1f3128" stop-opacity="0.96" />
+                <stop offset="68%" stop-color="#2c2a21" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#142234" stop-opacity="0.98" />
               </linearGradient>
             </defs>
             <rect x="8" y="8" width="964" height="264" rx="18" fill="url(#skyWash)" class="map-bg-rect" />
@@ -794,14 +825,14 @@ def build_passport_section() -> str:
         slots.append(f"""
           <a href="#{ch['id']}" class="stamp-slot" data-stamp-slot="{ch['id']}">
             <div class="stamp-ring">
-              <span class="stamp-emoji" aria-hidden="true">{ch['stamp_icon']}</span>
+              <span class="stamp-icon-wrap" aria-hidden="true">{STAMP_SVGS[ch['id']]}</span>
               <span class="stamp-ch">CH.{ch['num']}</span>
               <span class="stamp-word">{ch['stamp_name']}</span>
             </div>
             <span class="stamp-state">尚未集章</span>
           </a>""")
     return f"""
-    <section class="passport-section" id="passport" aria-labelledby="passportTitle">
+    <section class="passport-section" id="passport" data-sky="day" aria-labelledby="passportTitle">
       <div class="passport-booklet">
         <span class="brass-pin passport-pin" aria-hidden="true"><span class="brass-pin-head"></span></span>
         <div class="passport-head">
@@ -855,9 +886,12 @@ def build_html() -> str:
   <title>麻布山林｜月光・山市集記</title>
   <meta name="description" content="2026.11.22 友達麻布山林・入山尋光：六小時森林市集、愛心沙坑、荷花池找青蛙與樹梢明月的家庭紀錄。" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vinceof36.github.io/mabu-forest-2026/" />
   <meta property="og:title" content="麻布山林｜月光・山市集記" />
   <meta property="og:description" content="2026.11.22 · 友達麻布山林・入山尋光，81 張光影與 22 段現場動態。" />
-  <meta property="og:image" content="assets/og-cover.jpg" />
+  <meta property="og:image" content="https://vinceof36.github.io/mabu-forest-2026/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
@@ -896,12 +930,12 @@ def build_html() -> str:
     </div>
     <div class="hero-content">
       <div class="hero-badge">2026.11.22 · 友達麻布山林・入山尋光</div>
-      <h1 class="hero-title">麻布山林｜月光・山市集記</h1>
-      <p class="hero-sub">從上午十一點走進林蔭晨光、愛心沙坑開挖隧道、荷花池畔找到保護色小青蛙，一直到點起暖黃燈串與樹梢一輪明月。</p>
+      <h1 class="hero-title"><span class="title-seg">麻布山林</span><span class="title-sep" aria-hidden="true">｜</span><span class="title-seg">月光・山市集記</span></h1>
+      <p class="hero-sub"><span class="nw">從上午十一點走進林蔭晨光、</span><span class="nw">愛心沙坑開挖隧道、</span><span class="nw">荷花池畔找到保護色小青蛙，</span><span class="nw">一直到點起暖黃燈串與樹梢明月。</span></p>
       <div class="hero-stats">
         <span>🌲 6 小時山林漫步</span>
         <span>📷 81 張完整光影</span>
-        <span>🎬 22 段 60fps 動態</span>
+        <span>🎬 22 段現場動態</span>
       </div>
       <a href="#footprint-map" class="hero-cta">展開一日足跡 ↓</a>
     </div>
@@ -1028,10 +1062,15 @@ body {
     radial-gradient(circle at 15% 10%, rgba(223, 163, 40, 0.06), transparent 42%),
     radial-gradient(circle at 85% 30%, rgba(29, 71, 52, 0.05), transparent 45%);
   line-height: 1.72;
+  line-break: strict;
+  overflow-wrap: break-word;
   transition: background-color 0.7s ease, color 0.4s ease;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
+.nw { display: inline-block; }
+h1, h2, h3, .hero-sub { text-wrap: balance; }
+p, .polaroid-cap, .video-cap, .reel-cap, .pin-note-body, .chapter-lead, .passport-desc, .map-hint { text-wrap: pretty; }
 
 /* Subtle fine-paper grain overlay */
 body::before {
@@ -1122,8 +1161,14 @@ html[data-theme="light"][data-sky="twilight"] .nav-pill.is-active {
   gap: 7px;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 4px 3px 5px;
+  padding: 4px 14px 5px 3px;
   -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 1080px) {
+  .capsule-nav {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+  }
 }
 .capsule-nav::-webkit-scrollbar { display: none; }
 .nav-pill {
@@ -1317,6 +1362,7 @@ html[data-theme="dark"] .theme-toggle {
   letter-spacing: 0.03em;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
 }
+.title-seg { display: inline-block; }
 .hero-sub {
   margin: 0;
   max-width: 640px;
@@ -1375,8 +1421,6 @@ html[data-theme="dark"] .theme-toggle {
   padding: 24px 20px 20px;
   box-shadow: var(--shadow-3d);
 }
-.map-washi-l { top: -11px; left: 28px; transform: rotate(-4deg); }
-.map-washi-r { top: -11px; right: 28px; transform: rotate(3.5deg); }
 .map-head {
   display: flex;
   flex-wrap: wrap;
@@ -1416,30 +1460,33 @@ html[data-theme="dark"] .theme-toggle {
 .map-node:hover .map-pin-halo { r: 27; }
 .map-pin-title {
   font-family: var(--font-serif);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   fill: #1a2c23;
 }
 .map-pin-time {
   font-family: var(--font-mono);
-  font-size: 11px;
-  fill: #4c5d52;
+  font-size: 12px;
+  fill: #3d5246;
 }
 .map-node:last-child .map-pin-title { fill: #f8edd6; }
 .map-node:last-child .map-pin-time { fill: #f0be52; }
-html[data-theme="dark"] .map-bg-rect { opacity: 0.82; }
+html[data-theme="dark"] .map-bg-rect { fill: url(#skyWashDark); }
+html[data-theme="dark"] .map-pin-title { fill: #f2ecde; }
+html[data-theme="dark"] .map-pin-time { fill: #e6c982; }
+html[data-theme="dark"] .map-trail { stroke: #c59b70; }
 
 .map-stop-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
   margin-top: 14px;
 }
 .map-stop-card {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 11px;
+  padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid var(--paper-edge);
   background: var(--bg);
@@ -1450,12 +1497,12 @@ html[data-theme="dark"] .map-bg-rect { opacity: 0.82; }
 .map-stop-card:hover { transform: translateY(-2px); border-color: var(--brand); }
 .map-stop-num {
   flex: 0 0 auto;
-  width: 26px; height: 26px;
+  width: 28px; height: 28px;
   border-radius: 50%;
   background: var(--brand);
   color: #f8f9f4;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -1468,10 +1515,13 @@ html[data-theme="dark"] .map-stop-num { color: #102018; }
   border-color: rgba(240, 190, 82, 0.35);
 }
 .map-stop-moon .map-stop-num { background: #f0be52; color: #132030; }
-.map-stop-moon small { color: #d8cfa8 !important; }
-.map-stop-text { display: flex; flex-direction: column; min-width: 0; }
-.map-stop-text strong { font-size: 0.86rem; line-height: 1.25; }
-.map-stop-text small { font-size: 0.74rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-stop-moon small { color: #dfd4b0 !important; }
+.map-stop-moon .map-stop-time { color: #f0be52; }
+.map-stop-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.map-stop-head { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+.map-stop-text strong { font-size: 0.90rem; line-height: 1.28; }
+.map-stop-time { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; color: var(--cedar); }
+.map-stop-text small { font-size: 0.80rem; line-height: 1.42; color: var(--ink-soft); }
 
 /* ==========================================================================
    Chapters & Sky Progression (Day -> Golden Hour -> Ch.6 Moonlight Indigo)
@@ -1691,11 +1741,15 @@ html[data-theme="dark"] .chapter-num { color: #102018; }
 /* Recessed Matte Photo Well */
 .polaroid-frame {
   position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
   border-radius: 8px;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(214, 206, 186, 0.28);
   border: 1px solid rgba(20, 38, 28, 0.12);
   box-shadow: inset 0 2px 6px rgba(14, 28, 20, 0.22), 0 1px 0 rgba(255, 255, 255, 0.88);
+  cursor: pointer;
 }
 .polaroid-frame::after {
   content: "";
@@ -1707,6 +1761,7 @@ html[data-theme="dark"] .chapter-num { color: #102018; }
 }
 html[data-theme="dark"] .polaroid-frame,
 .chapter-twilight .polaroid-frame {
+  background: rgba(255, 248, 230, 0.05);
   border-color: rgba(0, 0, 0, 0.45);
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 245, 220, 0.10);
 }
@@ -1733,9 +1788,9 @@ html[data-theme="dark"] .polaroid-frame,
 }
 .meta-num {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--brand);
   padding: 1px 6px;
   border-radius: 4px;
@@ -1747,15 +1802,15 @@ html[data-theme="dark"] .polaroid-frame,
   background: rgba(240, 190, 82, 0.12);
   border-color: rgba(240, 190, 82, 0.30);
 }
-.meta-dot { opacity: 0.45; font-size: 0.75rem; }
+.meta-dot { opacity: 0.45; font-size: 0.78rem; }
 .meta-time {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--cedar);
   font-weight: 600;
 }
 .meta-src {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--ink-soft);
   background: var(--bg-alt);
   padding: 2px 8px;
@@ -1803,6 +1858,8 @@ html.has-reveal .pin-note-wrap.is-revealed:hover {
 .tape-amber { background: repeating-linear-gradient(45deg, rgba(232, 184, 78, 0.78), rgba(232, 184, 78, 0.78) 6px, rgba(242, 206, 118, 0.72) 6px, rgba(242, 206, 118, 0.72) 12px); }
 .tape-fir { background: repeating-linear-gradient(-45deg, rgba(61, 114, 86, 0.72), rgba(61, 114, 86, 0.72) 6px, rgba(94, 148, 118, 0.66) 6px, rgba(94, 148, 118, 0.66) 12px); }
 .tape-cedar { background: repeating-linear-gradient(45deg, rgba(162, 116, 78, 0.74), rgba(162, 116, 78, 0.74) 6px, rgba(188, 144, 106, 0.68) 6px, rgba(188, 144, 106, 0.68) 12px); }
+.map-paper .map-washi-l { top: -11px; left: 28px; right: auto; transform: rotate(-4deg); }
+.map-paper .map-washi-r { top: -11px; left: auto; right: 28px; transform: rotate(3.5deg); }
 
 /* ==========================================================================
    3D Double-Stacked Debossed Pinned Note Cards (Brass Pushpin / Washi)
@@ -1895,7 +1952,7 @@ html[data-theme="dark"] .pin-note {
   border-radius: 999px;
   background: rgba(29, 71, 52, 0.10);
   color: var(--brand);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   margin-bottom: 8px;
@@ -1973,6 +2030,11 @@ html[data-theme="dark"] .craft-btn-primary { color: #102018; }
 .bad-card { cursor: default; }
 .bad-frame-box {
   position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
@@ -1999,7 +2061,7 @@ html[data-theme="dark"] .craft-btn-primary { color: #102018; }
   background: rgba(19, 32, 48, 0.78);
   color: #fbf7ec;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   backdrop-filter: blur(6px);
 }
 .bad-mini-links { display: flex; align-items: center; gap: 6px; }
@@ -2007,6 +2069,7 @@ html[data-theme="dark"] .craft-btn-primary { color: #102018; }
 /* Sandpit Compare Slider (Exact 4:3 — zero image distortion!) */
 .compare-polaroid { cursor: default; }
 .compare-stage {
+  --split: 52%;
   position: relative;
   border-radius: 8px;
   overflow: hidden;
@@ -2108,12 +2171,14 @@ html[data-theme="dark"] .craft-btn-primary { color: #102018; }
   border: 3px solid #f0be52;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.55);
   background-repeat: no-repeat;
-  background-size: 220% 220%;
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.85);
   transition: opacity 0.18s ease, transform 0.18s ease;
   z-index: 3;
+}
+#frogLens {
+  background-image: url('assets/photos/P274.webp');
 }
 .frog-stage[data-active="true"] .frog-lens {
   opacity: 1;
@@ -2130,20 +2195,26 @@ html[data-theme="dark"] .craft-btn-primary { color: #102018; }
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s ease;
-  z-index: 2;
+  z-index: 4;
+}
+#frogRing {
+  left: 47%;
+  top: 58%;
 }
 .frog-stage.show-hint .frog-ring { opacity: 1; }
 .frog-ring-label {
   position: absolute;
-  top: -28px;
+  top: -58px;
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: #132030;
   color: #f8dfa0;
-  font-size: 0.72rem;
+  border: 1px solid rgba(240, 190, 82, 0.55);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
@@ -2191,7 +2262,7 @@ html[data-theme="dark"] .craft-btn-primary { color: #102018; }
   border-radius: 999px;
   background: var(--brand);
   color: #f8f9f4;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 html[data-theme="dark"] .badge-audio { color: #102018; }
@@ -2226,7 +2297,30 @@ html[data-theme="dark"] .badge-audio { color: #102018; }
   height: auto;
 }
 .video-stage-land video { width: 100%; aspect-ratio: 16 / 9; }
-.video-stage-port video { width: 100%; max-height: 540px; object-fit: contain; }
+.video-stage-port {
+  isolation: isolate;
+}
+.video-stage-port::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  background-image: var(--poster-bg, none);
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) brightness(0.46) saturate(1.12);
+  transform: scale(1.08);
+  z-index: 0;
+  pointer-events: none;
+}
+.video-stage-port video {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  max-width: 100%;
+  max-height: 540px;
+  object-fit: contain;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.36);
+}
 
 .video-cap {
   margin: 10px 4px 0;
@@ -2334,7 +2428,7 @@ html[data-theme="dark"] .badge-audio { color: #102018; }
   color: #f8e3a8;
   border-color: #f0be52;
 }
-.cue-ts { font-family: var(--font-mono); font-size: 0.70rem; opacity: 0.72; }
+.cue-ts { font-family: var(--font-mono); font-size: 0.76rem; opacity: 0.78; }
 
 /* Horizontal Filmstrip Reel for 6s Silent Boomerang Polaroids */
 .reel-band {
@@ -2342,6 +2436,19 @@ html[data-theme="dark"] .badge-audio { color: #102018; }
   border: 1px solid var(--paper-edge);
   border-radius: 18px;
   padding: 16px;
+}
+.reel-band.is-single {
+  max-width: 340px;
+  width: 100%;
+  margin: 0 auto;
+}
+.reel-band.is-single .reel-head {
+  justify-content: center;
+  text-align: center;
+}
+.reel-band.is-single .reel-track {
+  justify-content: center;
+  overflow-x: visible;
 }
 .reel-head {
   display: flex;
@@ -2412,7 +2519,7 @@ html[data-theme="dark"] .badge-audio { color: #102018; }
   margin-bottom: 4px;
 }
 .badge-loop {
-  font-size: 0.71rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--cedar);
 }
@@ -2543,8 +2650,8 @@ html[data-theme="dark"] .pouch-count { color: #102018; }
 }
 .stamp-slot:hover { transform: translateY(-2px); border-color: var(--brand); }
 .stamp-ring {
-  width: 96px;
-  height: 96px;
+  width: 112px;
+  height: 112px;
   border-radius: 50%;
   border: 2px dashed var(--paper-edge);
   background: var(--bg);
@@ -2552,8 +2659,8 @@ html[data-theme="dark"] .pouch-count { color: #102018; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1px;
-  padding: 6px;
+  gap: 2px;
+  padding: 8px;
   transform: rotate(-7deg);
   transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -2568,12 +2675,33 @@ html[data-theme="dark"] .pouch-count { color: #102018; }
   box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--brand);
   transform: rotate(-5deg) scale(1.03);
 }
-.stamp-emoji { font-size: 1.35rem; line-height: 1; opacity: 0.48; filter: grayscale(0.9); transition: opacity 0.3s ease, filter 0.3s ease; }
-.stamp-slot.is-stamped .stamp-emoji { opacity: 1; filter: none; }
-.stamp-ch { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; color: var(--cedar); }
-.stamp-word { font-size: 0.66rem; font-weight: 700; text-align: center; line-height: 1.15; max-width: 72px; color: var(--ink-soft); }
+.stamp-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--ink-soft);
+  opacity: 0.45;
+  transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+.stamp-svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+.stamp-slot.is-stamped .stamp-icon-wrap {
+  color: var(--brand);
+  opacity: 1;
+  transform: scale(1.06);
+}
+html[data-theme="dark"] .stamp-slot.is-stamped .stamp-icon-wrap {
+  color: #f0be52;
+}
+.stamp-ch { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--cedar); line-height: 1.1; }
+.stamp-word { font-size: 0.78rem; font-weight: 700; text-align: center; line-height: 1.2; max-width: 88px; color: var(--ink-soft); }
 .stamp-slot.is-stamped .stamp-word { color: var(--ink); }
-.stamp-state { font-size: 0.72rem; font-weight: 600; }
+.stamp-state { font-size: 0.78rem; font-weight: 600; }
 
 .stamp-toast {
   position: fixed;
@@ -2641,13 +2769,16 @@ html[data-theme="dark"] .pouch-count { color: #102018; }
   position: relative;
   z-index: 2;
   width: 100%;
-  height: 100%;
+  height: 100dvh;
+  max-height: 100vh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   color: #f7f4ea;
   padding: 12px 14px;
 }
 .lb-topbar {
+  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2677,6 +2808,7 @@ html[data-theme="dark"] .pouch-count { color: #102018; }
   align-items: center;
   justify-content: center;
   margin: 10px 0;
+  overflow: hidden;
 }
 .lb-img-wrap {
   max-width: 100%;
@@ -2694,10 +2826,20 @@ html[data-theme="dark"] .pouch-count { color: #102018; }
   border-radius: 8px;
   transition: transform 0.25s ease;
 }
+.lightbox.is-zoomed .lb-img-wrap {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  text-align: center;
+}
 .lightbox.is-zoomed #lbImg {
+  display: block;
+  margin: 0 auto;
   max-width: none;
   max-height: none;
   width: min(160vw, 1500px);
+  height: auto;
   cursor: zoom-out;
 }
 .lb-arrow {
@@ -2717,6 +2859,7 @@ html[data-theme="dark"] .pouch-count { color: #102018; }
 .lb-prev { left: 6px; }
 .lb-next { right: 6px; }
 .lb-caption-bar {
+  flex: 0 0 auto;
   text-align: center;
   max-width: 720px;
   margin: 0 auto;
@@ -2743,16 +2886,37 @@ html[data-theme="dark"] .pouch-count { color: #102018; }
   .grid-finale { grid-template-columns: 1fr; }
   .stamp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (max-width: 760px) {
+  .map-stop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 600px) {
   .grid-2, .grid-3, .video-grid-2 { grid-template-columns: 1fr; }
   .brand-text { display: none; }
   .hero { min-height: 76vh; }
   .hero-content { padding: 38px 16px 30px; }
   .map-paper { padding: 20px 14px 16px; }
+  .map-stop-grid { grid-template-columns: 1fr; gap: 8px; }
   .chapter { padding: 40px 14px 36px; }
   .stamp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reel-card { flex: 0 0 210px; }
-  .cinema-sub-layer { bottom: 48px; }
+  .cinema-sub-layer { bottom: 72px; }
+  .cinema-sub-pill { padding: 6px 14px 8px; font-size: 0.86rem; }
+}
+@media (max-width: 480px) {
+  .title-sep { display: none; }
+  .hero-title { display: flex; flex-direction: column; gap: 2px; }
+  .map-pin-title, .map-pin-time { display: none; }
+}
+@media (max-height: 460px) {
+  .header-inner { padding: 6px 14px; }
+  .hero { min-height: calc(100svh - 52px); }
+  .hero-content { padding: 8px 20px 12px; }
+  .hero-kicker { padding: 3px 10px; font-size: 0.76rem; }
+  .hero-title { margin: 4px 0; font-size: clamp(1.38rem, 3.2vw, 1.92rem); line-height: 1.2; }
+  .hero-sub { font-size: 0.84rem; line-height: 1.45; }
+  .hero-stats { margin-top: 8px; gap: 6px; }
+  .hero-stats span { padding: 3px 10px; font-size: 0.76rem; }
+  .hero-cta { margin-top: 9px; padding: 7px 18px; font-size: 0.84rem; }
 }
 
 /* Respect prefers-reduced-motion */
@@ -2815,7 +2979,17 @@ APP_JS = r"""(() => {
     const docH = document.documentElement.scrollHeight - window.innerHeight;
     const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
     if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+    if (docH > 0 && window.scrollY >= docH - 140) {
+      htmlEl.dataset.sky = 'day';
+      setActiveNav('passport');
+    }
   }, { passive: true });
+
+  // Portrait video blurred poster backdrop (R14)
+  document.querySelectorAll('.video-stage-port[data-poster-bg]').forEach(el => {
+    const url = el.getAttribute('data-poster-bg');
+    if (url) el.style.setProperty('--poster-bg', `url('${url}')`);
+  });
 
   /* ------------------------------------------------------------------
      3. 《尋光護照》 6-Stamp Vintage Collector
@@ -2919,9 +3093,10 @@ APP_JS = r"""(() => {
   const badDanceBtn = document.getElementById('badDanceBtn');
   const badFramePill = document.getElementById('badFramePill');
   const badCapText = document.getElementById('badCapText');
+  const badTime = badCard?.dataset.time || '12:50';
   const badMeta = [
-    { pill: '第 1 格 · 13:02', cap: '吃飽精神來了，美美突然在野餐墊上跳起《Bad》的抖胸。' },
-    { pill: '第 2 格 · 13:02', cap: '這張也是《Bad》抖胸連拍，瞇眼表情超好笑。' },
+    { pill: `第 1 格 · ${badTime}`, cap: '吃飽精神來了，美美突然在野餐墊上跳起《Bad》的抖胸。' },
+    { pill: `第 2 格 · ${badTime}`, cap: '這張也是《Bad》抖胸連拍，瞇眼表情超好笑。' },
   ];
   let badFrame = 0;
   let badTimer = null;
@@ -2965,32 +3140,57 @@ APP_JS = r"""(() => {
   ------------------------------------------------------------------ */
   const sandCompare = document.getElementById('sandCompare');
   const sandRange = document.getElementById('sandRange');
+  const sandBtns = Array.from(document.querySelectorAll('[data-compare-set]'));
   function setSandSplit(val) {
     const v = Math.min(96, Math.max(4, Number(val)));
     if (sandCompare) sandCompare.style.setProperty('--split', v + '%');
     if (sandRange) sandRange.value = String(v);
+    if (sandBtns.length) {
+      let bestBtn = null;
+      let bestDiff = Infinity;
+      sandBtns.forEach(b => {
+        const d = Math.abs(Number(b.dataset.compareSet) - v);
+        if (d < bestDiff) { bestDiff = d; bestBtn = b; }
+      });
+      sandBtns.forEach(b => {
+        const active = b === bestBtn && bestDiff <= 15;
+        b.classList.toggle('craft-btn-primary', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
   }
   if (sandRange) {
     sandRange.addEventListener('input', () => setSandSplit(sandRange.value));
   }
-  document.querySelectorAll('[data-compare-set]').forEach(b => {
+  sandBtns.forEach(b => {
     b.addEventListener('click', () => setSandSplit(b.dataset.compareSet));
   });
+  setSandSplit(52);
 
   /* ------------------------------------------------------------------
-     7. Interactive Feature C: 枯草找青蛙 Spotlight Magnifier (P274)
+     7. Interactive Feature C: 枯草找青蛙 True 2.2x Spotlight Magnifier (P274)
   ------------------------------------------------------------------ */
   const frogStage = document.getElementById('frogStage');
   const frogLens = document.getElementById('frogLens');
   const frogHintBtn = document.getElementById('frogHintBtn');
+  const FROG_ZOOM = 2.2;
 
   function moveFrogLens(pctX, pctY) {
     if (!frogStage || !frogLens) return;
     const x = Math.min(96, Math.max(4, pctX));
     const y = Math.min(96, Math.max(4, pctY));
+    const sw = frogStage.clientWidth || 560;
+    const sh = frogStage.clientHeight || 380;
+    const lw = frogLens.offsetWidth || 126;
+    const lh = frogLens.offsetHeight || 126;
+    const bgW = sw * FROG_ZOOM;
+    const bgH = sh * FROG_ZOOM;
+    const bgX = -((x / 100) * bgW - lw / 2);
+    const bgY = -((y / 100) * bgH - lh / 2);
     frogLens.style.left = x + '%';
     frogLens.style.top = y + '%';
-    frogLens.style.backgroundPosition = `${x}% ${y}%`;
+    frogLens.style.backgroundSize = `${bgW.toFixed(1)}px ${bgH.toFixed(1)}px`;
+    frogLens.style.backgroundPosition = `${bgX.toFixed(1)}px ${bgY.toFixed(1)}px`;
     frogStage.dataset.active = 'true';
   }
   if (frogStage) {
@@ -3005,6 +3205,11 @@ APP_JS = r"""(() => {
       const r = frogStage.getBoundingClientRect();
       moveFrogLens(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
     });
+    window.addEventListener('resize', () => {
+      if (frogStage.classList.contains('show-hint')) {
+        moveFrogLens(Number(frogStage.dataset.fx || 47), Number(frogStage.dataset.fy || 58));
+      }
+    }, { passive: true });
   }
   if (frogHintBtn && frogStage) {
     frogHintBtn.addEventListener('click', () => {
@@ -3223,8 +3428,16 @@ APP_JS = r"""(() => {
   const lbNext = document.getElementById('lbNext');
   const lbBackdrop = document.getElementById('lbBackdrop');
   const lbStage = document.getElementById('lbStage');
+  const lbImgWrap = lbStage?.querySelector('.lb-img-wrap');
 
   let lbIdx = 0;
+
+  function resetLbScroll() {
+    if (lbImgWrap) {
+      lbImgWrap.scrollTop = 0;
+      lbImgWrap.scrollLeft = 0;
+    }
+  }
 
   function renderLb() {
     const item = LB_ITEMS[lbIdx];
@@ -3236,6 +3449,7 @@ APP_JS = r"""(() => {
     if (lbCounter) lbCounter.textContent = `${lbIdx + 1} / ${LB_ITEMS.length}`;
     if (lbMeta) lbMeta.textContent = `${item.time} · ${item.srcLabel}`;
     if (lbCap) lbCap.textContent = item.caption;
+    resetLbScroll();
   }
 
   function openLb(index) {
@@ -3244,13 +3458,16 @@ APP_JS = r"""(() => {
     lb.classList.remove('is-zoomed');
     if (lbZoom) lbZoom.textContent = '放大';
     renderLb();
+    window.scrollTo({ top: window.scrollY, left: 0, behavior: 'instant' });
     lb.hidden = false;
+    htmlEl.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
   }
   function closeLb() {
     if (!lb) return;
     lb.hidden = true;
     lb.classList.remove('is-zoomed');
+    htmlEl.style.overflow = '';
     document.body.style.overflow = '';
   }
 
@@ -3274,6 +3491,7 @@ APP_JS = r"""(() => {
     lbZoom.addEventListener('click', () => {
       const z = lb.classList.toggle('is-zoomed');
       lbZoom.textContent = z ? '還原' : '放大';
+      resetLbScroll();
     });
   }
   if (lbImg) {
@@ -3281,6 +3499,7 @@ APP_JS = r"""(() => {
       if (lb.classList.contains('is-zoomed')) {
         lb.classList.remove('is-zoomed');
         if (lbZoom) lbZoom.textContent = '放大';
+        resetLbScroll();
       }
     });
   }
@@ -3313,6 +3532,7 @@ APP_JS = r"""(() => {
 def main():
     index_html = build_html()
     index_html = re.sub(r"<(meta|link|img|source|track|input)(\b[^>]*?)\s*/>", r"<\1\2>", index_html)
+    index_html = "\n".join(line.rstrip() for line in index_html.splitlines()) + "\n"
     with open(os.path.join(REPO, "index.html"), "w", encoding="utf-8") as f:
         f.write(index_html)
     with open(os.path.join(REPO, "styles.css"), "w", encoding="utf-8") as f:

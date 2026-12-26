@@ -49,7 +49,17 @@
     const docH = document.documentElement.scrollHeight - window.innerHeight;
     const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
     if (progressBar) progressBar.style.width = pct.toFixed(1) + '%';
+    if (docH > 0 && window.scrollY >= docH - 140) {
+      htmlEl.dataset.sky = 'day';
+      setActiveNav('passport');
+    }
   }, { passive: true });
+
+  // Portrait video blurred poster backdrop (R14)
+  document.querySelectorAll('.video-stage-port[data-poster-bg]').forEach(el => {
+    const url = el.getAttribute('data-poster-bg');
+    if (url) el.style.setProperty('--poster-bg', `url('${url}')`);
+  });
 
   /* ------------------------------------------------------------------
      3. 《尋光護照》 6-Stamp Vintage Collector
@@ -153,9 +163,10 @@
   const badDanceBtn = document.getElementById('badDanceBtn');
   const badFramePill = document.getElementById('badFramePill');
   const badCapText = document.getElementById('badCapText');
+  const badTime = badCard?.dataset.time || '12:50';
   const badMeta = [
-    { pill: '第 1 格 · 13:02', cap: '吃飽精神來了，美美突然在野餐墊上跳起《Bad》的抖胸。' },
-    { pill: '第 2 格 · 13:02', cap: '這張也是《Bad》抖胸連拍，瞇眼表情超好笑。' },
+    { pill: `第 1 格 · ${badTime}`, cap: '吃飽精神來了，美美突然在野餐墊上跳起《Bad》的抖胸。' },
+    { pill: `第 2 格 · ${badTime}`, cap: '這張也是《Bad》抖胸連拍，瞇眼表情超好笑。' },
   ];
   let badFrame = 0;
   let badTimer = null;
@@ -199,32 +210,57 @@
   ------------------------------------------------------------------ */
   const sandCompare = document.getElementById('sandCompare');
   const sandRange = document.getElementById('sandRange');
+  const sandBtns = Array.from(document.querySelectorAll('[data-compare-set]'));
   function setSandSplit(val) {
     const v = Math.min(96, Math.max(4, Number(val)));
     if (sandCompare) sandCompare.style.setProperty('--split', v + '%');
     if (sandRange) sandRange.value = String(v);
+    if (sandBtns.length) {
+      let bestBtn = null;
+      let bestDiff = Infinity;
+      sandBtns.forEach(b => {
+        const d = Math.abs(Number(b.dataset.compareSet) - v);
+        if (d < bestDiff) { bestDiff = d; bestBtn = b; }
+      });
+      sandBtns.forEach(b => {
+        const active = b === bestBtn && bestDiff <= 15;
+        b.classList.toggle('craft-btn-primary', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
   }
   if (sandRange) {
     sandRange.addEventListener('input', () => setSandSplit(sandRange.value));
   }
-  document.querySelectorAll('[data-compare-set]').forEach(b => {
+  sandBtns.forEach(b => {
     b.addEventListener('click', () => setSandSplit(b.dataset.compareSet));
   });
+  setSandSplit(52);
 
   /* ------------------------------------------------------------------
-     7. Interactive Feature C: 枯草找青蛙 Spotlight Magnifier (P274)
+     7. Interactive Feature C: 枯草找青蛙 True 2.2x Spotlight Magnifier (P274)
   ------------------------------------------------------------------ */
   const frogStage = document.getElementById('frogStage');
   const frogLens = document.getElementById('frogLens');
   const frogHintBtn = document.getElementById('frogHintBtn');
+  const FROG_ZOOM = 2.2;
 
   function moveFrogLens(pctX, pctY) {
     if (!frogStage || !frogLens) return;
     const x = Math.min(96, Math.max(4, pctX));
     const y = Math.min(96, Math.max(4, pctY));
+    const sw = frogStage.clientWidth || 560;
+    const sh = frogStage.clientHeight || 380;
+    const lw = frogLens.offsetWidth || 126;
+    const lh = frogLens.offsetHeight || 126;
+    const bgW = sw * FROG_ZOOM;
+    const bgH = sh * FROG_ZOOM;
+    const bgX = -((x / 100) * bgW - lw / 2);
+    const bgY = -((y / 100) * bgH - lh / 2);
     frogLens.style.left = x + '%';
     frogLens.style.top = y + '%';
-    frogLens.style.backgroundPosition = `${x}% ${y}%`;
+    frogLens.style.backgroundSize = `${bgW.toFixed(1)}px ${bgH.toFixed(1)}px`;
+    frogLens.style.backgroundPosition = `${bgX.toFixed(1)}px ${bgY.toFixed(1)}px`;
     frogStage.dataset.active = 'true';
   }
   if (frogStage) {
@@ -239,6 +275,11 @@
       const r = frogStage.getBoundingClientRect();
       moveFrogLens(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
     });
+    window.addEventListener('resize', () => {
+      if (frogStage.classList.contains('show-hint')) {
+        moveFrogLens(Number(frogStage.dataset.fx || 47), Number(frogStage.dataset.fy || 58));
+      }
+    }, { passive: true });
   }
   if (frogHintBtn && frogStage) {
     frogHintBtn.addEventListener('click', () => {
@@ -457,8 +498,16 @@
   const lbNext = document.getElementById('lbNext');
   const lbBackdrop = document.getElementById('lbBackdrop');
   const lbStage = document.getElementById('lbStage');
+  const lbImgWrap = lbStage?.querySelector('.lb-img-wrap');
 
   let lbIdx = 0;
+
+  function resetLbScroll() {
+    if (lbImgWrap) {
+      lbImgWrap.scrollTop = 0;
+      lbImgWrap.scrollLeft = 0;
+    }
+  }
 
   function renderLb() {
     const item = LB_ITEMS[lbIdx];
@@ -470,6 +519,7 @@
     if (lbCounter) lbCounter.textContent = `${lbIdx + 1} / ${LB_ITEMS.length}`;
     if (lbMeta) lbMeta.textContent = `${item.time} · ${item.srcLabel}`;
     if (lbCap) lbCap.textContent = item.caption;
+    resetLbScroll();
   }
 
   function openLb(index) {
@@ -478,13 +528,16 @@
     lb.classList.remove('is-zoomed');
     if (lbZoom) lbZoom.textContent = '放大';
     renderLb();
+    window.scrollTo({ top: window.scrollY, left: 0, behavior: 'instant' });
     lb.hidden = false;
+    htmlEl.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
   }
   function closeLb() {
     if (!lb) return;
     lb.hidden = true;
     lb.classList.remove('is-zoomed');
+    htmlEl.style.overflow = '';
     document.body.style.overflow = '';
   }
 
@@ -508,6 +561,7 @@
     lbZoom.addEventListener('click', () => {
       const z = lb.classList.toggle('is-zoomed');
       lbZoom.textContent = z ? '還原' : '放大';
+      resetLbScroll();
     });
   }
   if (lbImg) {
@@ -515,6 +569,7 @@
       if (lb.classList.contains('is-zoomed')) {
         lb.classList.remove('is-zoomed');
         if (lbZoom) lbZoom.textContent = '放大';
+        resetLbScroll();
       }
     });
   }

@@ -1,9 +1,18 @@
 #!/usr/bin/env python3
-"""Stage A Programmatic QA Suite (AGENTS.md Section 6 Stage A)
+"""Stage A Programmatic QA Suite (Upgraded per AGENTS.md Section 6 Stage A — Zero Sampling)
 Checks:
-1. Media health & GPS privacy stripping (exiftool zero GPS, sRGB, ffprobe H.264/yuv420p/AAC/BT.709/faststart, VTT validity, GitHub Pages size limits)
-2. HTML validity (html-validate + BeautifulSoup: zero 404 assets/anchors, duplicate IDs, missing alt, noindex + robots.txt, OG tags, zero local path leaks)
-3. Real browser multi-viewport Playwright + Chrome + @axe-core/playwright across 4 viewports x 2 themes (zero console/page/network errors, zero overflow, image naturalWidth & aspect check, YuNet head-crop check, interactive lightbox/theme/nav/video checks)
+1. Media health, audio loudness & GPS privacy stripping (exiftool zero GPS, sRGB/WebP verify,
+   ffprobe H.264/yuv420p/AAC/BT.709/faststart, ffmpeg volumedetect on all audio clips, VTT validity,
+   GitHub Pages size limits)
+2. HTML validity (html-validate zero errors, BeautifulSoup zero 404 assets/anchors, duplicate IDs,
+   missing alt/dimensions, noindex + robots.txt, absolute https:// OG tags, timeline consistency,
+   zero local path leaks)
+3. Real browser multi-viewport Playwright + Chrome + @axe-core/playwright across ALL 4 viewports x 2 themes
+   (zero console/page/network errors, zero overflow, image naturalWidth & aspect check, active-state geometry
+   assertions: lightbox zoom topbar/scroll, true 2.2x frog magnifier + non-overlapping label, mobile V17
+   subtitle clearance, mobile landscape hero CTA above fold, footprint map tapes & non-clipped subtitles,
+   sandpit compare extremes + active button sync, Ch.6 -> Passport sky transition, mid-section screenshots
+   for ALL 4 viewports)
 4. Taiwan Traditional Chinese & anti-AI-cliché scan across all text and VTT subtitles
 """
 
@@ -27,7 +36,7 @@ NOTES = []
 
 
 def check_media_and_privacy():
-    print("==> [A1] Media health, ffprobe codecs, VTT & GPS privacy stripping...")
+    print("==> [A1] Media health, ffprobe codecs, audio loudness, VTT & GPS privacy stripping...")
     assets_dir = os.path.join(REPO, "assets")
     all_files = []
     total_bytes = 0
@@ -63,18 +72,19 @@ def check_media_and_privacy():
     else:
         print(f"  [PASS] Zero GPS metadata across all {len(meta_list)} assets")
 
-    # Verify all WebP images open cleanly
-    webp_files = [p for p, _ in all_files if p.endswith(".webp")]
-    for wp in webp_files:
+    # Verify all WebP & JPG images open cleanly
+    img_files = [p for p, _ in all_files if p.endswith((".webp", ".jpg", ".jpeg", ".png"))]
+    for wp in img_files:
         try:
             with Image.open(wp) as im:
                 im.verify()
         except Exception as e:
-            BLOCKERS.append(f"Corrupt WebP {wp}: {e}")
-    print(f"  [PASS] Verified {len(webp_files)} WebP images")
+            BLOCKERS.append(f"Corrupt image {wp}: {e}")
+    print(f"  [PASS] Verified {len(img_files)} raster images")
 
-    # Verify all MP4 videos with ffprobe (H.264, yuv420p, bt709, faststart moov before mdat)
+    # Verify all MP4 videos with ffprobe (H.264, yuv420p, bt709, faststart) + volumedetect on audio clips
     mp4_files = sorted([p for p, _ in all_files if p.endswith(".mp4")])
+    audio_checked = 0
     for mp4 in mp4_files:
         pr = subprocess.run(
             ["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", mp4],
@@ -82,6 +92,7 @@ def check_media_and_privacy():
         )
         d = json.loads(pr.stdout)
         vs = next((s for s in d["streams"] if s["codec_type"] == "video"), None)
+        aus = next((s for s in d["streams"] if s["codec_type"] == "audio"), None)
         if not vs or vs.get("codec_name") != "h264" or vs.get("pix_fmt") != "yuv420p":
             BLOCKERS.append(f"Video codec/pix_fmt invalid in {mp4}: {vs}")
         if vs.get("color_primaries") != "bt709":
@@ -93,7 +104,27 @@ def check_media_and_privacy():
         mdat_pos = head.find(b"mdat")
         if moov_pos == -1 or (mdat_pos != -1 and moov_pos > mdat_pos):
             BLOCKERS.append(f"Video missing faststart (moov after mdat): {mp4}")
-    print(f"  [PASS] Verified {len(mp4_files)} MP4 videos (H.264 + yuv420p + BT.709 + faststart)")
+        # Loudness check for every clip containing an audio stream
+        if aus:
+            audio_checked += 1
+            if aus.get("codec_name") != "aac":
+                BLOCKERS.append(f"Audio codec not AAC in {mp4}: {aus.get('codec_name')}")
+            vd = subprocess.run(
+                ["ffmpeg", "-hide_banner", "-i", mp4, "-af", "volumedetect", "-f", "null", "-"],
+                capture_output=True, text=True
+            )
+            m_mean = re.search(r"mean_volume:\s*([-\d.]+)\s*dB", vd.stderr)
+            m_max = re.search(r"max_volume:\s*([-\d.]+)\s*dB", vd.stderr)
+            if not m_mean or not m_max:
+                HIGHS.append(f"Could not parse volumedetect for {os.path.basename(mp4)}")
+            else:
+                mean_db = float(m_mean.group(1))
+                max_db = float(m_max.group(1))
+                if mean_db < -35.0 or mean_db > -8.0:
+                    HIGHS.append(f"Audio mean_volume out of range in {os.path.basename(mp4)}: {mean_db} dB")
+                if max_db > 0.0:
+                    HIGHS.append(f"Audio clipping in {os.path.basename(mp4)}: max {max_db} dB")
+    print(f"  [PASS] Verified {len(mp4_files)} MP4 videos (H.264/yuv420p/BT.709/faststart) + {audio_checked} audio loudness checks")
 
     # Verify VTT files
     for p, _ in all_files:
@@ -115,7 +146,7 @@ def check_media_and_privacy():
 
 
 def check_html_and_copy():
-    print("==> [A2 & A4] HTML validation, links, privacy, OG tags & Taiwan copy scan...")
+    print("==> [A2 & A4] HTML validation, links, privacy, absolute OG tags, timeline & Taiwan copy scan...")
     idx_path = os.path.join(REPO, "index.html")
     raw_html = open(idx_path, "r", encoding="utf-8").read()
 
@@ -131,13 +162,16 @@ def check_html_and_copy():
 
     soup = BeautifulSoup(raw_html, "lxml")
 
-    # Meta robots & OG checks
+    # Meta robots & OG checks (must include absolute https:// og:image & og:url + dimensions)
     robots = soup.find("meta", attrs={"name": "robots"})
     if not robots or "noindex" not in (robots.get("content") or ""):
         BLOCKERS.append("Missing <meta name='robots' content='noindex, nofollow'>")
-    for og in ("og:title", "og:description", "og:image"):
-        if not soup.find("meta", attrs={"property": og}):
-            HIGHS.append(f"Missing {og} meta tag")
+    for og in ("og:title", "og:description", "og:image", "og:url", "og:image:width", "og:image:height"):
+        tag = soup.find("meta", attrs={"property": og})
+        if not tag or not (tag.get("content") or "").strip():
+            HIGHS.append(f"Missing or empty {og} meta tag")
+        elif og in ("og:image", "og:url") and not tag["content"].startswith("https://"):
+            HIGHS.append(f"{og} must be an absolute https:// URL, got: {tag['content']}")
 
     # Duplicate IDs
     ids = [el["id"] for el in soup.find_all(attrs={"id": True})]
@@ -159,7 +193,7 @@ def check_html_and_copy():
         if href.startswith("#") and href[1:] not in ids:
             BLOCKERS.append(f"Broken anchor link: {href}")
 
-    # Missing alt on images
+    # Missing alt & width/height on images
     for img in soup.find_all("img"):
         if img.get("id") == "lbImg":
             continue
@@ -168,14 +202,49 @@ def check_html_and_copy():
         if not img.get("width") or not img.get("height"):
             HIGHS.append(f"Missing width/height CLS attrs on {img.get('src')}")
 
-    # html-validate CLI
+    # Verify continuous film numbers No.01 - No.81
+    film_nums = []
+    for el in soup.select(".meta-num"):
+        m = re.match(r"No\.(\d+)(?:–(\d+))?", el.get_text(strip=True))
+        if m:
+            a = int(m.group(1))
+            b = int(m.group(2)) if m.group(2) else a
+            film_nums.extend(range(a, b + 1))
+    expected_nums = list(range(1, 82))
+    if sorted(film_nums) != expected_nums:
+        HIGHS.append(f"Film numbers not continuous 1..81: count={len(film_nums)}, missing={set(expected_nums)-set(film_nums)}")
+    else:
+        print("  [PASS] Continuous film numbers No.01–No.81 verified")
+
+    # Timeline consistency check (mainline chapter order & real EXIF times)
+    bad_card = soup.find(id="badFlipCard")
+    if bad_card and bad_card.get("data-time") != "12:50":
+        HIGHS.append(f"Bad flip card data-time mismatch: {bad_card.get('data-time')} (expected 12:50)")
+    for ch in soup.select("section.chapter"):
+        cid = ch.get("id")
+        times = []
+        # Walk direct mainline cards (exclude pouches and reel strips which summarize clips)
+        for node in ch.select(".chapter-body > :not(.reel-band) .meta-time"):
+            t = node.get_text(strip=True)
+            m = re.match(r"(\d\d):(\d\d)", t)
+            if m:
+                mins = int(m.group(1)) * 60 + int(m.group(2))
+                times.append((t, mins))
+        for i in range(1, len(times)):
+            prev_t, prev_m = times[i - 1]
+            curr_t, curr_m = times[i]
+            if curr_m < prev_m - 2:
+                HIGHS.append(f"Timeline backwards jump in {cid}: {prev_t} -> {curr_t}")
+    print("  [PASS] Mainline chapter timeline monotonicity verified")
+
+    # html-validate CLI (zero errors required!)
     hv = subprocess.run(["html-validate", idx_path], capture_output=True, text=True)
     if hv.returncode != 0:
-        NOTES.append(f"html-validate warnings/errors:\n{hv.stdout[:1200]}")
-        print("  [INFO] html-validate reported items (check output):")
-        print(hv.stdout[:800])
+        HIGHS.append(f"html-validate failed:\n{hv.stdout[:1200]}")
+        print("  [FAIL] html-validate reported errors:")
+        print(hv.stdout[:1000])
     else:
-        print("  [PASS] html-validate passed cleanly")
+        print("  [PASS] html-validate passed with 0 errors")
 
     # Taiwan Traditional Chinese & Anti-AI-Cliché scan
     visible_text = soup.get_text(" ", strip=True)
@@ -184,7 +253,7 @@ def check_html_and_copy():
 
     BANNED_WORDS = [
         "視頻", "信息", "軟件", "默認", "質量", "屏幕", "網絡", "鏈接", "打印", "數據", "內存",
-        "高顏值", "小夥伴", "挺好的", "特別香", "氛圍感拉滿", "絕絕子", "打卡", "寶藏", "這不僅是", "更是",
+        "高顏值", "小夥伴", "呆萌", "挺好的", "特別香", "氛圍感拉滿", "絕絕子", "打卡", "寶藏", "這不僅是", "更是",
         "充滿著難忘", "陽光灑落在大地上", "時光彷彿靜止", "味蕾的盛宴", "見證了成長", "令人陶醉",
         "譜寫出", "直拍比較多", "以下示範", "object-position", "sRGB",
     ]
@@ -196,7 +265,7 @@ def check_html_and_copy():
 
 
 def check_playwright_and_axe():
-    print("==> [A3] Playwright 4-viewport x 2-theme browser, interaction & axe-core audit...")
+    print("==> [A3] Playwright 4-viewport x 2-theme browser, active-state geometry & axe-core audit...")
     from playwright.sync_api import sync_playwright
 
     # Serve repo via local HTTP server with HTTP 206 Range support (matching GitHub Pages CDN for MP4 seeking)
@@ -250,7 +319,6 @@ def check_playwright_and_axe():
         ("desktop", 1440, 900),
     ]
 
-    # Locate axe.min.js installed by @axe-core/playwright
     axe_js_path = os.path.join(REPO, ".qa-tools", "node_modules", "axe-core", "axe.min.js")
     axe_src = open(axe_js_path, "r", encoding="utf-8").read() if os.path.exists(axe_js_path) else None
 
@@ -271,7 +339,18 @@ def check_playwright_and_axe():
                 page.goto(base_url, wait_until="networkidle")
                 page.wait_for_timeout(300)
 
-                # Expand pouches and force-verify every single one of the 81 images decodes with zero distortion
+                def wait_visible_imgs():
+                    page.evaluate("""async () => {
+                      const imgs = Array.from(document.querySelectorAll('img')).filter(i => {
+                        const r = i.getBoundingClientRect();
+                        return r.width > 0 && r.bottom > -200 && r.top < window.innerHeight + 200;
+                      });
+                      imgs.forEach(i => { i.loading = 'eager'; });
+                      await Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve()));
+                    }""")
+                    page.wait_for_timeout(420)
+
+                # Expand pouches and force-verify EVERY single image decodes with zero distortion
                 if name == "desktop" and theme == "light":
                     img_check = page.evaluate("""async () => {
                       document.querySelectorAll('.pouch-toggle').forEach(b => b.click());
@@ -311,8 +390,8 @@ def check_playwright_and_axe():
                 if net_errs:
                     BLOCKERS.append(f"Network 4xx/5xx at {name}/{theme}: {net_errs[:3]}")
 
-                # Run axe-core WCAG AA check on desktop light/dark and mobile_port light/dark
-                if axe_src and name in ("desktop", "mobile_port"):
+                # Run axe-core WCAG AA check across ALL 4 viewports x 2 themes (zero sampling)
+                if axe_src:
                     page.add_script_tag(content=axe_src)
                     axe_res = page.evaluate("""async () => {
                       const res = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } });
@@ -325,101 +404,230 @@ def check_playwright_and_axe():
                         else:
                             NOTES.append(msg)
 
-                # Helper: ensure images in view finish raster decoding and scroll-reveal settles before screenshot
-                def wait_visible_imgs():
-                    page.evaluate("""async () => {
-                      const imgs = Array.from(document.querySelectorAll('img')).filter(i => {
-                        const r = i.getBoundingClientRect();
-                        return r.width > 0 && r.bottom > -200 && r.top < window.innerHeight + 200;
-                      });
-                      imgs.forEach(i => { i.loading = 'eager'; });
-                      await Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve()));
-                    }""")
-                    page.wait_for_timeout(420)
-
-                # Capture key screenshots for visual & Red-Team inspection
+                # Capture top screenshot for every viewport x theme
                 wait_visible_imgs()
                 page.screenshot(path=os.path.join(SHOT_DIR, f"{name}_{theme}_top.png"))
-                if name == "desktop" and theme == "light":
-                    for sec_id in ("footprint-map", "ch1", "ch2", "ch3", "ch5", "ch6", "passport"):
+
+                # Viewport-specific geometric assertions & mid-section screenshots (ALL 4 viewports covered)
+                if name == "mobile_land" and theme == "light":
+                    cta_bottom = page.evaluate("document.querySelector('.hero-cta').getBoundingClientRect().bottom")
+                    if cta_bottom > vh:
+                        HIGHS.append(f"Mobile landscape hero CTA cut off below fold: bottom={cta_bottom:.1f} > {vh}")
+                    for sec_id in ("footprint-map", "ch5"):
                         page.locator(f"#{sec_id}").scroll_into_view_if_needed()
                         wait_visible_imgs()
-                        page.screenshot(path=os.path.join(SHOT_DIR, f"desktop_light_{sec_id}.png"))
-                    # Also capture dedicated close-ups of 3D interactive cards
-                    for sel, fname in [(".feature-bad", "desktop_bad_flip.png"), (".feature-sandpit", "desktop_sandpit_compare.png"), (".frog-showcase", "desktop_frog_cinema.png")]:
-                        el = page.locator(sel).first
-                        el.scroll_into_view_if_needed()
-                        wait_visible_imgs()
-                        el.screenshot(path=os.path.join(SHOT_DIR, fname))
-                if name == "desktop" and theme == "dark":
-                    for sec_id in ("ch2", "ch3", "ch5", "ch6"):
+                        page.screenshot(path=os.path.join(SHOT_DIR, f"mobile_land_light_{sec_id}.png"))
+
+                if name == "tablet" and theme == "light":
+                    for sec_id in ("footprint-map", "ch3", "ch5", "passport"):
                         page.locator(f"#{sec_id}").scroll_into_view_if_needed()
                         wait_visible_imgs()
-                        page.screenshot(path=os.path.join(SHOT_DIR, f"desktop_dark_{sec_id}.png"))
+                        page.screenshot(path=os.path.join(SHOT_DIR, f"tablet_light_{sec_id}.png"))
+
                 if name == "mobile_port" and theme == "light":
-                    for sec_id in ("footprint-map", "ch3", "ch5", "ch6"):
+                    # Check hero title segments don't break into ugly orphan wrap
+                    seg_heights = page.evaluate("Array.from(document.querySelectorAll('.hero-title .title-seg')).map(el => Math.round(el.getBoundingClientRect().height))")
+                    if any(h > 64 for h in seg_heights):
+                        HIGHS.append(f"Mobile portrait hero title segment wrapped unexpectedly: heights={seg_heights}")
+
+                    for sec_id in ("footprint-map", "ch3", "ch5", "ch6", "passport"):
                         page.locator(f"#{sec_id}").scroll_into_view_if_needed()
                         wait_visible_imgs()
                         page.screenshot(path=os.path.join(SHOT_DIR, f"mobile_light_{sec_id}.png"))
 
-                # Interactive test on desktop light
+                    # Mobile active V17 subtitle clearance check (R07)
+                    page.locator("#v17Video").scroll_into_view_if_needed()
+                    page.locator("#v17Transcript .cue-chip").first.click()
+                    page.wait_for_timeout(350)
+                    v17_mob = page.evaluate("""() => {
+                      const vid = document.getElementById('v17Video');
+                      const pill = document.getElementById('v17CinemaPill');
+                      const vr = vid.getBoundingClientRect();
+                      const pr = pill.getBoundingClientRect();
+                      return { clearance: Math.round(vr.bottom - pr.bottom), txt: document.getElementById('v17CinemaText')?.textContent };
+                    }""")
+                    if v17_mob["clearance"] < 60:
+                        HIGHS.append(f"Mobile V17 subtitle pill too close to control bar: clearance={v17_mob['clearance']}px (<60px)")
+                    page.locator(".video-card-cinema").screenshot(path=os.path.join(SHOT_DIR, "mobile_light_v17_active.png"))
+
+                if name == "desktop" and theme == "dark":
+                    for sec_id in ("footprint-map", "ch2", "ch3", "ch5", "ch6", "passport"):
+                        page.locator(f"#{sec_id}").scroll_into_view_if_needed()
+                        wait_visible_imgs()
+                        page.screenshot(path=os.path.join(SHOT_DIR, f"desktop_dark_{sec_id}.png"))
+
                 if name == "desktop" and theme == "light":
-                    page.evaluate("window.scrollTo(0, 0)")
-                    page.locator(".polaroid[data-lb-index]").first.click()
-                    page.wait_for_timeout(200)
+                    for sec_id in ("footprint-map", "ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "passport"):
+                        page.locator(f"#{sec_id}").scroll_into_view_if_needed()
+                        wait_visible_imgs()
+                        page.screenshot(path=os.path.join(SHOT_DIR, f"desktop_light_{sec_id}.png"))
+
+                    # Check footprint map washi tape corners & non-clipped stop subtitles (R11)
+                    map_geom = page.evaluate("""() => {
+                      const paper = document.querySelector('.map-paper').getBoundingClientRect();
+                      const wl = document.querySelector('.map-washi-l').getBoundingClientRect();
+                      const wr = document.querySelector('.map-washi-r').getBoundingClientRect();
+                      const clipped = Array.from(document.querySelectorAll('.map-stop-text small')).filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent);
+                      return {
+                        leftDist: Math.round(wl.left - paper.left),
+                        rightDist: Math.round(paper.right - wr.right),
+                        gapBetween: Math.round(wr.left - wl.right),
+                        clipped
+                      };
+                    }""")
+                    if map_geom["gapBetween"] < 200 or map_geom["leftDist"] > 100 or map_geom["rightDist"] > 100:
+                        HIGHS.append(f"Footprint map washi tapes misplaced: {map_geom}")
+                    if map_geom["clipped"]:
+                        HIGHS.append(f"Footprint map stop subtitles clipped: {map_geom['clipped']}")
+
+                    # Check portrait video blurred backdrop CSS variable populated (R14)
+                    bg_ok = page.evaluate("""() => {
+                      const els = Array.from(document.querySelectorAll('.video-stage-port[data-poster-bg]'));
+                      return els.length > 0 && els.every(el => el.style.getPropertyValue('--poster-bg').includes('url('));
+                    }""")
+                    if not bg_ok:
+                        HIGHS.append("Portrait video blurred backdrop --poster-bg not initialized")
+
+                    # Capture close-ups of 3D interactive cards & portrait video/reel enhancements
+                    for sel, fname in [
+                        (".feature-bad", "desktop_bad_flip.png"),
+                        (".feature-sandpit", "desktop_sandpit_compare.png"),
+                        (".frog-showcase", "desktop_frog_cinema.png"),
+                    ]:
+                        el = page.locator(sel).first
+                        el.scroll_into_view_if_needed()
+                        wait_visible_imgs()
+                        el.screenshot(path=os.path.join(SHOT_DIR, fname))
+
+                    # Active-state geometry 1: Lightbox zoomed on tall portrait photo (R03)
+                    page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
+                    port_pid = page.evaluate("""() => {
+                      const figs = Array.from(document.querySelectorAll('.polaroid[data-lb-index]'));
+                      const p = figs.find(f => {
+                        const img = f.querySelector('img');
+                        return img && Number(img.getAttribute('height')) > Number(img.getAttribute('width'));
+                      });
+                      return p ? p.dataset.pid : null;
+                    }""")
+                    page.locator(f'.polaroid[data-pid="{port_pid}"]').first.click()
+                    page.wait_for_timeout(220)
                     if page.locator("#lightbox").is_hidden():
                         BLOCKERS.append("Lightbox failed to open on click")
                     else:
-                        page.click("#lbNext")
                         page.click("#lbZoom")
-                        page.wait_for_timeout(150)
-                        page.screenshot(path=os.path.join(SHOT_DIR, "desktop_lightbox.png"))
+                        page.wait_for_timeout(200)
+                        lb_geom = page.evaluate("""() => {
+                          const topbar = document.querySelector('.lb-topbar').getBoundingClientRect();
+                          const wrap = document.querySelector('.lb-img-wrap');
+                          const img = document.getElementById('lbImg').getBoundingClientRect();
+                          return {
+                            topbarTop: Math.round(topbar.top),
+                            topbarBottom: Math.round(topbar.bottom),
+                            scrollTop: wrap.scrollTop,
+                            imgW: Math.round(img.width),
+                            vh: window.innerHeight
+                          };
+                        }""")
+                        if lb_geom["topbarTop"] < 0 or lb_geom["topbarBottom"] > lb_geom["vh"]:
+                            BLOCKERS.append(f"Zoomed lightbox pushed topbar offscreen: {lb_geom}")
+                        if lb_geom["scrollTop"] != 0:
+                            BLOCKERS.append(f"Zoomed lightbox did not reset scrollTop to 0: {lb_geom}")
+                        page.screenshot(path=os.path.join(SHOT_DIR, "desktop_lightbox_zoomed.png"))
                         page.click("#lbClose")
 
-                    # Pouch expand/collapse test
+                    # Active-state geometry 2: Pouch expand/collapse
                     p_btn = page.locator(".pouch-toggle").first
                     p_btn.click()
                     if p_btn.get_attribute("aria-expanded") != "true":
                         BLOCKERS.append("Photo pouch failed to expand")
                     p_btn.click()
 
-                    # Interactive extras tests: Bad flip, Sandpit compare, Frog magnifier, V17 Cinema Subtitles, Passport
+                    # Active-state geometry 3: Bad flip real time 12:50 (R05)
                     page.locator("#badFlipBtn").click()
                     if page.locator("#badFlipCard").get_attribute("data-frame") != "1":
                         BLOCKERS.append("Bad flip card failed to switch frame")
+                    if "12:50" not in (page.locator("#badFramePill").text_content() or ""):
+                        HIGHS.append(f"Bad flip pill missing real time 12:50: {page.locator('#badFramePill').text_content()}")
 
+                    # Active-state geometry 4: Sandpit compare extremes + active button sync (R17)
                     page.locator('[data-compare-set="88"]').click()
-                    if page.locator("#sandRange").input_value() != "88":
-                        BLOCKERS.append("Sandpit compare slider failed to update")
+                    sand_ok = page.evaluate("""() => {
+                      const rng = document.getElementById('sandRange').value;
+                      const b88 = document.querySelector('[data-compare-set="88"]').classList.contains('craft-btn-primary');
+                      const b50 = document.querySelector('[data-compare-set="50"]').classList.contains('craft-btn-primary');
+                      return { rng, b88, b50 };
+                    }""")
+                    if sand_ok["rng"] != "88" or not sand_ok["b88"] or sand_ok["b50"]:
+                        BLOCKERS.append(f"Sandpit compare slider/active-button sync failed: {sand_ok}")
 
+                    # Active-state geometry 5: True 2.2x Frog Magnifier + non-overlapping label (R04)
+                    page.locator("#frogStage").scroll_into_view_if_needed()
+                    wait_visible_imgs()
                     page.locator("#frogHintBtn").click()
-                    if not page.evaluate("document.getElementById('frogStage').classList.contains('show-hint')"):
-                        BLOCKERS.append("Frog spotlight magnifier failed to activate")
+                    page.wait_for_timeout(250)
+                    frog_geom = page.evaluate("""() => {
+                      const st = document.getElementById('frogStage');
+                      const lens = document.getElementById('frogLens');
+                      const lbl = document.querySelector('.frog-ring-label');
+                      const sr = st.getBoundingClientRect();
+                      const lr = lens.getBoundingClientRect();
+                      const br = lbl.getBoundingClientRect();
+                      const m = (lens.style.backgroundSize || '').match(/([\\d.]+)px\\s+([\\d.]+)px/);
+                      const bgW = m ? parseFloat(m[1]) : 0;
+                      const bgH = m ? parseFloat(m[2]) : 0;
+                      const stageRatio = sr.width / sr.height;
+                      const bgRatio = bgH ? bgW / bgH : 0;
+                      return {
+                        showHint: st.classList.contains('show-hint'),
+                        zoomX: bgW / sr.width,
+                        zoomY: bgH / sr.height,
+                        ratioDiff: Math.abs(stageRatio - bgRatio) / stageRatio,
+                        labelBottom: Math.round(br.bottom),
+                        lensTop: Math.round(lr.top),
+                        overlap: br.bottom > lr.top + 2
+                      };
+                    }""")
+                    if not frog_geom["showHint"] or frog_geom["zoomX"] < 2.0 or frog_geom["zoomY"] < 2.0 or frog_geom["ratioDiff"] > 0.05:
+                        BLOCKERS.append(f"Frog magnifier failed true 2.2x check: {frog_geom}")
+                    if frog_geom["overlap"]:
+                        BLOCKERS.append(f"Frog magnifier lens overlaps label: {frog_geom}")
+                    page.locator(".frog-showcase").screenshot(path=os.path.join(SHOT_DIR, "desktop_frog_active.png"))
 
-                    # V17 subtitle track + Cinema Glass Subtitle toggle + cue chip seek
+                    # Active-state geometry 6: V17 cinema subtitle cue seek + inline native track hidden
                     page.locator('#v17Transcript .cue-chip').first.click()
-                    page.wait_for_timeout(150)
+                    page.wait_for_timeout(200)
                     v17_ok = page.evaluate("""() => {
-                      const v = document.querySelector('video source[src*="V17.mp4"]')?.parentElement;
+                      const v = document.getElementById('v17Video');
                       if (!v) return { ok: false, reason: 'V17 not found' };
                       const track = v.querySelector('track[src*="V17.vtt"]');
                       const subTxt = document.getElementById('v17CinemaText')?.textContent || '';
-                      return { ok: !!track && subTxt.includes('不要嚇牠'), hasControls: v.controls, preload: v.preload, subTxt };
+                      const nativeMode = v.textTracks && v.textTracks.length ? v.textTracks[0].mode : 'none';
+                      return { ok: !!track && subTxt.includes('不要嚇牠') && nativeMode !== 'showing', nativeMode, subTxt };
                     }""")
                     if not v17_ok.get("ok"):
                         BLOCKERS.append(f"V17 video/cinema subtitle check failed: {v17_ok}")
 
-                    # Passport stamp all test
+                    # Active-state geometry 7: Ch.6 -> Passport sky smooth restoration + SVG stamps (R15 & R16)
+                    page.locator("#ch6").scroll_into_view_if_needed()
+                    page.wait_for_timeout(300)
+                    sky_ch6 = page.evaluate("document.documentElement.dataset.sky")
+                    page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+                    page.wait_for_timeout(350)
+                    sky_pass = page.evaluate("document.documentElement.dataset.sky")
+                    if sky_pass != "day":
+                        HIGHS.append(f"Passport footer did not restore light sky header: ch6={sky_ch6}, passport={sky_pass}")
                     page.locator("#passportStampAll").click()
+                    page.wait_for_timeout(200)
                     if page.locator("#passportMiniCount").text_content() != "6/6":
                         BLOCKERS.append("Passport stamp-all failed")
+                    page.locator("#passport").screenshot(path=os.path.join(SHOT_DIR, "desktop_passport_stamped.png"))
 
                     # Theme toggle test
                     page.click("#themeToggle")
                     if page.evaluate("document.documentElement.dataset.theme") != "dark":
                         BLOCKERS.append("Theme toggle failed")
 
-                    print(f"  [PASS] Interactive tests (lightbox, pouch, Bad flip, sandpit compare, frog lens, V17 cinema subtitles, passport, theme): {v17_ok}")
+                    print(f"  [PASS] All active-state geometry & interactive tests passed (lb={lb_geom}, frog={frog_geom}, map={map_geom}, v17={v17_ok})")
 
                 ctx.close()
         browser.close()

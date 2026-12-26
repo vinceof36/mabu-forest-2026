@@ -57,7 +57,7 @@ VIDEO_SPECS = [
     ("V12", "ch3", "audio",  0.0, 22.16, 4.0, False),
     ("V13", "ch3", "loop",   2.0,  8.0,  2.0, False),
     # Ch.4
-    ("V14", "ch4", "audio",  0.0, 10.10, 3.0, False),
+    ("V14", "ch4", "audio",  0.0, 10.10, 1.0, False),
     ("V15", "ch4", "loop",   0.0,  6.0,  2.0, False),
     ("V16", "ch4", "loop",   0.0,  7.5,  2.5, False),
     # Ch.5
@@ -66,8 +66,8 @@ VIDEO_SPECS = [
     ("V26", "ch5", "audio",  2.0, 12.0,  3.5, False),
     ("V27", "ch5", "loop",   0.0,  7.75, 2.5, False),
     ("V28", "ch5", "loop",   1.0,  7.0,  2.5, False),
-    ("V30", "ch5", "audio", 38.0, 48.77, 5.0, False),
-    ("V31", "ch5", "audio",  4.0, 13.42, 6.5, False),
+    ("V30", "ch5", "audio", 38.0, 48.77, 3.5, False),
+    ("V31", "ch5", "audio",  4.0, 13.42, 8.0, False),
     # Ch.6
     ("V32", "ch6", "loop",   0.0,  6.0,  2.0, False),
     ("V33", "ch6", "loop",   0.0,  6.0,  2.0, False),

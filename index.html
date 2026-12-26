@@ -16,7 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="assets/photos/P070.webp" fetchpriority="high">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link id="gfontSheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" media="print">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231d4734'/%3E%3Ccircle cx='21' cy='11' r='5' fill='%23f0be52'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -250,15 +251,15 @@
       </figure></div><div class="photo-grid grid-3">
       <figure class="polaroid reveal-card tilt-none" data-lb-index="2" data-pid="P011">
         <span class="washi-strip tape-fir" aria-hidden="true"></span>
-        <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：樹下木造盪鞦韆，美美笑著回頭看鏡頭。">
-          <img src="assets/photos/P011.webp" alt="樹下木造盪鞦韆，美美笑著回頭看鏡頭。" width="1200" height="1800" loading="lazy" decoding="async">
+        <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：樹下木造盪鞦韆，美美自在晃著的自然神情。">
+          <img src="assets/photos/P011.webp" alt="樹下木造盪鞦韆，美美自在晃著的自然神情。" width="1200" height="1800" loading="lazy" decoding="async">
         </button>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
             <span class="meta-left"><span class="meta-num">No.03</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">11:29</span></span>
             <span class="meta-src">相機</span>
           </div>
-          <p class="polaroid-cap">樹下木造盪鞦韆，美美笑著回頭看鏡頭。</p>
+          <p class="polaroid-cap">樹下木造盪鞦韆，美美自在晃著的自然神情。</p>
         </figcaption>
       </figure>
       <figure class="polaroid reveal-card tilt-r" data-lb-index="3" data-pid="P016">
@@ -302,15 +303,15 @@
       </figure>
       <figure class="polaroid reveal-card tilt-r" data-lb-index="6" data-pid="P048">
         <span class="washi-strip tape-cedar" aria-hidden="true"></span>
-        <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：野餐墊上姐弟並排，一個一本正經比 YA、一個甜笑。">
-          <img src="assets/photos/P048.webp" alt="野餐墊上姐弟並排，一個一本正經比 YA、一個甜笑。" width="1800" height="1200" loading="lazy" decoding="async">
+        <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：野餐墊上姐弟並排，弟弟使出招牌搞怪表情比 YA、美美在一旁甜笑。">
+          <img src="assets/photos/P048.webp" alt="野餐墊上姐弟並排，弟弟使出招牌搞怪表情比 YA、美美在一旁甜笑。" width="1800" height="1200" loading="lazy" decoding="async">
         </button>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
             <span class="meta-left"><span class="meta-num">No.07</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">11:56</span></span>
             <span class="meta-src">相機</span>
           </div>
-          <p class="polaroid-cap">野餐墊上姐弟並排，一個一本正經比 YA、一個甜笑。</p>
+          <p class="polaroid-cap">野餐墊上姐弟並排，弟弟使出招牌搞怪表情比 YA、美美在一旁甜笑。</p>
         </figcaption>
       </figure></div><div class="photo-solo">
       <figure class="polaroid reveal-card tilt-none polaroid-featured" data-lb-index="7" data-pid="P070">
@@ -362,7 +363,7 @@
           <article class="reel-card reel-tilt-l">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V01_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V01_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V01.mp4" type="video/mp4">
               </video>
             </div>
@@ -377,7 +378,7 @@
           <article class="reel-card reel-tilt-r">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V05_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V05_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V05.mp4" type="video/mp4">
               </video>
             </div>
@@ -392,7 +393,7 @@
           <article class="reel-card reel-tilt-l">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V06_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V06_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V06.mp4" type="video/mp4">
               </video>
             </div>
@@ -663,7 +664,7 @@
           <article class="reel-card reel-tilt-l">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V09_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V09_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V09.mp4" type="video/mp4">
               </video>
             </div>
@@ -716,15 +717,15 @@
       </div><div class="photo-grid grid-2">
       <figure class="polaroid reveal-card tilt-l" data-lb-index="28" data-pid="P123">
         <span class="washi-strip tape-amber" aria-hidden="true"></span>
-        <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：媽媽、美美、弟弟靠在一起來張貼臉合照。">
-          <img src="assets/photos/P123.webp" alt="媽媽、美美、弟弟靠在一起來張貼臉合照。" width="1200" height="1800" loading="lazy" decoding="async">
+        <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：野餐墊上美美和弟弟來張合照。">
+          <img src="assets/photos/P123.webp" alt="野餐墊上美美和弟弟來張合照。" width="1200" height="1800" loading="lazy" decoding="async">
         </button>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
             <span class="meta-left"><span class="meta-num">No.29</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">12:51</span></span>
             <span class="meta-src">相機</span>
           </div>
-          <p class="polaroid-cap">媽媽、美美、弟弟靠在一起來張貼臉合照。</p>
+          <p class="polaroid-cap">野餐墊上美美和弟弟來張合照。</p>
         </figcaption>
       </figure>
       <figure class="polaroid reveal-card tilt-none" data-lb-index="29" data-pid="P124">
@@ -753,8 +754,8 @@
           <p class="polaroid-cap">往樹冠抬頭看，松林筆直切開藍天。</p>
         </figcaption>
       </figure>
-      <figure class="polaroid reveal-card tilt-l" data-lb-index="31" data-pid="P137">
-        <span class="washi-strip tape-amber" aria-hidden="true"></span>
+      <figure class="polaroid reveal-card tilt-none polaroid-couple" data-lb-index="31" data-pid="P137">
+        <span class="washi-strip tape-amber" aria-hidden="true"></span><span class="couple-ribbon" aria-hidden="true">✦ 難得兩人合影</span><span class="couple-sparkle-layer" id="coupleSparkleLayer" aria-hidden="true"></span>
         <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：趁孩子去探險，爸媽難得在樹林草地前自拍一張。">
           <img src="assets/photos/P137.webp" alt="趁孩子去探險，爸媽難得在樹林草地前自拍一張。" width="1350" height="1800" loading="lazy" decoding="async">
         </button>
@@ -764,6 +765,12 @@
             <span class="meta-src">爸爸手機</span>
           </div>
           <p class="polaroid-cap">趁孩子去探險，爸媽難得在樹林草地前自拍一張。</p>
+          <div class="couple-actions">
+            <button type="button" class="couple-keepsake-btn" id="coupleKeepsakeBtn" aria-pressed="false">
+              <span class="couple-heart-ic" aria-hidden="true">♡</span>
+              <span id="coupleKeepsakeText">珍藏兩人時刻</span>
+            </button>
+          </div>
         </figcaption>
       </figure></div>
         </div>
@@ -866,7 +873,7 @@
           </div>
         </div>
         <div class="video-stage video-stage-port" data-poster-bg="assets/videos/V10_poster.webp">
-          <video controls playsinline preload="none" poster="assets/videos/V10_poster.webp" width="720" height="1280">
+          <video controls playsinline preload="none" data-poster="assets/videos/V10_poster.webp" width="720" height="1280">
             <source src="assets/videos/V10.mp4" type="video/mp4">
           </video>
         </div>
@@ -881,7 +888,7 @@
           </div>
         </div>
         <div class="video-stage video-stage-land">
-          <video controls playsinline preload="none" poster="assets/videos/V12_poster.webp" width="1280" height="720">
+          <video controls playsinline preload="none" data-poster="assets/videos/V12_poster.webp" width="1280" height="720">
             <source src="assets/videos/V12.mp4" type="video/mp4">
           </video>
         </div>
@@ -949,7 +956,7 @@
           <article class="reel-card reel-tilt-l">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V13_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V13_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V13.mp4" type="video/mp4">
               </video>
             </div>
@@ -1132,7 +1139,7 @@
           </div>
         </div>
         <div class="video-stage video-stage-port" data-poster-bg="assets/videos/V14_poster.webp">
-          <video controls playsinline preload="none" poster="assets/videos/V14_poster.webp" width="720" height="1280">
+          <video controls playsinline preload="none" data-poster="assets/videos/V14_poster.webp" width="720" height="1280">
             <source src="assets/videos/V14.mp4" type="video/mp4">
           </video>
         </div>
@@ -1148,7 +1155,7 @@
           <article class="reel-card reel-tilt-l">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V15_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V15_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V15.mp4" type="video/mp4">
               </video>
             </div>
@@ -1200,7 +1207,7 @@
           </div>
           <p class="polaroid-cap">在花藝背板前留下這趟最珍貴的一家四口全家福，美美和弟弟手上還各握著甜筒。</p>
         </figcaption>
-      </figure></div><div class="photo-grid grid-2">
+      </figure></div><div class="photo-grid grid-3">
       <figure class="polaroid reveal-card tilt-r" data-lb-index="51" data-pid="P220">
         <span class="washi-strip tape-cedar" aria-hidden="true"></span>
         <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：媽媽抬頭拍下穿過高聳針葉林的午後星芒。">
@@ -1214,66 +1221,79 @@
           <p class="polaroid-cap">媽媽抬頭拍下穿過高聳針葉林的午後星芒。</p>
         </figcaption>
       </figure>
-      <figure class="polaroid reveal-card tilt-l" data-lb-index="52" data-pid="P232">
+      <figure class="polaroid reveal-card tilt-l" data-lb-index="52" data-pid="P229">
         <span class="washi-strip tape-amber" aria-hidden="true"></span>
+        <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：美美迎面跑來，背後一整片綠意。">
+          <img src="assets/photos/P229.webp" alt="美美迎面跑來，背後一整片綠意。" width="1200" height="1800" loading="lazy" decoding="async">
+        </button>
+        <figcaption class="polaroid-meta">
+          <div class="polaroid-meta-top">
+            <span class="meta-left"><span class="meta-num">No.53</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:25</span></span>
+            <span class="meta-src">相機</span>
+          </div>
+          <p class="polaroid-cap">美美迎面跑來，背後一整片綠意。</p>
+        </figcaption>
+      </figure>
+      <figure class="polaroid reveal-card tilt-none" data-lb-index="53" data-pid="P232">
+        <span class="washi-strip tape-fir" aria-hidden="true"></span>
         <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：媽媽拉著推車，陪姐弟並肩漫步在山林步道。">
           <img src="assets/photos/P232.webp" alt="媽媽拉著推車，陪姐弟並肩漫步在山林步道。" width="1800" height="1200" loading="lazy" decoding="async">
         </button>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
-            <span class="meta-left"><span class="meta-num">No.53</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:27</span></span>
+            <span class="meta-left"><span class="meta-num">No.54</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:27</span></span>
             <span class="meta-src">相機</span>
           </div>
           <p class="polaroid-cap">媽媽拉著推車，陪姐弟並肩漫步在山林步道。</p>
         </figcaption>
       </figure></div><div class="photo-grid grid-2">
-      <figure class="polaroid reveal-card tilt-none" data-lb-index="53" data-pid="P234">
-        <span class="washi-strip tape-fir" aria-hidden="true"></span>
+      <figure class="polaroid reveal-card tilt-r" data-lb-index="54" data-pid="P234">
+        <span class="washi-strip tape-cedar" aria-hidden="true"></span>
         <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：接著換弟弟主動接手，雙手抓住拉桿變身小小搬運工。">
           <img src="assets/photos/P234.webp" alt="接著換弟弟主動接手，雙手抓住拉桿變身小小搬運工。" width="1200" height="1800" loading="lazy" decoding="async">
         </button>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
-            <span class="meta-left"><span class="meta-num">No.54</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:28</span></span>
+            <span class="meta-left"><span class="meta-num">No.55</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:28</span></span>
             <span class="meta-src">相機</span>
           </div>
           <p class="polaroid-cap">接著換弟弟主動接手，雙手抓住拉桿變身小小搬運工。</p>
         </figcaption>
       </figure>
-      <figure class="polaroid reveal-card tilt-r" data-lb-index="54" data-pid="P238">
-        <span class="washi-strip tape-cedar" aria-hidden="true"></span>
+      <figure class="polaroid reveal-card tilt-l" data-lb-index="55" data-pid="P238">
+        <span class="washi-strip tape-amber" aria-hidden="true"></span>
         <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：整路彎著腰自己推白色推車，架勢十足。">
           <img src="assets/photos/P238.webp" alt="整路彎著腰自己推白色推車，架勢十足。" width="1200" height="1800" loading="lazy" decoding="async">
         </button>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
-            <span class="meta-left"><span class="meta-num">No.55</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:30</span></span>
+            <span class="meta-left"><span class="meta-num">No.56</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:30</span></span>
             <span class="meta-src">相機</span>
           </div>
           <p class="polaroid-cap">整路彎著腰自己推白色推車，架勢十足。</p>
         </figcaption>
       </figure></div><div class="photo-grid grid-2">
-      <figure class="polaroid reveal-card tilt-l" data-lb-index="55" data-pid="P248">
-        <span class="washi-strip tape-amber" aria-hidden="true"></span>
+      <figure class="polaroid reveal-card tilt-none" data-lb-index="56" data-pid="P248">
+        <span class="washi-strip tape-fir" aria-hidden="true"></span>
         <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：美美走在前頭、弟弟推著推車緊跟在後，兩道小小的背影走進高樹林道。">
           <img src="assets/photos/P248.webp" alt="美美走在前頭、弟弟推著推車緊跟在後，兩道小小的背影走進高樹林道。" width="1200" height="1800" loading="lazy" decoding="async">
         </button>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
-            <span class="meta-left"><span class="meta-num">No.56</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:31</span></span>
+            <span class="meta-left"><span class="meta-num">No.57</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:31</span></span>
             <span class="meta-src">相機</span>
           </div>
           <p class="polaroid-cap">美美走在前頭、弟弟推著推車緊跟在後，兩道小小的背影走進高樹林道。</p>
         </figcaption>
       </figure>
-      <figure class="polaroid reveal-card tilt-none" data-lb-index="56" data-pid="P263">
-        <span class="washi-strip tape-fir" aria-hidden="true"></span>
+      <figure class="polaroid reveal-card tilt-r" data-lb-index="57" data-pid="P263">
+        <span class="washi-strip tape-cedar" aria-hidden="true"></span>
         <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：午後暖逆光裡，美美接手推推車、媽媽牽著弟弟穿過市集長廊。">
           <img src="assets/photos/P263.webp" alt="午後暖逆光裡，美美接手推推車、媽媽牽著弟弟穿過市集長廊。" width="1800" height="1200" loading="lazy" decoding="async">
         </button>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
-            <span class="meta-left"><span class="meta-num">No.57</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:41</span></span>
+            <span class="meta-left"><span class="meta-num">No.58</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:41</span></span>
             <span class="meta-src">相機</span>
           </div>
           <p class="polaroid-cap">午後暖逆光裡，美美接手推推車、媽媽牽著弟弟穿過市集長廊。</p>
@@ -1289,7 +1309,7 @@
           <article class="reel-card reel-tilt-l">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V16_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V16_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V16.mp4" type="video/mp4">
               </video>
             </div>
@@ -1309,61 +1329,48 @@
           <button type="button" class="pouch-toggle" aria-expanded="false" aria-controls="pouch-ch4">
             <span class="pouch-envelope" aria-hidden="true">🗂️</span>
             <span class="pouch-label">展開林道與手作市集更多相片</span>
-            <span class="pouch-count">＋ 5 張相片</span>
+            <span class="pouch-count">＋ 4 張相片</span>
             <span class="pouch-chevron" aria-hidden="true">▾</span>
           </button>
           <div class="pouch-drawer" id="pouch-ch4" hidden>
             <div class="photo-grid grid-pouch">
-      <figure class="polaroid reveal-card tilt-r" data-lb-index="57" data-pid="P209">
-        <span class="washi-strip tape-cedar" aria-hidden="true"></span>
+      <figure class="polaroid reveal-card tilt-l" data-lb-index="58" data-pid="P209">
+        <span class="washi-strip tape-amber" aria-hidden="true"></span>
         <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：木架市集街區，媽媽經過「野事 Yeshi」攤位。">
           <img src="assets/photos/P209.webp" alt="木架市集街區，媽媽經過「野事 Yeshi」攤位。" width="1800" height="1200" loading="lazy" decoding="async">
         </button>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
-            <span class="meta-left"><span class="meta-num">No.58</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:10</span></span>
+            <span class="meta-left"><span class="meta-num">No.59</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:10</span></span>
             <span class="meta-src">相機</span>
           </div>
           <p class="polaroid-cap">木架市集街區，媽媽經過「野事 Yeshi」攤位。</p>
         </figcaption>
       </figure>
-      <figure class="polaroid reveal-card tilt-l" data-lb-index="58" data-pid="P225">
-        <span class="washi-strip tape-amber" aria-hidden="true"></span>
+      <figure class="polaroid reveal-card tilt-none" data-lb-index="59" data-pid="P225">
+        <span class="washi-strip tape-fir" aria-hidden="true"></span>
         <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：走上林間步道，弟弟一路跨大步蹦跳。">
           <img src="assets/photos/P225.webp" alt="走上林間步道，弟弟一路跨大步蹦跳。" width="1200" height="1800" loading="lazy" decoding="async">
-        </button>
-        <figcaption class="polaroid-meta">
-          <div class="polaroid-meta-top">
-            <span class="meta-left"><span class="meta-num">No.59</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:25</span></span>
-            <span class="meta-src">相機</span>
-          </div>
-          <p class="polaroid-cap">走上林間步道，弟弟一路跨大步蹦跳。</p>
-        </figcaption>
-      </figure>
-      <figure class="polaroid reveal-card tilt-none" data-lb-index="59" data-pid="P227">
-        <span class="washi-strip tape-fir" aria-hidden="true"></span>
-        <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：林道上停下來比個 YA。">
-          <img src="assets/photos/P227.webp" alt="林道上停下來比個 YA。" width="1200" height="1800" loading="lazy" decoding="async">
         </button>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
             <span class="meta-left"><span class="meta-num">No.60</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:25</span></span>
             <span class="meta-src">相機</span>
           </div>
-          <p class="polaroid-cap">林道上停下來比個 YA。</p>
+          <p class="polaroid-cap">走上林間步道，弟弟一路跨大步蹦跳。</p>
         </figcaption>
       </figure>
-      <figure class="polaroid reveal-card tilt-r" data-lb-index="60" data-pid="P229">
+      <figure class="polaroid reveal-card tilt-r" data-lb-index="60" data-pid="P227">
         <span class="washi-strip tape-cedar" aria-hidden="true"></span>
-        <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：美美迎面跑來，背後一整片綠意。">
-          <img src="assets/photos/P229.webp" alt="美美迎面跑來，背後一整片綠意。" width="1200" height="1800" loading="lazy" decoding="async">
+        <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：林道上停下來比個 YA。">
+          <img src="assets/photos/P227.webp" alt="林道上停下來比個 YA。" width="1200" height="1800" loading="lazy" decoding="async">
         </button>
         <figcaption class="polaroid-meta">
           <div class="polaroid-meta-top">
             <span class="meta-left"><span class="meta-num">No.61</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">15:25</span></span>
             <span class="meta-src">相機</span>
           </div>
-          <p class="polaroid-cap">美美迎面跑來，背後一整片綠意。</p>
+          <p class="polaroid-cap">林道上停下來比個 YA。</p>
         </figcaption>
       </figure>
       <figure class="polaroid reveal-card tilt-l" data-lb-index="61" data-pid="P255">
@@ -1480,7 +1487,7 @@
           <button type="button" class="sub-toggle-btn" id="v17SubToggle" aria-pressed="true">字幕：開</button>
         </div>
         <div class="video-stage video-stage-port" data-poster-bg="assets/videos/V17_poster.webp">
-          <video id="v17Video" controls playsinline preload="metadata" poster="assets/videos/V17_poster.webp" width="720" height="1280">
+          <video id="v17Video" controls playsinline preload="none" data-poster="assets/videos/V17_poster.webp" width="720" height="1280">
             <source src="assets/videos/V17.mp4" type="video/mp4">
             <track kind="subtitles" srclang="zh-Hant" label="繁體中文" src="assets/videos/V17.vtt" default>
           </video>
@@ -1511,7 +1518,7 @@
           </div>
         </div>
         <div class="video-stage video-stage-port" data-poster-bg="assets/videos/V21_poster.webp">
-          <video controls playsinline preload="none" poster="assets/videos/V21_poster.webp" width="720" height="1280">
+          <video controls playsinline preload="none" data-poster="assets/videos/V21_poster.webp" width="720" height="1280">
             <source src="assets/videos/V21.mp4" type="video/mp4">
           </video>
         </div>
@@ -1552,7 +1559,7 @@
           </div>
         </div>
         <div class="video-stage video-stage-port" data-poster-bg="assets/videos/V26_poster.webp">
-          <video controls playsinline preload="none" poster="assets/videos/V26_poster.webp" width="720" height="1280">
+          <video controls playsinline preload="none" data-poster="assets/videos/V26_poster.webp" width="720" height="1280">
             <source src="assets/videos/V26.mp4" type="video/mp4">
           </video>
         </div>
@@ -1568,7 +1575,7 @@
           <article class="reel-card reel-tilt-l">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V27_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V27_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V27.mp4" type="video/mp4">
               </video>
             </div>
@@ -1583,7 +1590,7 @@
           <article class="reel-card reel-tilt-r">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V28_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V28_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V28.mp4" type="video/mp4">
               </video>
             </div>
@@ -1606,7 +1613,7 @@
           </div>
         </div>
         <div class="video-stage video-stage-port" data-poster-bg="assets/videos/V30_poster.webp">
-          <video controls playsinline preload="none" poster="assets/videos/V30_poster.webp" width="720" height="1280">
+          <video controls playsinline preload="none" data-poster="assets/videos/V30_poster.webp" width="720" height="1280">
             <source src="assets/videos/V30.mp4" type="video/mp4">
           </video>
         </div>
@@ -1621,7 +1628,7 @@
           </div>
         </div>
         <div class="video-stage video-stage-port" data-poster-bg="assets/videos/V31_poster.webp">
-          <video controls playsinline preload="none" poster="assets/videos/V31_poster.webp" width="720" height="1280">
+          <video controls playsinline preload="none" data-poster="assets/videos/V31_poster.webp" width="720" height="1280">
             <source src="assets/videos/V31.mp4" type="video/mp4">
           </video>
         </div>
@@ -1832,7 +1839,7 @@
           <article class="reel-card reel-tilt-l">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V32_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V32_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V32.mp4" type="video/mp4">
               </video>
             </div>
@@ -1847,7 +1854,7 @@
           <article class="reel-card reel-tilt-r">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V33_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V33_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V33.mp4" type="video/mp4">
               </video>
             </div>
@@ -1862,7 +1869,7 @@
           <article class="reel-card reel-tilt-l">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V34_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V34_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V34.mp4" type="video/mp4">
               </video>
             </div>
@@ -1877,7 +1884,7 @@
           <article class="reel-card reel-tilt-r">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V35_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V35_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V35.mp4" type="video/mp4">
               </video>
             </div>
@@ -1892,7 +1899,7 @@
           <article class="reel-card reel-tilt-l">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="assets/videos/V36_poster.webp" width="720" height="1280" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="assets/videos/V36_poster.webp" width="720" height="1280" class="reel-video">
                 <source src="assets/videos/V36.mp4" type="video/mp4">
               </video>
             </div>
@@ -2040,7 +2047,7 @@
     </div>
   </div>
 
-  <script id="lightbox-data" type="application/json">[{"pid":"P001","src":"assets/photos/P001.webp","w":1200,"h":1800,"time":"11:18","srcLabel":"相機","caption":"剛走進樹林步道，美美已經一路往前跑。"},{"pid":"P002","src":"assets/photos/P002.webp","w":1200,"h":1800,"time":"11:20","srcLabel":"相機","caption":"弟弟張開雙手跟著衝，活力滿滿。"},{"pid":"P011","src":"assets/photos/P011.webp","w":1200,"h":1800,"time":"11:29","srcLabel":"相機","caption":"樹下木造盪鞦韆，美美笑著回頭看鏡頭。"},{"pid":"P016","src":"assets/photos/P016.webp","w":1800,"h":1200,"time":"11:40","srcLabel":"相機","caption":"山林小舖的動物派對雞蛋糕：兔子、貓頭鷹、青蛙、葉子、飛鼠、穿山甲一次排開。"},{"pid":"P017","src":"assets/photos/P017.webp","w":1800,"h":1200,"time":"11:42","srcLabel":"相機","caption":"陽光大草坪，先幫姐弟拍張正面合照。"},{"pid":"P025","src":"assets/photos/P025.webp","w":1200,"h":1800,"time":"11:46","srcLabel":"相機","caption":"鋪好野餐墊，弟弟馬上認真拆起寶可夢撲克牌。"},{"pid":"P048","src":"assets/photos/P048.webp","w":1800,"h":1200,"time":"11:56","srcLabel":"相機","caption":"野餐墊上姐弟並排，一個一本正經比 YA、一個甜笑。"},{"pid":"P070","src":"assets/photos/P070.webp","w":1800,"h":1350,"time":"12:01","srcLabel":"媽媽視角","caption":"抬頭是整排高聳大樹，底下是一列白色市集帳篷。"},{"pid":"P093","src":"assets/photos/P093.webp","w":1800,"h":1200,"time":"12:09","srcLabel":"相機","caption":"林間矮水泥圈變成天然平衡木，姐弟一前一後走得超穩。"},{"pid":"P104","src":"assets/photos/P104.webp","w":1200,"h":1800,"time":"12:13","srcLabel":"相機","caption":"走完平衡木，弟弟乾脆整個人躺進正中央。"},{"pid":"P033","src":"assets/photos/P033.webp","w":1200,"h":1800,"time":"11:47","srcLabel":"相機","caption":"美美拿著雞蛋糕，歪頭笑得很開心。"},{"pid":"P035","src":"assets/photos/P035.webp","w":1200,"h":1800,"time":"11:48","srcLabel":"相機","caption":"今天的移動補給站：塞滿水壺、餐盒跟裝備的白色推車。"},{"pid":"P040","src":"assets/photos/P040.webp","w":1200,"h":1800,"time":"11:49","srcLabel":"相機","caption":"咬一口雞蛋糕再比個 YA。"},{"pid":"P054","src":"assets/photos/P054.webp","w":1800,"h":1200,"time":"11:56","srcLabel":"相機","caption":"再補一張兩人同時看鏡頭的燦笑合照。"},{"pid":"P066","src":"assets/photos/P066.webp","w":1200,"h":1800,"time":"12:00","srcLabel":"相機","caption":"玩牌玩到一半，弟弟突然仰頭搞怪大笑。"},{"pid":"P069","src":"assets/photos/P069.webp","w":1800,"h":1200,"time":"12:00","srcLabel":"相機","caption":"市集裡拿到的 YUM YUM! 圓形木片編織吊飾。"},{"pid":"P079","src":"assets/photos/P079.webp","w":1200,"h":1800,"time":"12:04","srcLabel":"相機","caption":"收好牌，美美牽著弟弟跨出野餐墊準備去探險。"},{"pid":"P105","src":"assets/photos/P105.webp","w":1200,"h":1800,"time":"12:13","srcLabel":"相機","caption":"美美張開雙手大笑著繞圈。"},{"pid":"P106","src":"assets/photos/P106.webp","w":1350,"h":1800,"time":"12:13","srcLabel":"媽媽視角","caption":"「山林小舖」動物派對雞蛋糕攤車，上面畫滿麻布山林的小動物。"},{"pid":"P108","src":"assets/photos/P108.webp","w":1200,"h":1800,"time":"12:13","srcLabel":"相機","caption":"兩個人面對面拉著手聊天。"},{"pid":"P109","src":"assets/photos/P109.webp","w":1800,"h":1350,"time":"12:16","srcLabel":"媽媽視角","caption":"草坪上高高撐起的白色大天幕。"},{"pid":"P111","src":"assets/photos/P111.webp","w":1200,"h":1800,"time":"12:18","srcLabel":"相機","caption":"再訪木造盪鞦韆，這次盪得更高，弟弟在旁邊看。"},{"pid":"P114","src":"assets/photos/P114.webp","w":1350,"h":1800,"time":"12:22","srcLabel":"媽媽視角","caption":"媽媽在市集買的暖呼呼熱飲。"},{"pid":"P116","src":"assets/photos/P116.webp","w":1200,"h":1800,"time":"12:23","srcLabel":"相機","caption":"美美勾著弟弟的手走回樹林大道。"},{"pid":"P117","src":"assets/photos/P117.webp","w":1800,"h":1200,"time":"12:48","srcLabel":"相機","caption":"把市集買回來的野餐午餐攤開，三個人圍坐樹蔭下開動。"},{"pid":"P118","src":"assets/photos/P118.webp","w":1800,"h":1200,"time":"12:49","srcLabel":"相機","caption":"擺滿整張野餐墊的市集午餐，在樹蔭下邊吹風邊吃好滿足。"},{"pid":"P120","src":"assets/photos/P120.webp","w":1200,"h":1800,"time":"12:50","srcLabel":"相機","caption":"吃飽精神來了，美美突然在野餐墊上跳起《Bad》的抖胸。"},{"pid":"P121","src":"assets/photos/P121.webp","w":1200,"h":1800,"time":"12:50","srcLabel":"相機","caption":"這張也是《Bad》抖胸連拍，瞇眼表情超好笑。"},{"pid":"P123","src":"assets/photos/P123.webp","w":1200,"h":1800,"time":"12:51","srcLabel":"相機","caption":"媽媽、美美、弟弟靠在一起來張貼臉合照。"},{"pid":"P124","src":"assets/photos/P124.webp","w":1350,"h":1800,"time":"13:28","srcLabel":"爸爸手機","caption":"準備玩沙前，弟弟先在牛仔褲外套上亮藍色印花玩沙褲、打起赤腳。"},{"pid":"P131","src":"assets/photos/P131.webp","w":1350,"h":1800,"time":"13:49","srcLabel":"媽媽視角","caption":"往樹冠抬頭看，松林筆直切開藍天。"},{"pid":"P137","src":"assets/photos/P137.webp","w":1350,"h":1800,"time":"13:57","srcLabel":"爸爸手機","caption":"趁孩子去探險，爸媽難得在樹林草地前自拍一張。"},{"pid":"P127","src":"assets/photos/P127.webp","w":1350,"h":1800,"time":"13:37","srcLabel":"爸爸手機","caption":"正午的樹蔭草地，四周都是鋪野餐墊歇腳的人。"},{"pid":"P130","src":"assets/photos/P130.webp","w":1350,"h":1800,"time":"13:47","srcLabel":"媽媽視角","caption":"媽媽散步經過園區裡的石獅。"},{"pid":"P133","src":"assets/photos/P133.webp","w":1350,"h":1800,"time":"13:54","srcLabel":"媽媽視角","caption":"市集裡的「豪手藝・經典傳家刈包」立牌。"},{"pid":"P140","src":"assets/photos/P140.webp","w":1800,"h":1350,"time":"13:59","srcLabel":"媽媽視角","caption":"媽媽拍下我們今天的樹下野餐基地。"},{"pid":"P143","src":"assets/photos/P143.webp","w":1800,"h":1200,"time":"14:04","srcLabel":"相機","caption":"愛心沙坑開工！最左邊是美美、最右邊是弟弟，中間兩位是現場新認識的玩伴。"},{"pid":"P150","src":"assets/photos/P150.webp","w":1800,"h":1200,"time":"14:06","srcLabel":"相機","caption":"埋頭挖沙的側臉，每個人都當成大工程在做。"},{"pid":"P156","src":"assets/photos/P156.webp","w":1200,"h":1800,"time":"14:09","srcLabel":"相機","caption":"同一時間，媽媽在樹蔭野餐墊上難得放空微笑。"},{"pid":"P171","src":"assets/photos/P171.webp","w":1200,"h":1800,"time":"14:28","srcLabel":"相機","caption":"弟弟直接趴在沙坑裡，腳上沾滿細沙還不忘比 YA。"},{"pid":"P180","src":"assets/photos/P180.webp","w":1800,"h":1200,"time":"14:56","srcLabel":"相機","caption":"玩完沙排隊洗腳，媽媽在池邊幫忙開水沖乾淨。"},{"pid":"P191","src":"assets/photos/P191.webp","w":1200,"h":1800,"time":"14:58","srcLabel":"相機","caption":"洗完腳回到野餐墊，媽媽在推車旁幫弟弟整理。"},{"pid":"P195","src":"assets/photos/P195.webp","w":1800,"h":1350,"time":"15:01","srcLabel":"爸爸手機","caption":"收工回頭一看，整個愛心沙坑中間已被挖成一座小迷宮。"},{"pid":"P198","src":"assets/photos/P198.webp","w":1800,"h":1350,"time":"15:01","srcLabel":"爸爸手機","caption":"近拍才發現，四個小朋友真的挖出好幾個互相貫通的地下沙洞。"},{"pid":"P157","src":"assets/photos/P157.webp","w":1800,"h":1200,"time":"14:13","srcLabel":"相機","caption":"樹影灑滿市集大道，逛街的人潮慢慢多了起來。"},{"pid":"P162","src":"assets/photos/P162.webp","w":1350,"h":1800,"time":"14:17","srcLabel":"爸爸手機","caption":"野餐墊前擺著兩雙小鞋，媽媽邊吃邊看顧這頭。"},{"pid":"P168","src":"assets/photos/P168.webp","w":1200,"h":1800,"time":"14:21","srcLabel":"相機","caption":"美美打赤腳踩著沙地走過來。"},{"pid":"P173","src":"assets/photos/P173.webp","w":1350,"h":1800,"time":"14:40","srcLabel":"爸爸手機","caption":"午後斜陽穿過樹葉灑下來，逆光裡的媽媽很放鬆。"},{"pid":"P208","src":"assets/photos/P208.webp","w":1200,"h":1800,"time":"15:07","srcLabel":"相機","caption":"洗完腳脫掉玩沙褲，弟弟拿到一支甜筒冰淇淋笑得超開懷。"},{"pid":"P212","src":"assets/photos/P212.webp","w":1800,"h":1200,"time":"15:18","srcLabel":"相機","caption":"草地上的主視覺背板：《月光・山市集｜入山尋光》。"},{"pid":"P217","src":"assets/photos/P217.webp","w":1350,"h":1800,"time":"15:19","srcLabel":"媽媽視角","caption":"在花藝背板前留下這趟最珍貴的一家四口全家福，美美和弟弟手上還各握著甜筒。"},{"pid":"P220","src":"assets/photos/P220.webp","w":1350,"h":1800,"time":"15:20","srcLabel":"媽媽視角","caption":"媽媽抬頭拍下穿過高聳針葉林的午後星芒。"},{"pid":"P232","src":"assets/photos/P232.webp","w":1800,"h":1200,"time":"15:27","srcLabel":"相機","caption":"媽媽拉著推車，陪姐弟並肩漫步在山林步道。"},{"pid":"P234","src":"assets/photos/P234.webp","w":1200,"h":1800,"time":"15:28","srcLabel":"相機","caption":"接著換弟弟主動接手，雙手抓住拉桿變身小小搬運工。"},{"pid":"P238","src":"assets/photos/P238.webp","w":1200,"h":1800,"time":"15:30","srcLabel":"相機","caption":"整路彎著腰自己推白色推車，架勢十足。"},{"pid":"P248","src":"assets/photos/P248.webp","w":1200,"h":1800,"time":"15:31","srcLabel":"相機","caption":"美美走在前頭、弟弟推著推車緊跟在後，兩道小小的背影走進高樹林道。"},{"pid":"P263","src":"assets/photos/P263.webp","w":1800,"h":1200,"time":"15:41","srcLabel":"相機","caption":"午後暖逆光裡，美美接手推推車、媽媽牽著弟弟穿過市集長廊。"},{"pid":"P209","src":"assets/photos/P209.webp","w":1800,"h":1200,"time":"15:10","srcLabel":"相機","caption":"木架市集街區，媽媽經過「野事 Yeshi」攤位。"},{"pid":"P225","src":"assets/photos/P225.webp","w":1200,"h":1800,"time":"15:25","srcLabel":"相機","caption":"走上林間步道，弟弟一路跨大步蹦跳。"},{"pid":"P227","src":"assets/photos/P227.webp","w":1200,"h":1800,"time":"15:25","srcLabel":"相機","caption":"林道上停下來比個 YA。"},{"pid":"P229","src":"assets/photos/P229.webp","w":1200,"h":1800,"time":"15:25","srcLabel":"相機","caption":"美美迎面跑來，背後一整片綠意。"},{"pid":"P255","src":"assets/photos/P255.webp","w":1800,"h":1200,"time":"15:39","srcLabel":"相機","caption":"在「子織 Baccabi'u」攤位前停下來看手作小物，攤主也笑著看鏡頭。"},{"pid":"P268","src":"assets/photos/P268.webp","w":1800,"h":1200,"time":"15:45","srcLabel":"相機","caption":"走到秋冬荷花池畔，美美在池邊留影。"},{"pid":"P269","src":"assets/photos/P269.webp","w":1800,"h":1200,"time":"15:46","srcLabel":"相機","caption":"媽媽蹲在池岸旁，陪弟弟拿小樹枝細看水邊。"},{"pid":"P274","src":"assets/photos/P274.webp","w":1800,"h":1200,"time":"15:50","srcLabel":"相機","caption":"就在池邊枯草堆裡，姐弟跟新認識的玩伴一起眼尖發現這隻保護色小青蛙。"},{"pid":"P279","src":"assets/photos/P279.webp","w":1350,"h":1800,"time":"16:07","srcLabel":"媽媽視角","caption":"下午四點出頭的黃金光線，把荷花池映成一面藍天與金樹冠的鏡子。"},{"pid":"P282","src":"assets/photos/P282.webp","w":1200,"h":1800,"time":"16:08","srcLabel":"相機","caption":"美美、弟弟和戴眼鏡的新玩伴圍在大樹幹旁拿小樹枝研究，三個人同時笑開。"},{"pid":"P303","src":"assets/photos/P303.webp","w":1200,"h":1800,"time":"16:35","srcLabel":"相機","caption":"大草坪撿到一顆大松果，弟弟高高舉著跑起來。"},{"pid":"P304","src":"assets/photos/P304.webp","w":1200,"h":1800,"time":"16:36","srcLabel":"相機","caption":"跪在草皮上一手舉松果、一手比 YA。"},{"pid":"P308","src":"assets/photos/P308.webp","w":1800,"h":1350,"time":"16:37","srcLabel":"媽媽視角","caption":"天色慢慢轉成淡藍微橘，草坪大天幕拉出乾淨的傍晚輪廓。"},{"pid":"P278","src":"assets/photos/P278.webp","w":1800,"h":1200,"time":"16:01","srcLabel":"相機","caption":"三個小朋友並排蹲在草坡上，背影超有默契。"},{"pid":"P293","src":"assets/photos/P293.webp","w":1012,"h":1800,"time":"16:19","srcLabel":"媽媽視角","caption":"媽媽側拍孩子們趴在池岸石塊上專心看水。"},{"pid":"P300","src":"assets/photos/P300.webp","w":1350,"h":1800,"time":"16:32","srcLabel":"爸爸手機","caption":"回到市集「大山北月」攤位，鎖定柑橘大福跟柑橘香腸。"},{"pid":"P309","src":"assets/photos/P309.webp","w":1350,"h":1800,"time":"16:43","srcLabel":"爸爸手機","caption":"市集木攤亮起暖黃燈泡，弟弟大口咬開大山北月的柑橘大福，露出滿滿橘子果肉。"},{"pid":"P310","src":"assets/photos/P310.webp","w":1350,"h":1800,"time":"16:43","srcLabel":"爸爸手機","caption":"兩個人各自捧著柑橘大福吃得很滿足。"},{"pid":"P318","src":"assets/photos/P318.webp","w":1350,"h":1800,"time":"16:52","srcLabel":"爸爸手機","caption":"天色轉暗後再點兩支剛烤好的柑橘香腸，姐弟在攤前開心合照。"},{"pid":"P319","src":"assets/photos/P319.webp","w":1350,"h":1800,"time":"16:54","srcLabel":"爸爸手機","caption":"傍晚點燈後的松林市集，整排暖黃燈串亮起來特別迷人。"},{"pid":"P320","src":"assets/photos/P320.webp","w":1350,"h":1800,"time":"16:57","srcLabel":"爸爸手機","caption":"坐在白色推車上大口啃香腸，弟弟翹腳舉香腸的樣子超有戲。"},{"pid":"P326","src":"assets/photos/P326.webp","w":1350,"h":1800,"time":"16:58","srcLabel":"爸爸手機","caption":"燈下推車並肩吃香腸，兩張正臉都吃得津津有味。"},{"pid":"P328","src":"assets/photos/P328.webp","w":1350,"h":1800,"time":"17:13","srcLabel":"媽媽視角","caption":"散場時間到，爸爸獨自拉著白色推車走往出口與停車場方向。"},{"pid":"P329","src":"assets/photos/P329.webp","w":1350,"h":1800,"time":"17:14","srcLabel":"媽媽視角","caption":"離開前抬頭望向暮色天空，樹冠剪影正中央剛好框住一輪明亮圓月。"}]</script>
+  <script id="lightbox-data" type="application/json">[{"pid":"P001","src":"assets/photos/P001.webp","w":1200,"h":1800,"time":"11:18","srcLabel":"相機","caption":"剛走進樹林步道，美美已經一路往前跑。"},{"pid":"P002","src":"assets/photos/P002.webp","w":1200,"h":1800,"time":"11:20","srcLabel":"相機","caption":"弟弟張開雙手跟著衝，活力滿滿。"},{"pid":"P011","src":"assets/photos/P011.webp","w":1200,"h":1800,"time":"11:29","srcLabel":"相機","caption":"樹下木造盪鞦韆，美美自在晃著的自然神情。"},{"pid":"P016","src":"assets/photos/P016.webp","w":1800,"h":1200,"time":"11:40","srcLabel":"相機","caption":"山林小舖的動物派對雞蛋糕：兔子、貓頭鷹、青蛙、葉子、飛鼠、穿山甲一次排開。"},{"pid":"P017","src":"assets/photos/P017.webp","w":1800,"h":1200,"time":"11:42","srcLabel":"相機","caption":"陽光大草坪，先幫姐弟拍張正面合照。"},{"pid":"P025","src":"assets/photos/P025.webp","w":1200,"h":1800,"time":"11:46","srcLabel":"相機","caption":"鋪好野餐墊，弟弟馬上認真拆起寶可夢撲克牌。"},{"pid":"P048","src":"assets/photos/P048.webp","w":1800,"h":1200,"time":"11:56","srcLabel":"相機","caption":"野餐墊上姐弟並排，弟弟使出招牌搞怪表情比 YA、美美在一旁甜笑。"},{"pid":"P070","src":"assets/photos/P070.webp","w":1800,"h":1350,"time":"12:01","srcLabel":"媽媽視角","caption":"抬頭是整排高聳大樹，底下是一列白色市集帳篷。"},{"pid":"P093","src":"assets/photos/P093.webp","w":1800,"h":1200,"time":"12:09","srcLabel":"相機","caption":"林間矮水泥圈變成天然平衡木，姐弟一前一後走得超穩。"},{"pid":"P104","src":"assets/photos/P104.webp","w":1200,"h":1800,"time":"12:13","srcLabel":"相機","caption":"走完平衡木，弟弟乾脆整個人躺進正中央。"},{"pid":"P033","src":"assets/photos/P033.webp","w":1200,"h":1800,"time":"11:47","srcLabel":"相機","caption":"美美拿著雞蛋糕，歪頭笑得很開心。"},{"pid":"P035","src":"assets/photos/P035.webp","w":1200,"h":1800,"time":"11:48","srcLabel":"相機","caption":"今天的移動補給站：塞滿水壺、餐盒跟裝備的白色推車。"},{"pid":"P040","src":"assets/photos/P040.webp","w":1200,"h":1800,"time":"11:49","srcLabel":"相機","caption":"咬一口雞蛋糕再比個 YA。"},{"pid":"P054","src":"assets/photos/P054.webp","w":1800,"h":1200,"time":"11:56","srcLabel":"相機","caption":"再補一張兩人同時看鏡頭的燦笑合照。"},{"pid":"P066","src":"assets/photos/P066.webp","w":1200,"h":1800,"time":"12:00","srcLabel":"相機","caption":"玩牌玩到一半，弟弟突然仰頭搞怪大笑。"},{"pid":"P069","src":"assets/photos/P069.webp","w":1800,"h":1200,"time":"12:00","srcLabel":"相機","caption":"市集裡拿到的 YUM YUM! 圓形木片編織吊飾。"},{"pid":"P079","src":"assets/photos/P079.webp","w":1200,"h":1800,"time":"12:04","srcLabel":"相機","caption":"收好牌，美美牽著弟弟跨出野餐墊準備去探險。"},{"pid":"P105","src":"assets/photos/P105.webp","w":1200,"h":1800,"time":"12:13","srcLabel":"相機","caption":"美美張開雙手大笑著繞圈。"},{"pid":"P106","src":"assets/photos/P106.webp","w":1350,"h":1800,"time":"12:13","srcLabel":"媽媽視角","caption":"「山林小舖」動物派對雞蛋糕攤車，上面畫滿麻布山林的小動物。"},{"pid":"P108","src":"assets/photos/P108.webp","w":1200,"h":1800,"time":"12:13","srcLabel":"相機","caption":"兩個人面對面拉著手聊天。"},{"pid":"P109","src":"assets/photos/P109.webp","w":1800,"h":1350,"time":"12:16","srcLabel":"媽媽視角","caption":"草坪上高高撐起的白色大天幕。"},{"pid":"P111","src":"assets/photos/P111.webp","w":1200,"h":1800,"time":"12:18","srcLabel":"相機","caption":"再訪木造盪鞦韆，這次盪得更高，弟弟在旁邊看。"},{"pid":"P114","src":"assets/photos/P114.webp","w":1350,"h":1800,"time":"12:22","srcLabel":"媽媽視角","caption":"媽媽在市集買的暖呼呼熱飲。"},{"pid":"P116","src":"assets/photos/P116.webp","w":1200,"h":1800,"time":"12:23","srcLabel":"相機","caption":"美美勾著弟弟的手走回樹林大道。"},{"pid":"P117","src":"assets/photos/P117.webp","w":1800,"h":1200,"time":"12:48","srcLabel":"相機","caption":"把市集買回來的野餐午餐攤開，三個人圍坐樹蔭下開動。"},{"pid":"P118","src":"assets/photos/P118.webp","w":1800,"h":1200,"time":"12:49","srcLabel":"相機","caption":"擺滿整張野餐墊的市集午餐，在樹蔭下邊吹風邊吃好滿足。"},{"pid":"P120","src":"assets/photos/P120.webp","w":1200,"h":1800,"time":"12:50","srcLabel":"相機","caption":"吃飽精神來了，美美突然在野餐墊上跳起《Bad》的抖胸。"},{"pid":"P121","src":"assets/photos/P121.webp","w":1200,"h":1800,"time":"12:50","srcLabel":"相機","caption":"這張也是《Bad》抖胸連拍，瞇眼表情超好笑。"},{"pid":"P123","src":"assets/photos/P123.webp","w":1200,"h":1800,"time":"12:51","srcLabel":"相機","caption":"野餐墊上美美和弟弟來張合照。"},{"pid":"P124","src":"assets/photos/P124.webp","w":1350,"h":1800,"time":"13:28","srcLabel":"爸爸手機","caption":"準備玩沙前，弟弟先在牛仔褲外套上亮藍色印花玩沙褲、打起赤腳。"},{"pid":"P131","src":"assets/photos/P131.webp","w":1350,"h":1800,"time":"13:49","srcLabel":"媽媽視角","caption":"往樹冠抬頭看，松林筆直切開藍天。"},{"pid":"P137","src":"assets/photos/P137.webp","w":1350,"h":1800,"time":"13:57","srcLabel":"爸爸手機","caption":"趁孩子去探險，爸媽難得在樹林草地前自拍一張。"},{"pid":"P127","src":"assets/photos/P127.webp","w":1350,"h":1800,"time":"13:37","srcLabel":"爸爸手機","caption":"正午的樹蔭草地，四周都是鋪野餐墊歇腳的人。"},{"pid":"P130","src":"assets/photos/P130.webp","w":1350,"h":1800,"time":"13:47","srcLabel":"媽媽視角","caption":"媽媽散步經過園區裡的石獅。"},{"pid":"P133","src":"assets/photos/P133.webp","w":1350,"h":1800,"time":"13:54","srcLabel":"媽媽視角","caption":"市集裡的「豪手藝・經典傳家刈包」立牌。"},{"pid":"P140","src":"assets/photos/P140.webp","w":1800,"h":1350,"time":"13:59","srcLabel":"媽媽視角","caption":"媽媽拍下我們今天的樹下野餐基地。"},{"pid":"P143","src":"assets/photos/P143.webp","w":1800,"h":1200,"time":"14:04","srcLabel":"相機","caption":"愛心沙坑開工！最左邊是美美、最右邊是弟弟，中間兩位是現場新認識的玩伴。"},{"pid":"P150","src":"assets/photos/P150.webp","w":1800,"h":1200,"time":"14:06","srcLabel":"相機","caption":"埋頭挖沙的側臉，每個人都當成大工程在做。"},{"pid":"P156","src":"assets/photos/P156.webp","w":1200,"h":1800,"time":"14:09","srcLabel":"相機","caption":"同一時間，媽媽在樹蔭野餐墊上難得放空微笑。"},{"pid":"P171","src":"assets/photos/P171.webp","w":1200,"h":1800,"time":"14:28","srcLabel":"相機","caption":"弟弟直接趴在沙坑裡，腳上沾滿細沙還不忘比 YA。"},{"pid":"P180","src":"assets/photos/P180.webp","w":1800,"h":1200,"time":"14:56","srcLabel":"相機","caption":"玩完沙排隊洗腳，媽媽在池邊幫忙開水沖乾淨。"},{"pid":"P191","src":"assets/photos/P191.webp","w":1200,"h":1800,"time":"14:58","srcLabel":"相機","caption":"洗完腳回到野餐墊，媽媽在推車旁幫弟弟整理。"},{"pid":"P195","src":"assets/photos/P195.webp","w":1800,"h":1350,"time":"15:01","srcLabel":"爸爸手機","caption":"收工回頭一看，整個愛心沙坑中間已被挖成一座小迷宮。"},{"pid":"P198","src":"assets/photos/P198.webp","w":1800,"h":1350,"time":"15:01","srcLabel":"爸爸手機","caption":"近拍才發現，四個小朋友真的挖出好幾個互相貫通的地下沙洞。"},{"pid":"P157","src":"assets/photos/P157.webp","w":1800,"h":1200,"time":"14:13","srcLabel":"相機","caption":"樹影灑滿市集大道，逛街的人潮慢慢多了起來。"},{"pid":"P162","src":"assets/photos/P162.webp","w":1350,"h":1800,"time":"14:17","srcLabel":"爸爸手機","caption":"野餐墊前擺著兩雙小鞋，媽媽邊吃邊看顧這頭。"},{"pid":"P168","src":"assets/photos/P168.webp","w":1200,"h":1800,"time":"14:21","srcLabel":"相機","caption":"美美打赤腳踩著沙地走過來。"},{"pid":"P173","src":"assets/photos/P173.webp","w":1350,"h":1800,"time":"14:40","srcLabel":"爸爸手機","caption":"午後斜陽穿過樹葉灑下來，逆光裡的媽媽很放鬆。"},{"pid":"P208","src":"assets/photos/P208.webp","w":1200,"h":1800,"time":"15:07","srcLabel":"相機","caption":"洗完腳脫掉玩沙褲，弟弟拿到一支甜筒冰淇淋笑得超開懷。"},{"pid":"P212","src":"assets/photos/P212.webp","w":1800,"h":1200,"time":"15:18","srcLabel":"相機","caption":"草地上的主視覺背板：《月光・山市集｜入山尋光》。"},{"pid":"P217","src":"assets/photos/P217.webp","w":1350,"h":1800,"time":"15:19","srcLabel":"媽媽視角","caption":"在花藝背板前留下這趟最珍貴的一家四口全家福，美美和弟弟手上還各握著甜筒。"},{"pid":"P220","src":"assets/photos/P220.webp","w":1350,"h":1800,"time":"15:20","srcLabel":"媽媽視角","caption":"媽媽抬頭拍下穿過高聳針葉林的午後星芒。"},{"pid":"P229","src":"assets/photos/P229.webp","w":1200,"h":1800,"time":"15:25","srcLabel":"相機","caption":"美美迎面跑來，背後一整片綠意。"},{"pid":"P232","src":"assets/photos/P232.webp","w":1800,"h":1200,"time":"15:27","srcLabel":"相機","caption":"媽媽拉著推車，陪姐弟並肩漫步在山林步道。"},{"pid":"P234","src":"assets/photos/P234.webp","w":1200,"h":1800,"time":"15:28","srcLabel":"相機","caption":"接著換弟弟主動接手，雙手抓住拉桿變身小小搬運工。"},{"pid":"P238","src":"assets/photos/P238.webp","w":1200,"h":1800,"time":"15:30","srcLabel":"相機","caption":"整路彎著腰自己推白色推車，架勢十足。"},{"pid":"P248","src":"assets/photos/P248.webp","w":1200,"h":1800,"time":"15:31","srcLabel":"相機","caption":"美美走在前頭、弟弟推著推車緊跟在後，兩道小小的背影走進高樹林道。"},{"pid":"P263","src":"assets/photos/P263.webp","w":1800,"h":1200,"time":"15:41","srcLabel":"相機","caption":"午後暖逆光裡，美美接手推推車、媽媽牽著弟弟穿過市集長廊。"},{"pid":"P209","src":"assets/photos/P209.webp","w":1800,"h":1200,"time":"15:10","srcLabel":"相機","caption":"木架市集街區，媽媽經過「野事 Yeshi」攤位。"},{"pid":"P225","src":"assets/photos/P225.webp","w":1200,"h":1800,"time":"15:25","srcLabel":"相機","caption":"走上林間步道，弟弟一路跨大步蹦跳。"},{"pid":"P227","src":"assets/photos/P227.webp","w":1200,"h":1800,"time":"15:25","srcLabel":"相機","caption":"林道上停下來比個 YA。"},{"pid":"P255","src":"assets/photos/P255.webp","w":1800,"h":1200,"time":"15:39","srcLabel":"相機","caption":"在「子織 Baccabi'u」攤位前停下來看手作小物，攤主也笑著看鏡頭。"},{"pid":"P268","src":"assets/photos/P268.webp","w":1800,"h":1200,"time":"15:45","srcLabel":"相機","caption":"走到秋冬荷花池畔，美美在池邊留影。"},{"pid":"P269","src":"assets/photos/P269.webp","w":1800,"h":1200,"time":"15:46","srcLabel":"相機","caption":"媽媽蹲在池岸旁，陪弟弟拿小樹枝細看水邊。"},{"pid":"P274","src":"assets/photos/P274.webp","w":1800,"h":1200,"time":"15:50","srcLabel":"相機","caption":"就在池邊枯草堆裡，姐弟跟新認識的玩伴一起眼尖發現這隻保護色小青蛙。"},{"pid":"P279","src":"assets/photos/P279.webp","w":1350,"h":1800,"time":"16:07","srcLabel":"媽媽視角","caption":"下午四點出頭的黃金光線，把荷花池映成一面藍天與金樹冠的鏡子。"},{"pid":"P282","src":"assets/photos/P282.webp","w":1200,"h":1800,"time":"16:08","srcLabel":"相機","caption":"美美、弟弟和戴眼鏡的新玩伴圍在大樹幹旁拿小樹枝研究，三個人同時笑開。"},{"pid":"P303","src":"assets/photos/P303.webp","w":1200,"h":1800,"time":"16:35","srcLabel":"相機","caption":"大草坪撿到一顆大松果，弟弟高高舉著跑起來。"},{"pid":"P304","src":"assets/photos/P304.webp","w":1200,"h":1800,"time":"16:36","srcLabel":"相機","caption":"跪在草皮上一手舉松果、一手比 YA。"},{"pid":"P308","src":"assets/photos/P308.webp","w":1800,"h":1350,"time":"16:37","srcLabel":"媽媽視角","caption":"天色慢慢轉成淡藍微橘，草坪大天幕拉出乾淨的傍晚輪廓。"},{"pid":"P278","src":"assets/photos/P278.webp","w":1800,"h":1200,"time":"16:01","srcLabel":"相機","caption":"三個小朋友並排蹲在草坡上，背影超有默契。"},{"pid":"P293","src":"assets/photos/P293.webp","w":1012,"h":1800,"time":"16:19","srcLabel":"媽媽視角","caption":"媽媽側拍孩子們趴在池岸石塊上專心看水。"},{"pid":"P300","src":"assets/photos/P300.webp","w":1350,"h":1800,"time":"16:32","srcLabel":"爸爸手機","caption":"回到市集「大山北月」攤位，鎖定柑橘大福跟柑橘香腸。"},{"pid":"P309","src":"assets/photos/P309.webp","w":1350,"h":1800,"time":"16:43","srcLabel":"爸爸手機","caption":"市集木攤亮起暖黃燈泡，弟弟大口咬開大山北月的柑橘大福，露出滿滿橘子果肉。"},{"pid":"P310","src":"assets/photos/P310.webp","w":1350,"h":1800,"time":"16:43","srcLabel":"爸爸手機","caption":"兩個人各自捧著柑橘大福吃得很滿足。"},{"pid":"P318","src":"assets/photos/P318.webp","w":1350,"h":1800,"time":"16:52","srcLabel":"爸爸手機","caption":"天色轉暗後再點兩支剛烤好的柑橘香腸，姐弟在攤前開心合照。"},{"pid":"P319","src":"assets/photos/P319.webp","w":1350,"h":1800,"time":"16:54","srcLabel":"爸爸手機","caption":"傍晚點燈後的松林市集，整排暖黃燈串亮起來特別迷人。"},{"pid":"P320","src":"assets/photos/P320.webp","w":1350,"h":1800,"time":"16:57","srcLabel":"爸爸手機","caption":"坐在白色推車上大口啃香腸，弟弟翹腳舉香腸的樣子超有戲。"},{"pid":"P326","src":"assets/photos/P326.webp","w":1350,"h":1800,"time":"16:58","srcLabel":"爸爸手機","caption":"燈下推車並肩吃香腸，兩張正臉都吃得津津有味。"},{"pid":"P328","src":"assets/photos/P328.webp","w":1350,"h":1800,"time":"17:13","srcLabel":"媽媽視角","caption":"散場時間到，爸爸獨自拉著白色推車走往出口與停車場方向。"},{"pid":"P329","src":"assets/photos/P329.webp","w":1350,"h":1800,"time":"17:14","srcLabel":"媽媽視角","caption":"離開前抬頭望向暮色天空，樹冠剪影正中央剛好框住一輪明亮圓月。"}]</script>
   <script id="v17-cues-data" type="application/json">[{"start":0.3,"end":2.3,"label":"00:00","text":"不要嚇牠"},{"start":2.3,"end":4.8,"label":"00:02","text":"你嚇牠就跑走了 就沒有了"},{"start":4.8,"end":7.5,"label":"00:04","text":"牠剛才在水裡面跳耶"},{"start":7.5,"end":9.6,"label":"00:07","text":"哪裡"},{"start":9.6,"end":11.6,"label":"00:09","text":"這裡啦"},{"start":11.6,"end":13.6,"label":"00:11","text":"這個我剛剛看過"},{"start":13.6,"end":14.6,"label":"00:13","text":"這個應該是剛剛的第一隻"}]</script>
   <script src="app.js" defer></script>
 </body>

@@ -99,15 +99,37 @@ def check_browser_hooks(page: Any, viewport: str, theme: str, ctx: Any) -> None:
     if map_geom["clipped"]:
         ctx.fail_high("A5.3", f"Footprint map stop subtitles clipped: {map_geom['clipped']}")
 
-    # 2. Portrait video blurred poster backdrop CSS var initialized
+    # 2. Portrait video blurred poster backdrop lazily hydrates on scroll
     bg_ok = page.evaluate(
-        """() => {
+        """async () => {
           const els = Array.from(document.querySelectorAll('.video-stage-port[data-poster-bg]'));
+          for (const el of els) {
+            el.scrollIntoView({ behavior: 'instant', block: 'center' });
+            await new Promise(r => setTimeout(r, 80));
+          }
           return els.length > 0 && els.every(el => el.style.getPropertyValue('--poster-bg').includes('url('));
         }"""
     )
     if not bg_ok:
-        ctx.fail_high("A5.3", "Portrait video blurred backdrop --poster-bg not initialized")
+        ctx.fail_high("A5.3", "Portrait video blurred backdrop --poster-bg did not hydrate on scroll")
+
+    # 2b. No.32 (P137) couple keepsake button toggles state without triggering lightbox
+    couple_btn = page.locator("#coupleKeepsakeBtn")
+    if couple_btn.count() > 0:
+        couple_btn.scroll_into_view_if_needed()
+        couple_btn.click()
+        page.wait_for_timeout(160)
+        couple_ok = page.evaluate(
+            """() => ({
+              pressed: document.getElementById('coupleKeepsakeBtn')?.getAttribute('aria-pressed'),
+              cherished: document.querySelector('.polaroid-couple')?.classList.contains('is-cherished'),
+              lbHidden: document.getElementById('lightbox')?.hidden
+            })"""
+        )
+        if couple_ok["pressed"] != "true" or not couple_ok["cherished"] or not couple_ok["lbHidden"]:
+            ctx.fail_blocker("A5.3", f"No.32 couple keepsake interaction failed: {couple_ok}")
+        page.locator(".polaroid-couple").screenshot(path=os.path.join(ctx.shot_dir, "desktop_couple_keepsake.png"))
+        couple_btn.click()
 
     # 3. Bad flip card (P120 <-> P121) frame toggle & real time 12:50
     page.locator("#badFlipBtn").scroll_into_view_if_needed()

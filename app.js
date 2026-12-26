@@ -4,8 +4,22 @@
   const htmlEl = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Non-render-blocking Google Fonts activation: let Hero cover image finish first on 4G, then swap fonts smoothly
+  const gfontSheet = document.getElementById('gfontSheet');
+  if (gfontSheet) {
+    const activateFonts = () => { if (gfontSheet.media !== 'all') gfontSheet.media = 'all'; };
+    const heroImg = document.querySelector('.hero-media img');
+    if (!heroImg || heroImg.complete) {
+      activateFonts();
+    } else {
+      heroImg.addEventListener('load', activateFonts, { once: true });
+      heroImg.addEventListener('error', activateFonts, { once: true });
+      setTimeout(activateFonts, 1400);
+    }
+  }
+
   /* ------------------------------------------------------------------
-     1. Theme Toggle (Light / Dark)
+     1. Theme Toggle (Default: Light Mode; User Choice Saved)
   ------------------------------------------------------------------ */
   const THEME_KEY = 'mabu-theme';
   const themeBtn = document.getElementById('themeToggle');
@@ -20,7 +34,7 @@
 
   let savedTheme = 'light';
   try {
-    savedTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    savedTheme = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
   } catch (_) {}
   applyTheme(savedTheme);
 
@@ -86,11 +100,85 @@
     }
   }, { passive: true });
 
-  // Portrait video blurred poster backdrop (R14)
-  document.querySelectorAll('.video-stage-port[data-poster-bg]').forEach(el => {
-    const url = el.getAttribute('data-poster-bg');
-    if (url) el.style.setProperty('--poster-bg', `url('${url}')`);
-  });
+  // Lazy video poster & portrait blurred backdrop hydration (cuts 4G startup contention while preventing black frames)
+  function hydrateVideoPoster(vid) {
+    if (!vid) return;
+    const p = vid.getAttribute('data-poster');
+    if (p && !vid.getAttribute('poster')) {
+      vid.setAttribute('poster', p);
+    }
+    const stage = vid.closest('.video-stage-port[data-poster-bg]');
+    if (stage && !stage.style.getPropertyValue('--poster-bg')) {
+      const bg = stage.getAttribute('data-poster-bg');
+      if (bg) stage.style.setProperty('--poster-bg', `url('${bg}')`);
+    }
+  }
+  const lazyVideos = Array.from(document.querySelectorAll('video[data-poster]'));
+  if ('IntersectionObserver' in window && lazyVideos.length) {
+    const posterIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        hydrateVideoPoster(e.target);
+        posterIO.unobserve(e.target);
+      });
+    }, { rootMargin: '650px 0px', threshold: 0.01 });
+    lazyVideos.forEach(v => {
+      posterIO.observe(v);
+      v.addEventListener('pointerenter', () => hydrateVideoPoster(v), { once: true });
+      v.addEventListener('touchstart', () => hydrateVideoPoster(v), { once: true, passive: true });
+      v.addEventListener('play', () => hydrateVideoPoster(v), { once: true });
+    });
+  } else {
+    lazyVideos.forEach(hydrateVideoPoster);
+  }
+
+  /* ------------------------------------------------------------------
+     2b. No.32 (P137) Couple Selfie Keepsake Sparkle Interaction
+  ------------------------------------------------------------------ */
+  const COUPLE_KEY = 'mabu-couple-keepsake-v1';
+  const coupleCard = document.querySelector('.polaroid-couple');
+  const coupleBtn = document.getElementById('coupleKeepsakeBtn');
+  const coupleTxt = document.getElementById('coupleKeepsakeText');
+  const coupleSparkles = document.getElementById('coupleSparkleLayer');
+
+  function burstCoupleSparkles() {
+    if (!coupleSparkles || reducedMotion) return;
+    const glyphs = ['✦', '♡', '✧', '💛', '✦', '♡'];
+    glyphs.forEach((g, i) => {
+      const sp = document.createElement('span');
+      sp.className = 'couple-particle';
+      sp.textContent = g;
+      sp.style.left = (16 + i * 13 + (i % 2) * 4) + '%';
+      sp.style.setProperty('--dx', ((i % 2 === 0 ? -1 : 1) * (12 + i * 4)) + 'px');
+      sp.style.animationDelay = (i * 0.08) + 's';
+      coupleSparkles.appendChild(sp);
+      setTimeout(() => sp.remove(), 1700);
+    });
+  }
+
+  function applyCoupleState(saved, animate) {
+    if (coupleCard) coupleCard.classList.toggle('is-cherished', saved);
+    if (coupleBtn) {
+      coupleBtn.classList.toggle('is-active', saved);
+      coupleBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      const ic = coupleBtn.querySelector('.couple-heart-ic');
+      if (ic) ic.textContent = saved ? '♥' : '♡';
+    }
+    if (coupleTxt) coupleTxt.textContent = saved ? '已珍藏這張兩人合照' : '珍藏兩人時刻';
+    if (saved && animate) burstCoupleSparkles();
+    try { localStorage.setItem(COUPLE_KEY, saved ? '1' : '0'); } catch (_) {}
+  }
+
+  if (coupleBtn) {
+    let initSaved = false;
+    try { initSaved = localStorage.getItem(COUPLE_KEY) === '1'; } catch (_) {}
+    applyCoupleState(initSaved, false);
+    coupleBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const next = coupleBtn.getAttribute('aria-pressed') !== 'true';
+      applyCoupleState(next, next);
+    });
+  }
 
   /* ------------------------------------------------------------------
      3. 《尋光護照》 6-Stamp Vintage Collector

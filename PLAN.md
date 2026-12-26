@@ -48,5 +48,5 @@
 - [x] **【關卡 2.5】** 22 支剪輯影片實播試看 ＋ 方案 C 配色 ＋ 6 項互動 ＋ 實機截圖預覽微調與 4 項工藝再升級定案
 - [x] 正式網頁建置與初版階段 A QA 通過
 - [x] **【階段 B】** 獨立紅隊全量審核（100% 覆核 81 照＋22 影多格＋4 視口，零抽查）→ 互動求證頁確認 R01–R18 ＋ 規範升級（`AGENTS.md` / `REDTEAM_HANDOFF.md` / `qa_stage_a.py`）→ 全數修正、重擷 `V14`/`V30`/`V31` 封面、補齊字級下限與中文嚴格斷行 → 升級版階段 A 全量 QA **0 BLOCKER / 0 HIGH / 0 NOTE** 通過並逐張視覺複驗
-- [x] **【跨專案雙層 Skill ＋ 34 項實戰驗證】** 完成 `web-dual-qa-redteam`（階段 A 34 項 7 大支柱＋階段 B 19 項 5 大領域）與 `story-album-web`（5 大硬斷點＋條件式 2.5 關卡）建置；於《麻布山林》頂部工具列新增長輩友善 `A+` 字體切換鈕（標準 ⇄ 放大，記憶於 `localStorage`）、撰寫專案專屬 `scripts/qa_hooks.py`、補強內文 ≥14px / 手機 ≥40px 觸控熱區 / 按鈕視覺辨識度與 4G 影片預載策略 → 以通用 34 項引擎實測達成 **`0 BLOCKER / 0 HIGH`（32 PASS / 2 WARN / 0 FAIL）**，並完成 `A+` 放大截圖目視複驗
-- [ ] **【關卡 3】** 使用者最終預覽確認（含檢討是否微調 34 項檢核項目）→ 啟用 GitHub Pages 並執行 `--live-url` 線上實測 → 一次性把定案版規則檔（`AGENTS.md`、`PLAN.md`、`REDTEAM_HANDOFF.md`、`setup.sh`）備份至 Google Drive 專屬子資料夾
+- [x] **【跨專案雙層 Skill ＋ 34 項實戰驗證與 /grill-me 升級】** 完成 `web-dual-qa-redteam`（34 項 7 大支柱含 `playsinline` / `data-poster` 懶載入 / `display=swap` / `-webkit-backdrop-filter` / 手機深色＋`A+` / 依幀率分級高碼率；階段 B 19 項 5 大領域）與 `story-album-web`（5 大硬斷點＋條件式 2.5 關卡）；於《麻布山林》新增長輩友善 `A+` 字體切換鈕、預設淺色模式、`No.03/07/29` 圖說校訂、`No.32` 夫妻合照暖金珍藏互動卡、`P229`（原 `No.61`）提入 Ch.4 主線、全 22 支影片 `data-poster` 懶載入＋首圖優先非阻塞字型（模擬 Fast 4G `DCL` 降至 **`0.68s`**、首屏主圖由 `10.75s` 降至 **`1.97s`**）→ 升級版 34 項全檢 **`0 BLOCKER / 0 HIGH`（32 PASS / 2 WARN / 0 FAIL）** 並完成手機深色＋大字與夫妻珍藏卡截圖目視複驗
+- [ ] **【關卡 3】** 使用者最終預覽確認 → 啟用 GitHub Pages 並執行 `--live-url` 線上實測 → 一次性把定案版規則檔（`AGENTS.md`、`PLAN.md`、`REDTEAM_HANDOFF.md`、`setup.sh`）備份至 Google Drive 專屬子資料夾

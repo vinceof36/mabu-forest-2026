@@ -66,14 +66,14 @@ PHOTO_CAPTIONS = {
     # Ch.1 (24)
     "P001": "剛走進樹林步道，美美已經一路往前跑。",
     "P002": "弟弟張開雙手跟著衝，活力滿滿。",
-    "P011": "樹下木造盪鞦韆，美美笑著回頭看鏡頭。",
+    "P011": "樹下木造盪鞦韆，美美自在晃著的自然神情。",
     "P016": "山林小舖的動物派對雞蛋糕：兔子、貓頭鷹、青蛙、葉子、飛鼠、穿山甲一次排開。",
     "P017": "陽光大草坪，先幫姐弟拍張正面合照。",
     "P025": "鋪好野餐墊，弟弟馬上認真拆起寶可夢撲克牌。",
     "P033": "美美拿著雞蛋糕，歪頭笑得很開心。",
     "P035": "今天的移動補給站：塞滿水壺、餐盒跟裝備的白色推車。",
     "P040": "咬一口雞蛋糕再比個 YA。",
-    "P048": "野餐墊上姐弟並排，一個一本正經比 YA、一個甜笑。",
+    "P048": "野餐墊上姐弟並排，弟弟使出招牌搞怪表情比 YA、美美在一旁甜笑。",
     "P054": "再補一張兩人同時看鏡頭的燦笑合照。",
     "P066": "玩牌玩到一半，弟弟突然仰頭搞怪大笑。",
     "P069": "市集裡拿到的 YUM YUM! 圓形木片編織吊飾。",
@@ -94,7 +94,7 @@ PHOTO_CAPTIONS = {
     "P118": "擺滿整張野餐墊的市集午餐，在樹蔭下邊吹風邊吃好滿足。",
     "P120": "吃飽精神來了，美美突然在野餐墊上跳起《Bad》的抖胸。",
     "P121": "這張也是《Bad》抖胸連拍，瞇眼表情超好笑。",
-    "P123": "媽媽、美美、弟弟靠在一起來張貼臉合照。",
+    "P123": "野餐墊上美美和弟弟來張合照。",
     "P124": "準備玩沙前，弟弟先在牛仔褲外套上亮藍色印花玩沙褲、打起赤腳。",
     "P127": "正午的樹蔭草地，四周都是鋪野餐墊歇腳的人。",
     "P130": "媽媽散步經過園區裡的石獅。",
@@ -272,12 +272,12 @@ CHAPTERS = [
             ("audio_and_reel", ["V14"], ["V15"], "林蔭大道 6 秒動態拍立得"),
             ("pair", ["P208", "P212"]),
             ("hero_photo", ["P217"]),
-            ("pair", ["P220", "P232"]),
+            ("trio", ["P220", "P229", "P232"]),
             ("pair", ["P234", "P238"]),
             ("pair", ["P248", "P263"]),
             ("reel", ["V16"], "林蔭小隊出發 6 秒動態拍立得"),
         ],
-        "pouch": ["P209", "P225", "P227", "P229", "P255"],
+        "pouch": ["P209", "P225", "P227", "P255"],
         "pouch_label": "展開林道與手作市集更多相片",
     },
     {
@@ -354,15 +354,34 @@ def render_photo_card(pid: str, seed: int, featured: bool = False, extra_cls: st
     p = PMAP[pid]
     cap = html.escape(PHOTO_CAPTIONS[pid])
     src_lbl = SRC_BADGE[p["source"]]
-    tilt = "tilt-none" if featured else TILT_CLASSES[seed % 3]
-    tape = TAPE_CLASSES[seed % 3]
+    is_couple = pid == "P137"
+    tilt = "tilt-none" if (featured or is_couple) else TILT_CLASSES[seed % 3]
+    tape = "tape-amber" if is_couple else TAPE_CLASSES[seed % 3]
     lb_i = LB_INDEX[pid]
     film_no = f"No.{lb_i + 1:02d}"
-    cls = f"polaroid reveal-card {tilt}" + (" polaroid-featured" if featured else "") + (f" {extra_cls}" if extra_cls else "")
+    cls = (
+        f"polaroid reveal-card {tilt}"
+        + (" polaroid-featured" if featured else "")
+        + (" polaroid-couple" if is_couple else "")
+        + (f" {extra_cls}" if extra_cls else "")
+    )
     cap_html = f'<p class="polaroid-cap">{cap}</p>' if show_caption else ""
+    couple_badge = '<span class="couple-ribbon" aria-hidden="true">✦ 難得兩人合影</span>' if is_couple else ""
+    couple_extra = (
+        """
+          <div class="couple-actions">
+            <button type="button" class="couple-keepsake-btn" id="coupleKeepsakeBtn" aria-pressed="false">
+              <span class="couple-heart-ic" aria-hidden="true">♡</span>
+              <span id="coupleKeepsakeText">珍藏兩人時刻</span>
+            </button>
+          </div>"""
+        if is_couple
+        else ""
+    )
+    couple_fx = '<span class="couple-sparkle-layer" id="coupleSparkleLayer" aria-hidden="true"></span>' if is_couple else ""
     return f"""
       <figure class="{cls}" data-lb-index="{lb_i}" data-pid="{pid}">
-        <span class="washi-strip {tape}" aria-hidden="true"></span>
+        <span class="washi-strip {tape}" aria-hidden="true"></span>{couple_badge}{couple_fx}
         <button type="button" class="polaroid-frame polaroid-trigger" aria-label="放大檢視：{cap}">
           <img src="{p['file']}" alt="{cap}" width="{p['width']}" height="{p['height']}" loading="lazy" decoding="async" />
         </button>
@@ -371,7 +390,7 @@ def render_photo_card(pid: str, seed: int, featured: bool = False, extra_cls: st
             <span class="meta-left"><span class="meta-num">{film_no}</span><span class="meta-dot" aria-hidden="true">·</span><span class="meta-time">{p['time']}</span></span>
             <span class="meta-src">{src_lbl}</span>
           </div>
-          {cap_html}
+          {cap_html}{couple_extra}
         </figcaption>
       </figure>"""
 
@@ -416,7 +435,6 @@ def render_audio_video_card(vid: str, wide: bool = False, cinema_v17: bool = Fal
         </section>"""
 
     v_id_attr = ' id="v17Video"' if cinema_v17 else ""
-    preload_mode = "metadata" if cinema_v17 else "none"
     return f"""
       <article class="{cls}">
         <div class="video-card-head">
@@ -427,7 +445,7 @@ def render_audio_video_card(vid: str, wide: bool = False, cinema_v17: bool = Fal
           </div>{cinema_controls}
         </div>
         <div class="{frame_cls}"{poster_bg_attr}>
-          <video{v_id_attr} controls playsinline preload="{preload_mode}" poster="{v['poster']}" width="{v['width']}" height="{v['height']}">
+          <video{v_id_attr} controls playsinline preload="none" data-poster="{v['poster']}" width="{v['width']}" height="{v['height']}">
             <source src="{v['file']}" type="video/mp4" />{track_html}
           </video>{cinema_overlay}
         </div>
@@ -445,7 +463,7 @@ def render_reel_strip(vids: list, heading: str) -> str:
           <article class="reel-card {tilt}">
             <div class="reel-sprockets" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="reel-stage">
-              <video controls muted loop playsinline preload="none" poster="{v['poster']}" width="{v['width']}" height="{v['height']}" class="reel-video">
+              <video controls muted loop playsinline preload="none" data-poster="{v['poster']}" width="{v['width']}" height="{v['height']}" class="reel-video">
                 <source src="{v['file']}" type="video/mp4">
               </video>
             </div>
@@ -896,7 +914,8 @@ def build_html() -> str:
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="image" href="assets/photos/P070.webp" fetchpriority="high" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link id="gfontSheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" media="print" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" /></noscript>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231d4734'/%3E%3Ccircle cx='21' cy='11' r='5' fill='%23f0be52'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -1408,6 +1427,7 @@ html[data-theme="dark"] .theme-toggle {
   font-weight: 600;
   letter-spacing: 0.06em;
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 240, 195, 0.26);
 }
 .hero-title {
@@ -1438,6 +1458,7 @@ html[data-theme="dark"] .theme-toggle {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(18, 32, 24, 0.42) 100%);
   border: 1px solid rgba(255, 245, 220, 0.28);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   font-size: 0.82rem;
   font-weight: 500;
   color: #fbf8ef;
@@ -2126,6 +2147,7 @@ html[data-theme="dark"] .craft-btn-primary { color: #102018; }
   font-family: var(--font-mono);
   font-size: 0.78rem;
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 .bad-mini-links { display: flex; align-items: center; gap: 6px; }
 
@@ -2188,6 +2210,7 @@ html[data-theme="dark"] .craft-btn-primary { color: #102018; }
   font-size: 0.75rem;
   font-weight: 600;
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   pointer-events: none;
 }
 .compare-tag-l { left: 10px; }
@@ -2827,6 +2850,7 @@ html[data-theme="dark"] .stamp-slot.is-stamped .stamp-icon-wrap {
   inset: 0;
   background: rgba(10, 17, 14, 0.92);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .lb-shell {
   position: relative;
@@ -2939,6 +2963,132 @@ html[data-theme="dark"] .stamp-slot.is-stamped .stamp-icon-wrap {
 }
 
 /* ==========================================================================
+   No.32 (P137) Couple Selfie Warm-Gold Keepsake Accent
+   ========================================================================== */
+.polaroid-couple {
+  background: linear-gradient(160deg, #fffef9 0%, #fcf4e1 100%);
+  border: 1.5px solid rgba(199, 139, 20, 0.44);
+  box-shadow:
+    0 3px 8px rgba(126, 83, 51, 0.12),
+    0 18px 34px -12px rgba(199, 139, 20, 0.24),
+    inset 0 0 0 4px rgba(255, 250, 236, 0.85),
+    inset 0 0 0 5px rgba(199, 139, 20, 0.18);
+  transition: transform 0.28s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.polaroid-couple.is-cherished {
+  border-color: rgba(199, 139, 20, 0.82);
+  box-shadow:
+    0 4px 14px rgba(199, 139, 20, 0.24),
+    0 20px 38px -10px rgba(240, 190, 82, 0.38),
+    inset 0 0 0 4px rgba(255, 250, 236, 0.92),
+    inset 0 0 0 5.5px rgba(199, 139, 20, 0.42);
+}
+html[data-theme="dark"] .polaroid-couple {
+  background: linear-gradient(160deg, #272e28 0%, #202520 100%);
+  border-color: rgba(240, 190, 82, 0.45);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.42),
+    0 18px 34px -12px rgba(240, 190, 82, 0.22),
+    inset 0 0 0 4px rgba(34, 42, 37, 0.85),
+    inset 0 0 0 5px rgba(240, 190, 82, 0.22);
+}
+html[data-theme="dark"] .polaroid-couple.is-cherished {
+  border-color: rgba(245, 204, 112, 0.85);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.48),
+    0 20px 38px -10px rgba(240, 190, 82, 0.35),
+    inset 0 0 0 4px rgba(34, 42, 37, 0.9),
+    inset 0 0 0 5.5px rgba(245, 204, 112, 0.48);
+}
+.couple-ribbon {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 4;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff8e2 0%, #f5df9f 100%);
+  border: 1px solid rgba(154, 102, 16, 0.42);
+  color: #5d3a08;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 3px 10px rgba(92, 58, 8, 0.22);
+  pointer-events: none;
+}
+html[data-theme="dark"] .couple-ribbon {
+  background: linear-gradient(135deg, #3c321d 0%, #2a2214 100%);
+  border-color: rgba(240, 190, 82, 0.55);
+  color: #f8dfa0;
+}
+.couple-actions {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.couple-keepsake-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(154, 102, 16, 0.42);
+  background: linear-gradient(180deg, #fffdf4 0%, #f6e7be 100%);
+  color: #5c3a0a;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(126, 83, 51, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+.couple-keepsake-btn:hover {
+  transform: translateY(-1px);
+  border-color: #b47710;
+  box-shadow: 0 4px 12px rgba(199, 139, 20, 0.24);
+}
+.couple-keepsake-btn.is-active {
+  background: linear-gradient(180deg, #c78b14 0%, #9b670b 100%);
+  color: #fffdf8;
+  border-color: #8f5f0a;
+  box-shadow: 0 4px 14px rgba(155, 103, 11, 0.34), inset 0 1px 0 rgba(255, 240, 195, 0.45);
+}
+html[data-theme="dark"] .couple-keepsake-btn {
+  background: linear-gradient(180deg, #352e20 0%, #262016 100%);
+  border-color: rgba(240, 190, 82, 0.45);
+  color: #f6df9f;
+}
+html[data-theme="dark"] .couple-keepsake-btn.is-active {
+  background: linear-gradient(180deg, #f0be52 0%, #cf9522 100%);
+  color: #161d17;
+  border-color: #f5d178;
+}
+.couple-heart-ic { font-size: 0.95rem; line-height: 1; }
+.couple-sparkle-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 5;
+}
+.couple-particle {
+  position: absolute;
+  bottom: 24%;
+  font-size: 1rem;
+  color: #d99716;
+  text-shadow: 0 2px 8px rgba(240, 190, 82, 0.55);
+  opacity: 0;
+  animation: coupleFloat 1.5s ease-out forwards;
+}
+@keyframes coupleFloat {
+  0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.65); }
+  20% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate3d(var(--dx, 0px), -110px, 0) scale(1.18); }
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Mobile Portrait, Mobile Landscape, Tablet, Desktop)
    ========================================================================== */
 @media (max-width: 860px) {
@@ -2964,6 +3114,7 @@ html[data-theme="dark"] .stamp-slot.is-stamped .stamp-icon-wrap {
   .mini-lb-btn { min-height: 40px; min-width: 44px; padding: 6px 8px; display: inline-flex; align-items: center; justify-content: center; }
   .sub-toggle-btn { min-height: 40px; min-width: 40px; padding: 7px 13px; }
   .cue-chip { min-height: 40px; min-width: 40px; padding: 7px 12px; }
+  .couple-keepsake-btn { min-height: 40px; min-width: 44px; padding: 8px 15px; }
   .hero { min-height: 76vh; }
   .hero-content { padding: 38px 16px 30px; }
   .map-paper { padding: 20px 14px 16px; }
@@ -2995,7 +3146,7 @@ html[data-theme="dark"] .stamp-slot.is-stamped .stamp-icon-wrap {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-  .lantern-canvas { display: none; }
+  .lantern-canvas, .couple-sparkle-layer { display: none; }
 }
 """
 
@@ -3006,8 +3157,22 @@ APP_JS = r"""(() => {
   const htmlEl = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Non-render-blocking Google Fonts activation: let Hero cover image finish first on 4G, then swap fonts smoothly
+  const gfontSheet = document.getElementById('gfontSheet');
+  if (gfontSheet) {
+    const activateFonts = () => { if (gfontSheet.media !== 'all') gfontSheet.media = 'all'; };
+    const heroImg = document.querySelector('.hero-media img');
+    if (!heroImg || heroImg.complete) {
+      activateFonts();
+    } else {
+      heroImg.addEventListener('load', activateFonts, { once: true });
+      heroImg.addEventListener('error', activateFonts, { once: true });
+      setTimeout(activateFonts, 1400);
+    }
+  }
+
   /* ------------------------------------------------------------------
-     1. Theme Toggle (Light / Dark)
+     1. Theme Toggle (Default: Light Mode; User Choice Saved)
   ------------------------------------------------------------------ */
   const THEME_KEY = 'mabu-theme';
   const themeBtn = document.getElementById('themeToggle');
@@ -3022,7 +3187,7 @@ APP_JS = r"""(() => {
 
   let savedTheme = 'light';
   try {
-    savedTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    savedTheme = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
   } catch (_) {}
   applyTheme(savedTheme);
 
@@ -3088,11 +3253,85 @@ APP_JS = r"""(() => {
     }
   }, { passive: true });
 
-  // Portrait video blurred poster backdrop (R14)
-  document.querySelectorAll('.video-stage-port[data-poster-bg]').forEach(el => {
-    const url = el.getAttribute('data-poster-bg');
-    if (url) el.style.setProperty('--poster-bg', `url('${url}')`);
-  });
+  // Lazy video poster & portrait blurred backdrop hydration (cuts 4G startup contention while preventing black frames)
+  function hydrateVideoPoster(vid) {
+    if (!vid) return;
+    const p = vid.getAttribute('data-poster');
+    if (p && !vid.getAttribute('poster')) {
+      vid.setAttribute('poster', p);
+    }
+    const stage = vid.closest('.video-stage-port[data-poster-bg]');
+    if (stage && !stage.style.getPropertyValue('--poster-bg')) {
+      const bg = stage.getAttribute('data-poster-bg');
+      if (bg) stage.style.setProperty('--poster-bg', `url('${bg}')`);
+    }
+  }
+  const lazyVideos = Array.from(document.querySelectorAll('video[data-poster]'));
+  if ('IntersectionObserver' in window && lazyVideos.length) {
+    const posterIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        hydrateVideoPoster(e.target);
+        posterIO.unobserve(e.target);
+      });
+    }, { rootMargin: '650px 0px', threshold: 0.01 });
+    lazyVideos.forEach(v => {
+      posterIO.observe(v);
+      v.addEventListener('pointerenter', () => hydrateVideoPoster(v), { once: true });
+      v.addEventListener('touchstart', () => hydrateVideoPoster(v), { once: true, passive: true });
+      v.addEventListener('play', () => hydrateVideoPoster(v), { once: true });
+    });
+  } else {
+    lazyVideos.forEach(hydrateVideoPoster);
+  }
+
+  /* ------------------------------------------------------------------
+     2b. No.32 (P137) Couple Selfie Keepsake Sparkle Interaction
+  ------------------------------------------------------------------ */
+  const COUPLE_KEY = 'mabu-couple-keepsake-v1';
+  const coupleCard = document.querySelector('.polaroid-couple');
+  const coupleBtn = document.getElementById('coupleKeepsakeBtn');
+  const coupleTxt = document.getElementById('coupleKeepsakeText');
+  const coupleSparkles = document.getElementById('coupleSparkleLayer');
+
+  function burstCoupleSparkles() {
+    if (!coupleSparkles || reducedMotion) return;
+    const glyphs = ['✦', '♡', '✧', '💛', '✦', '♡'];
+    glyphs.forEach((g, i) => {
+      const sp = document.createElement('span');
+      sp.className = 'couple-particle';
+      sp.textContent = g;
+      sp.style.left = (16 + i * 13 + (i % 2) * 4) + '%';
+      sp.style.setProperty('--dx', ((i % 2 === 0 ? -1 : 1) * (12 + i * 4)) + 'px');
+      sp.style.animationDelay = (i * 0.08) + 's';
+      coupleSparkles.appendChild(sp);
+      setTimeout(() => sp.remove(), 1700);
+    });
+  }
+
+  function applyCoupleState(saved, animate) {
+    if (coupleCard) coupleCard.classList.toggle('is-cherished', saved);
+    if (coupleBtn) {
+      coupleBtn.classList.toggle('is-active', saved);
+      coupleBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      const ic = coupleBtn.querySelector('.couple-heart-ic');
+      if (ic) ic.textContent = saved ? '♥' : '♡';
+    }
+    if (coupleTxt) coupleTxt.textContent = saved ? '已珍藏這張兩人合照' : '珍藏兩人時刻';
+    if (saved && animate) burstCoupleSparkles();
+    try { localStorage.setItem(COUPLE_KEY, saved ? '1' : '0'); } catch (_) {}
+  }
+
+  if (coupleBtn) {
+    let initSaved = false;
+    try { initSaved = localStorage.getItem(COUPLE_KEY) === '1'; } catch (_) {}
+    applyCoupleState(initSaved, false);
+    coupleBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const next = coupleBtn.getAttribute('aria-pressed') !== 'true';
+      applyCoupleState(next, next);
+    });
+  }
 
   /* ------------------------------------------------------------------
      3. 《尋光護照》 6-Stamp Vintage Collector

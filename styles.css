@@ -410,6 +410,7 @@ html[data-theme="dark"] .theme-toggle {
   font-weight: 600;
   letter-spacing: 0.06em;
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 240, 195, 0.26);
 }
 .hero-title {
@@ -440,6 +441,7 @@ html[data-theme="dark"] .theme-toggle {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(18, 32, 24, 0.42) 100%);
   border: 1px solid rgba(255, 245, 220, 0.28);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   font-size: 0.82rem;
   font-weight: 500;
   color: #fbf8ef;
@@ -1128,6 +1130,7 @@ html[data-theme="dark"] .craft-btn-primary { color: #102018; }
   font-family: var(--font-mono);
   font-size: 0.78rem;
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 .bad-mini-links { display: flex; align-items: center; gap: 6px; }
 
@@ -1190,6 +1193,7 @@ html[data-theme="dark"] .craft-btn-primary { color: #102018; }
   font-size: 0.75rem;
   font-weight: 600;
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   pointer-events: none;
 }
 .compare-tag-l { left: 10px; }
@@ -1829,6 +1833,7 @@ html[data-theme="dark"] .stamp-slot.is-stamped .stamp-icon-wrap {
   inset: 0;
   background: rgba(10, 17, 14, 0.92);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .lb-shell {
   position: relative;
@@ -1941,6 +1946,132 @@ html[data-theme="dark"] .stamp-slot.is-stamped .stamp-icon-wrap {
 }
 
 /* ==========================================================================
+   No.32 (P137) Couple Selfie Warm-Gold Keepsake Accent
+   ========================================================================== */
+.polaroid-couple {
+  background: linear-gradient(160deg, #fffef9 0%, #fcf4e1 100%);
+  border: 1.5px solid rgba(199, 139, 20, 0.44);
+  box-shadow:
+    0 3px 8px rgba(126, 83, 51, 0.12),
+    0 18px 34px -12px rgba(199, 139, 20, 0.24),
+    inset 0 0 0 4px rgba(255, 250, 236, 0.85),
+    inset 0 0 0 5px rgba(199, 139, 20, 0.18);
+  transition: transform 0.28s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.polaroid-couple.is-cherished {
+  border-color: rgba(199, 139, 20, 0.82);
+  box-shadow:
+    0 4px 14px rgba(199, 139, 20, 0.24),
+    0 20px 38px -10px rgba(240, 190, 82, 0.38),
+    inset 0 0 0 4px rgba(255, 250, 236, 0.92),
+    inset 0 0 0 5.5px rgba(199, 139, 20, 0.42);
+}
+html[data-theme="dark"] .polaroid-couple {
+  background: linear-gradient(160deg, #272e28 0%, #202520 100%);
+  border-color: rgba(240, 190, 82, 0.45);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.42),
+    0 18px 34px -12px rgba(240, 190, 82, 0.22),
+    inset 0 0 0 4px rgba(34, 42, 37, 0.85),
+    inset 0 0 0 5px rgba(240, 190, 82, 0.22);
+}
+html[data-theme="dark"] .polaroid-couple.is-cherished {
+  border-color: rgba(245, 204, 112, 0.85);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.48),
+    0 20px 38px -10px rgba(240, 190, 82, 0.35),
+    inset 0 0 0 4px rgba(34, 42, 37, 0.9),
+    inset 0 0 0 5.5px rgba(245, 204, 112, 0.48);
+}
+.couple-ribbon {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 4;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff8e2 0%, #f5df9f 100%);
+  border: 1px solid rgba(154, 102, 16, 0.42);
+  color: #5d3a08;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 3px 10px rgba(92, 58, 8, 0.22);
+  pointer-events: none;
+}
+html[data-theme="dark"] .couple-ribbon {
+  background: linear-gradient(135deg, #3c321d 0%, #2a2214 100%);
+  border-color: rgba(240, 190, 82, 0.55);
+  color: #f8dfa0;
+}
+.couple-actions {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.couple-keepsake-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(154, 102, 16, 0.42);
+  background: linear-gradient(180deg, #fffdf4 0%, #f6e7be 100%);
+  color: #5c3a0a;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(126, 83, 51, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+.couple-keepsake-btn:hover {
+  transform: translateY(-1px);
+  border-color: #b47710;
+  box-shadow: 0 4px 12px rgba(199, 139, 20, 0.24);
+}
+.couple-keepsake-btn.is-active {
+  background: linear-gradient(180deg, #c78b14 0%, #9b670b 100%);
+  color: #fffdf8;
+  border-color: #8f5f0a;
+  box-shadow: 0 4px 14px rgba(155, 103, 11, 0.34), inset 0 1px 0 rgba(255, 240, 195, 0.45);
+}
+html[data-theme="dark"] .couple-keepsake-btn {
+  background: linear-gradient(180deg, #352e20 0%, #262016 100%);
+  border-color: rgba(240, 190, 82, 0.45);
+  color: #f6df9f;
+}
+html[data-theme="dark"] .couple-keepsake-btn.is-active {
+  background: linear-gradient(180deg, #f0be52 0%, #cf9522 100%);
+  color: #161d17;
+  border-color: #f5d178;
+}
+.couple-heart-ic { font-size: 0.95rem; line-height: 1; }
+.couple-sparkle-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 5;
+}
+.couple-particle {
+  position: absolute;
+  bottom: 24%;
+  font-size: 1rem;
+  color: #d99716;
+  text-shadow: 0 2px 8px rgba(240, 190, 82, 0.55);
+  opacity: 0;
+  animation: coupleFloat 1.5s ease-out forwards;
+}
+@keyframes coupleFloat {
+  0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.65); }
+  20% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate3d(var(--dx, 0px), -110px, 0) scale(1.18); }
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Mobile Portrait, Mobile Landscape, Tablet, Desktop)
    ========================================================================== */
 @media (max-width: 860px) {
@@ -1966,6 +2097,7 @@ html[data-theme="dark"] .stamp-slot.is-stamped .stamp-icon-wrap {
   .mini-lb-btn { min-height: 40px; min-width: 44px; padding: 6px 8px; display: inline-flex; align-items: center; justify-content: center; }
   .sub-toggle-btn { min-height: 40px; min-width: 40px; padding: 7px 13px; }
   .cue-chip { min-height: 40px; min-width: 40px; padding: 7px 12px; }
+  .couple-keepsake-btn { min-height: 40px; min-width: 44px; padding: 8px 15px; }
   .hero { min-height: 76vh; }
   .hero-content { padding: 38px 16px 30px; }
   .map-paper { padding: 20px 14px 16px; }
@@ -1997,5 +2129,5 @@ html[data-theme="dark"] .stamp-slot.is-stamped .stamp-icon-wrap {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-  .lantern-canvas { display: none; }
+  .lantern-canvas, .couple-sparkle-layer { display: none; }
 }

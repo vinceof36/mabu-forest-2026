@@ -31,6 +31,37 @@
   }
 
   /* ------------------------------------------------------------------
+     1b. Elder-Friendly Font Scale Toggle (Standard <-> Large, A+)
+  ------------------------------------------------------------------ */
+  const FONT_KEY = 'mabu-font-scale';
+  const fontBtn = document.getElementById('fontSizeToggle');
+  const fontLabel = document.getElementById('fontToggleLabel');
+
+  function applyFontScale(scale) {
+    const isLarge = scale === 'large';
+    htmlEl.dataset.fontScale = isLarge ? 'large' : 'normal';
+    if (fontBtn) {
+      fontBtn.classList.toggle('is-active', isLarge);
+      fontBtn.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+      fontBtn.setAttribute('title', isLarge ? '目前為大字模式，點擊還原標準字級' : '切換大字閱讀模式（標準／放大）');
+    }
+    if (fontLabel) fontLabel.textContent = isLarge ? 'A-' : 'A+';
+    try { localStorage.setItem(FONT_KEY, isLarge ? 'large' : 'normal'); } catch (_) {}
+  }
+
+  let savedFontScale = 'normal';
+  try {
+    savedFontScale = localStorage.getItem(FONT_KEY) === 'large' ? 'large' : 'normal';
+  } catch (_) {}
+  applyFontScale(savedFontScale);
+
+  if (fontBtn) {
+    fontBtn.addEventListener('click', () => {
+      applyFontScale(htmlEl.dataset.fontScale === 'large' ? 'normal' : 'large');
+    });
+  }
+
+  /* ------------------------------------------------------------------
      2. Read Progress, Capsule Nav Scroll-Spy & 6-Hour Sky Progression
   ------------------------------------------------------------------ */
   const progressBar = document.getElementById('readProgressBar');

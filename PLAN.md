@@ -48,4 +48,5 @@
 - [x] **【關卡 2.5】** 22 支剪輯影片實播試看 ＋ 方案 C 配色 ＋ 6 項互動 ＋ 實機截圖預覽微調與 4 項工藝再升級定案
 - [x] 正式網頁建置與初版階段 A QA 通過
 - [x] **【階段 B】** 獨立紅隊全量審核（100% 覆核 81 照＋22 影多格＋4 視口，零抽查）→ 互動求證頁確認 R01–R18 ＋ 規範升級（`AGENTS.md` / `REDTEAM_HANDOFF.md` / `qa_stage_a.py`）→ 全數修正、重擷 `V14`/`V30`/`V31` 封面、補齊字級下限與中文嚴格斷行 → 升級版階段 A 全量 QA **0 BLOCKER / 0 HIGH / 0 NOTE** 通過並逐張視覺複驗
-- [ ] **【關卡 3】** 使用者最終預覽確認（含討論檢核項目整體補強與跨專案 Skill 設計）→ 啟用 GitHub Pages 線上實測 → 一次性把定案版規則檔（`AGENTS.md`、`PLAN.md`、`REDTEAM_HANDOFF.md`、`setup.sh`）備份至 Google Drive 專屬子資料夾
+- [x] **【跨專案雙層 Skill ＋ 34 項實戰驗證】** 完成 `web-dual-qa-redteam`（階段 A 34 項 7 大支柱＋階段 B 19 項 5 大領域）與 `story-album-web`（5 大硬斷點＋條件式 2.5 關卡）建置；於《麻布山林》頂部工具列新增長輩友善 `A+` 字體切換鈕（標準 ⇄ 放大，記憶於 `localStorage`）、撰寫專案專屬 `scripts/qa_hooks.py`、補強內文 ≥14px / 手機 ≥40px 觸控熱區 / 按鈕視覺辨識度與 4G 影片預載策略 → 以通用 34 項引擎實測達成 **`0 BLOCKER / 0 HIGH`（32 PASS / 2 WARN / 0 FAIL）**，並完成 `A+` 放大截圖目視複驗
+- [ ] **【關卡 3】** 使用者最終預覽確認（含檢討是否微調 34 項檢核項目）→ 啟用 GitHub Pages 並執行 `--live-url` 線上實測 → 一次性把定案版規則檔（`AGENTS.md`、`PLAN.md`、`REDTEAM_HANDOFF.md`、`setup.sh`）備份至 Google Drive 專屬子資料夾

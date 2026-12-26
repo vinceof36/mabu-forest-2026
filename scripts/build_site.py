@@ -416,6 +416,7 @@ def render_audio_video_card(vid: str, wide: bool = False, cinema_v17: bool = Fal
         </section>"""
 
     v_id_attr = ' id="v17Video"' if cinema_v17 else ""
+    preload_mode = "metadata" if cinema_v17 else "none"
     return f"""
       <article class="{cls}">
         <div class="video-card-head">
@@ -426,7 +427,7 @@ def render_audio_video_card(vid: str, wide: bool = False, cinema_v17: bool = Fal
           </div>{cinema_controls}
         </div>
         <div class="{frame_cls}"{poster_bg_attr}>
-          <video{v_id_attr} controls playsinline preload="metadata" poster="{v['poster']}" width="{v['width']}" height="{v['height']}">
+          <video{v_id_attr} controls playsinline preload="{preload_mode}" poster="{v['poster']}" width="{v['width']}" height="{v['height']}">
             <source src="{v['file']}" type="video/mp4" />{track_html}
           </video>{cinema_overlay}
         </div>
@@ -878,7 +879,7 @@ def build_html() -> str:
     cues_json = json.dumps(V17_CUES, ensure_ascii=False, separators=(",", ":"))
 
     return f"""<!DOCTYPE html>
-<html lang="zh-Hant" data-theme="light" data-sky="day">
+<html lang="zh-Hant" data-theme="light" data-sky="day" data-font-scale="normal">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -894,6 +895,7 @@ def build_html() -> str:
   <meta property="og:image:height" content="630" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/photos/P070.webp" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231d4734'/%3E%3Ccircle cx='21' cy='11' r='5' fill='%23f0be52'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
@@ -915,6 +917,9 @@ def build_html() -> str:
           <span aria-hidden="true">🎟️</span>
           <span id="passportMiniCount">0/6</span>
         </a>
+        <button type="button" class="font-toggle" id="fontSizeToggle" data-font-toggle aria-pressed="false" aria-label="切換大字閱讀模式（標準或放大）" title="切換大字閱讀模式（標準／放大）">
+          <span class="font-toggle-label" id="fontToggleLabel">A+</span>
+        </button>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深色或淺色閱讀模式" title="切換日／夜閱讀模式">
           <span class="theme-icon" id="themeIcon" aria-hidden="true">☾</span>
         </button>
@@ -1114,18 +1119,32 @@ html[data-theme="light"][data-sky="twilight"] .site-header {
 html[data-theme="light"][data-sky="twilight"] .brand { color: #f4ecd8; }
 html[data-theme="light"][data-sky="twilight"] .nav-pill,
 html[data-theme="light"][data-sky="twilight"] .passport-mini,
+html[data-theme="light"][data-sky="twilight"] .font-toggle,
 html[data-theme="light"][data-sky="twilight"] .theme-toggle {
   color: #f4ecd8;
   background: linear-gradient(180deg, rgba(38, 56, 78, 0.92) 0%, rgba(23, 37, 55, 0.94) 100%);
   border-color: rgba(240, 190, 82, 0.30);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 240, 200, 0.16), inset 0 -1.5px 0 rgba(0, 0, 0, 0.38);
 }
-html[data-theme="light"][data-sky="twilight"] .nav-pill.is-active {
+html[data-theme="light"][data-sky="twilight"] .nav-pill.is-active,
+html[data-theme="light"][data-sky="twilight"] .font-toggle.is-active {
   background: linear-gradient(180deg, #f8d47b 0%, #dfa328 100%);
   color: #132030;
   border-color: #f5ce6e;
   box-shadow: 0 4px 14px rgba(240, 190, 82, 0.38), inset 0 1px 0 rgba(255, 252, 235, 0.85), inset 0 -2px 0 rgba(128, 82, 12, 0.35);
 }
+
+/* Elder-friendly A+ Font Scaling (Standard <-> Large) */
+html[data-font-scale="large"] {
+  font-size: 118.75%;
+}
+html[data-font-scale="large"] .site-header {
+  font-size: 16px;
+}
+html[data-font-scale="large"] .nav-pill { font-size: 0.90rem; }
+html[data-font-scale="large"] .passport-mini { font-size: 0.82rem; }
+html[data-font-scale="large"] .hero-title { font-size: clamp(1.78rem, 4.8vw, 3.2rem); }
+html[data-font-scale="large"] .chapter-bg-num { font-size: clamp(3.8rem, 9.5vw, 6.6rem); }
 
 .header-inner {
   max-width: 1180px;
@@ -1239,7 +1258,7 @@ html[data-theme="dark"] .nav-pill.is-active {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
 }
 .passport-mini {
   display: inline-flex;
@@ -1264,8 +1283,46 @@ html[data-theme="dark"] .passport-mini {
   color: #f6e4b6;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 232, 170, 0.16);
 }
+.font-toggle {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(29, 71, 52, 0.20);
+  background: linear-gradient(180deg, rgba(255, 254, 249, 0.96) 0%, rgba(235, 238, 226, 0.92) 100%);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.80rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  box-shadow: 0 2px 5px rgba(20, 38, 28, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1.5px 0 rgba(29, 71, 52, 0.14);
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.font-toggle:hover { border-color: var(--brand); transform: translateY(-1px); }
+.font-toggle.is-active {
+  background: linear-gradient(180deg, #2b6248 0%, #193e2d 100%);
+  color: #f9faf5;
+  border-color: #183a2a;
+  box-shadow: 0 4px 12px rgba(20, 56, 39, 0.28), inset 0 1px 0 rgba(190, 232, 206, 0.38), inset 0 -2px 0 rgba(9, 26, 18, 0.42);
+}
+html[data-theme="dark"] .font-toggle {
+  background: linear-gradient(180deg, #27352e 0%, #1c2722 100%);
+  border-color: rgba(236, 228, 208, 0.18);
+  color: #e9e3d4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 248, 230, 0.12);
+}
+html[data-theme="dark"] .font-toggle.is-active {
+  background: linear-gradient(180deg, #b6e0c7 0%, #86bfa0 100%);
+  color: #0e1e16;
+  border-color: #c2e8d2;
+  box-shadow: 0 4px 12px rgba(134, 191, 160, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
 .theme-toggle {
-  width: 35px; height: 35px;
+  width: 36px; height: 36px;
   border-radius: 999px;
   border: 1px solid rgba(29, 71, 52, 0.18);
   background: linear-gradient(180deg, rgba(255, 254, 249, 0.96) 0%, rgba(235, 238, 226, 0.92) 100%);
@@ -1443,7 +1500,7 @@ html[data-theme="dark"] .theme-toggle {
 }
 .map-hint {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   color: var(--ink-soft);
 }
 .map-canvas-wrap {
@@ -2033,12 +2090,18 @@ html[data-theme="dark"] .craft-btn-primary { color: #102018; }
   display: block;
   width: 100%;
   padding: 0;
-  border: 0;
-  background: none;
+  border: 1.5px solid rgba(29, 71, 52, 0.24);
+  background: var(--bg-alt);
   border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
   user-select: none;
+  box-shadow: inset 0 1px 4px rgba(20, 38, 28, 0.14), 0 1px 3px rgba(20, 38, 28, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.bad-frame-box:hover {
+  border-color: var(--brand);
+  box-shadow: 0 3px 10px rgba(29, 71, 52, 0.18);
 }
 .bad-img {
   width: 100%;
@@ -2525,7 +2588,7 @@ html[data-theme="dark"] .badge-audio { color: #102018; }
 }
 .reel-cap {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   line-height: 1.48;
   color: var(--ink);
 }
@@ -2736,7 +2799,7 @@ html[data-theme="dark"] .stamp-slot.is-stamped .stamp-icon-wrap {
 }
 .footer-meta {
   margin: 6px 0 14px;
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   color: var(--ink-soft);
 }
 .back-top {
@@ -2892,6 +2955,15 @@ html[data-theme="dark"] .stamp-slot.is-stamped .stamp-icon-wrap {
 @media (max-width: 600px) {
   .grid-2, .grid-3, .video-grid-2 { grid-template-columns: 1fr; }
   .brand-text { display: none; }
+  .nav-pill { min-height: 40px; padding: 7px 13px; }
+  .passport-mini { min-height: 40px; padding: 6px 10px; }
+  .font-toggle { min-width: 40px; min-height: 40px; height: 40px; }
+  .theme-toggle { width: 40px; height: 40px; }
+  .craft-btn { min-height: 40px; min-width: 40px; padding: 8px 14px; }
+  .craft-btn-sm { min-height: 40px; min-width: 40px; padding: 7px 13px; }
+  .mini-lb-btn { min-height: 40px; min-width: 44px; padding: 6px 8px; display: inline-flex; align-items: center; justify-content: center; }
+  .sub-toggle-btn { min-height: 40px; min-width: 40px; padding: 7px 13px; }
+  .cue-chip { min-height: 40px; min-width: 40px; padding: 7px 12px; }
   .hero { min-height: 76vh; }
   .hero-content { padding: 38px 16px 30px; }
   .map-paper { padding: 20px 14px 16px; }
@@ -2957,6 +3029,37 @@ APP_JS = r"""(() => {
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
       applyTheme(htmlEl.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     1b. Elder-Friendly Font Scale Toggle (Standard <-> Large, A+)
+  ------------------------------------------------------------------ */
+  const FONT_KEY = 'mabu-font-scale';
+  const fontBtn = document.getElementById('fontSizeToggle');
+  const fontLabel = document.getElementById('fontToggleLabel');
+
+  function applyFontScale(scale) {
+    const isLarge = scale === 'large';
+    htmlEl.dataset.fontScale = isLarge ? 'large' : 'normal';
+    if (fontBtn) {
+      fontBtn.classList.toggle('is-active', isLarge);
+      fontBtn.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+      fontBtn.setAttribute('title', isLarge ? '目前為大字模式，點擊還原標準字級' : '切換大字閱讀模式（標準／放大）');
+    }
+    if (fontLabel) fontLabel.textContent = isLarge ? 'A-' : 'A+';
+    try { localStorage.setItem(FONT_KEY, isLarge ? 'large' : 'normal'); } catch (_) {}
+  }
+
+  let savedFontScale = 'normal';
+  try {
+    savedFontScale = localStorage.getItem(FONT_KEY) === 'large' ? 'large' : 'normal';
+  } catch (_) {}
+  applyFontScale(savedFontScale);
+
+  if (fontBtn) {
+    fontBtn.addEventListener('click', () => {
+      applyFontScale(htmlEl.dataset.fontScale === 'large' ? 'normal' : 'large');
     });
   }
 
